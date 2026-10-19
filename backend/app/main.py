@@ -7,10 +7,12 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from sqlalchemy import text
 
-from app.api import auth, me, mic_test, mocks
+from app.api import auth, me, mic_test, mocks, reports
 from app.config import get_settings
 from app.db import session_factory
+from app.mock import flow
 from app.services import storage
+from app.worker import enqueue_scoring
 
 settings = get_settings()
 logging.basicConfig(level=settings.log_level, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -42,6 +44,10 @@ app.include_router(mic_test.router)
 app.include_router(auth.router)
 app.include_router(me.router)
 app.include_router(mocks.router)
+app.include_router(reports.router)
+
+# Когда мок завершён — ставим оценку в очередь RQ
+flow.on_submitted = enqueue_scoring
 
 
 @app.get("/api/health")

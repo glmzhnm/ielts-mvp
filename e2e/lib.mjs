@@ -8,7 +8,8 @@ export async function launch({ wav } = {}) {
   const args = ["--use-fake-ui-for-media-stream", "--use-fake-device-for-media-stream", "--autoplay-policy=no-user-gesture-required"];
   if (wav) args.push(`--use-file-for-fake-audio-capture=${wav}`);
   const browser = await chromium.launch({ args });
-  const ctx = await browser.newContext({ permissions: ["microphone"] });
+  // Ширина телефона: интерфейс в первую очередь для Mini App
+  const ctx = await browser.newContext({ permissions: ["microphone"], viewport: { width: 400, height: 860 } });
   const page = await ctx.newPage();
   page.on("pageerror", (e) => console.error("PAGE ERROR:", e.message));
   return { browser, page };

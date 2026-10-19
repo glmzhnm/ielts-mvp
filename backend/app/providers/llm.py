@@ -1,0 +1,132 @@
+"""LLM-адаптер. Реализации: Anthropic Claude (structured outputs) и мок.
+
+Единственный метод: complete(prompt, schema) -> экземпляр Pydantic-схемы. JSON проверяется по схеме;
+если ответ не прошёл валидацию — один повтор (как требует ТЗ), затем ошибка.
+
+Про temperature 0 из ТЗ: у текущих моделей Claude (Opus 5.5) параметры сэмплирования убраны
+(temperature даёт 400). Стабильность обеспечиваем строгой схемой ответа и фиксированным промптом.
+"""
+
+import logging
+from typing import TypeVar
+
+from pydantic import BaseModel, ValidationError
+
+from app import pricing
+from app.config import get_settings
+from app.providers.base import resolve
+from app.services import usage
+
+log = logging.getLogger(__name__)
+T = TypeVar("T", bound=BaseModel)
+
+
+class LlmError(RuntimeError):
+    pass
+
+
+class LlmProvider:
+    name = "base"
+
+    def complete(
+        self,
+        *,
+        system: str,
+        user: str,
+        schema: type[T],
+        operation: str,
+        session_id: str | None = None,
+        fast: bool = False,
+        max_tokens: int = 16000,
+        timeout: float | None = None,
+    ) -> T:
+        raise NotImplementedError
+
+    def model_id(self, fast: bool = False) -> str:
+        return "mock"
+
+
+class AnthropicLlm(LlmProvider):
+    name = "anthropic"
+
+    def __init__(self):
+        import anthropic
+
+        s = get_settings()
+        self.s = s
+        self.client = anthropic.Anthropic(api_key=s.anthropic_api_key, max_retries=2)
+
+    def model_id(self, fast: bool = False) -> str:
+        return self.s.llm_fast_model if fast else self.s.llm_model
+
+    def complete(self, *, system, user, schema, operation, session_id=None, fast=False, max_tokens=16000,
+                 timeout=None):  # fmt: skip
+        import anthropic
+
+        model = self.model_id(fast)
+        effort = self.s.llm_fast_effort if fast else self.s.llm_effort
+        kwargs: dict = {}
+        if self.s.llm_fallbacks:
+            # Если классификатор безопасности отклонит запрос, API сам повторит его на другой модели
+            kwargs = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": self.s.llm_fallbacks}
+        client = self.client.with_options(timeout=timeout) if timeout else self.client
+        last_err: Exception | None = None
+        for attempt in range(2):  # первый запрос + один повтор при невалидном JSON
+            try:
+                resp = client.beta.messages.parse(
+                    model=model,
+                    max_tokens=max_tokens,
+                    system=system,
+                    messages=[{"role": "user", "content": user}],
+                    output_format=schema,
+                    output_config={"effort": effort},
+                    **kwargs,
+                )
+            except anthropic.APIStatusError as e:
+                raise LlmError(f"anthropic {e.status_code}: {e.message}") from e
+            except anthropic.APIConnectionError as e:
+                raise LlmError(f"anthropic connection: {e}") from e
+            except ValidationError as e:  # SDK валидирует JSON по схеме при parse
+                last_err = e
+                log.warning("LLM %s: invalid JSON (attempt %s): %s", operation, attempt + 1, e)
+                continue
+            usage.record(
+                provider="anthropic",
+                operation=operation,
+                session_id=session_id,
+                model=model,
+                input_tokens=resp.usage.input_tokens,
+                output_tokens=resp.usage.output_tokens,
+                cost_usd=pricing.llm_cost(model, resp.usage.input_tokens, resp.usage.output_tokens),
+            )
+            if resp.stop_reason == "refusal":
+                raise LlmError("refusal")
+            if resp.stop_reason == "max_tokens":
+                last_err = LlmError("max_tokens")
+                continue
+            if resp.parsed_output is None:
+                last_err = LlmError("empty parsed output")
+                continue
+            return resp.parsed_output
+        raise LlmError(f"LLM {operation} failed after retry: {last_err}")
+
+
+class MockLlm(LlmProvider):
+    """Детерминированные ответы без сети — чтобы весь пайплайн работал в dev без ключа.
+
+    Логика мок-ответов — в app/scoring/mock_llm.py (там же видно, какие поля ждёт пайплайн).
+    """
+
+    name = "mock"
+
+    def complete(self, *, system, user, schema, operation, session_id=None, fast=False, max_tokens=16000,
+                 timeout=None):  # fmt: skip
+        from app.scoring.mock_llm import mock_response
+
+        return schema.model_validate(mock_response(schema.__name__, user))
+
+
+def get_llm() -> LlmProvider:
+    s = get_settings()
+    name = resolve("llm", s.llm_provider, "anthropic", bool(s.anthropic_api_key))
+    return AnthropicLlm() if name == "anthropic" else MockLlm()

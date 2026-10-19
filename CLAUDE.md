@@ -3,7 +3,7 @@
 Полное ТЗ: `ielts-mvp-claude-code-prompt.md`. Журнал этапов и решений: `PROGRESS.md`. Отложенное: `TODO.md`.
 
 ## Текущий этап
-Этап 3 — полный мок без оценки (готов). Следующий: этап 4.
+Этап 4 — оценка v1 (готов). Следующий: этап 5.
 
 ## Архитектура
 ```
@@ -27,9 +27,16 @@ infra/     конфиги инфраструктуры (dev S3).
 - e2e в Chromium (микрофон подменяется WAV): `cd e2e && npm i && npx playwright install chromium && node auth.mjs`.
   На этой машине браузеры лежат в `.tools/pw-browsers` (`PLAYWRIGHT_BROWSERS_PATH`).
 - Backend локально: `cd backend && uv sync && uv run pytest`, `uv run ruff check . && uv run ruff format .`.
+- Оценить папку с аудио без фронта: `cd backend && uv run python scripts/score_folder.py <папка>`.
+- Воркер не перезагружается сам: после правок пайплайна `podman restart ielts_worker_1`.
 - Новая миграция: `cd backend && uv run alembic revision --autogenerate -m "..."` (нужен доступный Postgres в DATABASE_URL).
 - Frontend: `cd frontend && npm install && npm run dev`. Node в этой машине лежит в `.tools/node/bin` (не глобально):
   `export PATH=$PWD/.tools/node/bin:$PATH`.
+
+## Пайплайн оценки
+`backend/app/scoring/pipeline.py` — STT → признаки (`features.py`, `lexical.py`) → LLM грамматика →
+LLM баллы → калибровка (`calibration.py`) → округление (`rounding.py`) → LLM отчёт. Не знает про БД.
+Воркер `worker.py` грузит ответы из БД/S3 и сохраняет `scores`. Схемы ответов LLM — `scoring/schemas.py`.
 
 ## Соглашения
 - Секреты только в `.env`; список переменных — `.env.example`. Пустой ключ провайдера = мок (запрещено в prod).

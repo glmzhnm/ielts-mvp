@@ -43,6 +43,7 @@ class Settings(BaseSettings):
     llm_fast_model: str = "claude-opus-5-5"
     llm_effort: str = "medium"
     llm_fast_effort: str = "low"
+    llm_fallbacks: str = "default"  # server-side fallback при отказе модели; пусто = выключено
 
     azure_speech_key: str = ""
     azure_speech_region: str = "westeurope"

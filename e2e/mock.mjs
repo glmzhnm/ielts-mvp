@@ -21,7 +21,8 @@ const seen = new Set();
 const deadline = Date.now() + 6 * 60_000;
 while (Date.now() < deadline) {
   const text = await page.textContent("main");
-  if (text.includes("Подготовка")) {
+  if (text.includes("Подготовка") && !seen.has("prep")) {
+    await page.screenshot({ path: path.join(here, "out/part2.png") });
     seen.add("prep");
     await page.fill("textarea", "book: Sapiens; history; why interesting");
     await page.getByRole("button", { name: "Начать говорить" }).click();
@@ -43,5 +44,12 @@ const state = await page.evaluate(async (id) => {
   return (await fetch(`/api/mocks`, { headers: h })).json().then((l) => l.find((m) => m.id === id));
 }, sessionId);
 assert(state && state.status !== "in_progress", `статус мока после конца: ${state?.status}`);
-console.log("session:", sessionId);
+// Отчёт: воркер оценивает мок (с моками провайдеров — за секунды)
+await page.getByRole("link", { name: "Перейти к отчёту" }).click();
+await page.getByText("Общий балл").waitFor({ timeout: 120_000 });
+const body = await page.textContent("main");
+assert(body.includes("3 главных приоритета") && body.includes("Расшифровка ответов"), "отчёт отрисован");
+assert(/Fluency and Coherence\s*\d\.\d/.test(body), "есть балл по Fluency");
+await page.screenshot({ path: path.join(here, "out/report.png"), fullPage: true });
+console.log("session:", sessionId, "screenshot: e2e/out/report.png");
 await browser.close();
