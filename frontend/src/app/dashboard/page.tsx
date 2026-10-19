@@ -68,9 +68,14 @@ function Dashboard() {
       )}
       {error && <p className="text-sm text-red-600">{error}</p>}
 
-      <Link href="/mic-test" className="block text-sm text-blue-700 underline">
-        {t("dash.micTest")}
-      </Link>
+      <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <Link href="/mic-test" className="text-blue-700 underline">
+          {t("dash.micTest")}
+        </Link>
+        <Link href="/profile" className="text-blue-700 underline">
+          {t("dash.profile")}
+        </Link>
+      </div>
 
       <section>
         <h2 className="mb-2 font-medium">{t("dash.history")}</h2>

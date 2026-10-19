@@ -1,0 +1,93 @@
+from app.models import HumanRating, MockSession, RealExamResult, Score, UsageEvent
+
+
+def _admin(client, settings, monkeypatch):
+    monkeypatch.setattr(settings, "admin_password", "secret")
+    assert client.post("/api/admin/login", json={"password": "nope"}).status_code == 401
+    tok = client.post("/api/admin/login", json={"password": "secret"}).json()["token"]
+    return {"Authorization": f"Bearer {tok}"}
+
+
+def _scored(db, user, bands=(6.0, 6.5, 6.0, 6.5), overall=6.5):
+    s = MockSession(user_id=user.id, plan_json={}, status="scored")
+    db.add(s)
+    db.commit()
+    db.add(Score(session_id=s.id, fluency=bands[0], lexical=bands[1], grammar=bands[2], pronunciation=bands[3],
+                 overall=overall, model_version="t", report_json={}, llm_raw_json={}))  # fmt: skip
+    db.add(UsageEvent(session_id=s.id, provider="anthropic", operation="llm_score", cost_usd=0.05))
+    db.commit()
+    return s
+
+
+def test_admin_requires_login(client, settings, monkeypatch):
+    assert client.get("/api/admin/mocks").status_code == 401
+    monkeypatch.setattr(settings, "admin_password", "")
+    assert (
+        client.post("/api/admin/login", json={"password": ""}).status_code == 401
+    )  # пустой пароль = выключено
+
+
+def test_user_token_is_not_admin(client, settings, make_user, auth_header):
+    assert client.get("/api/admin/mocks", headers=auth_header(make_user())).status_code == 401
+
+
+def test_list_rate_metrics_costs(client, settings, monkeypatch, db, make_user):
+    h = _admin(client, settings, monkeypatch)
+    u = make_user(email="a@b.co")
+    s1 = _scored(db, u)
+    s2 = _scored(db, u, (7.0, 7.0, 6.5, 7.0), 7.0)
+    lst = client.get("/api/admin/mocks", headers=h).json()
+    assert lst["total"] == 2 and lst["items"][0]["cost_usd"] == 0.05 and lst["items"][0]["user"] == "a@b.co"
+
+    r = client.post(f"/api/admin/mocks/{s1.id}/ratings", headers=h,
+                    json={"rater_name": "T", "fluency": 6, "lexical": 6, "grammar": 6, "pronunciation": 7})  # fmt: skip
+    assert r.json()["overall"] == 6.5  # 6.25 -> 6.5
+    assert client.post(f"/api/admin/mocks/{s1.id}/ratings", headers=h,
+                       json={"rater_name": "T", "fluency": 6.3, "lexical": 6, "grammar": 6, "pronunciation": 7}
+                       ).status_code == 422  # fmt: skip
+    client.post(f"/api/admin/mocks/{s2.id}/ratings", headers=h,
+                json={"rater_name": "T", "fluency": 7, "lexical": 7, "grammar": 7, "pronunciation": 7})  # fmt: skip
+    m = client.get("/api/admin/metrics", headers=h).json()
+    assert m["human"]["overall"]["n"] == 2 and m["human"]["fluency"]["mae"] == 0.0
+    assert m["human"]["grammar"]["mae"] == 0.25 and m["sessions_rated"] == 2
+
+    detail = client.get(f"/api/admin/mocks/{s1.id}", headers=h).json()
+    assert detail["ratings"][0]["rater_name"] == "T" and detail["score"]["overall"] == 6.5
+
+    c = client.get("/api/admin/costs", headers=h).json()
+    assert c["total_usd"] == 0.1 and c["mocks_scored"] == 2 and c["avg_per_mock_usd"] == 0.05
+    assert db.query(HumanRating).count() == 2
+
+
+def test_real_exam_form(client, make_user, auth_header, db):
+    u = make_user()
+    h = auth_header(u)
+    assert (
+        client.post(
+            "/api/me/real-exams", headers=h, json={"exam_date": "2099-01-01", "overall": 7}
+        ).status_code
+        == 400
+    )
+    assert (
+        client.post(
+            "/api/me/real-exams", headers=h, json={"exam_date": "2026-09-01", "overall": 7.2}
+        ).status_code
+        == 422
+    )
+    r = client.post(
+        "/api/me/real-exams", headers=h, json={"exam_date": "2026-09-01", "overall": 7, "fluency": 7.5}
+    )
+    assert r.status_code == 200 and r.json()["fluency"] == 7.5
+    assert len(client.get("/api/me/real-exams", headers=h).json()) == 1
+    assert db.query(RealExamResult).count() == 1
+
+
+def test_bot_internal(client, settings, monkeypatch, db, make_user):
+    monkeypatch.setattr(settings, "bot_internal_token", "bt")
+    u = make_user(telegram_id=555)
+    assert client.get("/api/internal/bot/last-result?telegram_id=555").status_code == 401
+    h = {"X-Bot-Token": "bt"}
+    assert client.get("/api/internal/bot/last-result?telegram_id=555", headers=h).json()["found"] is False
+    _scored(db, u)
+    r = client.get("/api/internal/bot/last-result?telegram_id=555", headers=h).json()
+    assert r["found"] and r["overall"] == 6.5 and "t.me/share" in r["share_url"]

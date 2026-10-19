@@ -1,12 +1,15 @@
 """Профиль текущего пользователя и согласие на запись голоса."""
 
+from datetime import date, datetime, time
+
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel
+from pydantic import BaseModel, field_validator
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.deps import current_user
-from app.models import User, utcnow
+from app.models import RealExamResult, User, utcnow
 from app.schemas import UserOut, user_out
 
 router = APIRouter(prefix="/api/me", tags=["me"])
@@ -30,3 +33,58 @@ def consent(body: ConsentIn, user: User = Depends(current_user), db: Session = D
     user.consent_at = utcnow()  # фиксируем момент согласия — это юридически важно
     db.commit()
     return user_out(user)
+
+
+# --- «Я сдал реальный экзамен» ---------------------------------------------------------------
+# Реальные результаты — главный ориентир точности: админка сравнивает их с нашими баллами.
+
+
+def _band(v: float | None) -> float | None:
+    if v is not None and (v < 0 or v > 9 or v * 2 != int(v * 2)):
+        raise ValueError("band must be 0..9 with step 0.5")
+    return v
+
+
+class RealExamIn(BaseModel):
+    exam_date: date
+    overall: float
+    fluency: float | None = None
+    lexical: float | None = None
+    grammar: float | None = None
+    pronunciation: float | None = None
+
+    _bands = field_validator("overall", "fluency", "lexical", "grammar", "pronunciation")(_band)
+
+
+def _real_out(r: RealExamResult) -> dict:
+    return {
+        "id": r.id,
+        "exam_date": r.exam_date.date().isoformat(),
+        **{k: getattr(r, k) for k in ("overall", "fluency", "lexical", "grammar", "pronunciation")},
+    }
+
+
+@router.get("/real-exams")
+def list_real_exams(user: User = Depends(current_user), db: Session = Depends(get_db)) -> list[dict]:
+    rows = db.scalars(
+        select(RealExamResult)
+        .where(RealExamResult.user_id == user.id)
+        .order_by(RealExamResult.exam_date.desc())
+    )
+    return [_real_out(r) for r in rows]
+
+
+@router.post("/real-exams")
+def add_real_exam(
+    body: RealExamIn, user: User = Depends(current_user), db: Session = Depends(get_db)
+) -> dict:
+    if body.exam_date > date.today():
+        raise HTTPException(400, "date_in_future")
+    r = RealExamResult(
+        user_id=user.id,
+        exam_date=datetime.combine(body.exam_date, time(12, 0)),
+        **body.model_dump(exclude={"exam_date"}),
+    )
+    db.add(r)
+    db.commit()
+    return _real_out(r)
