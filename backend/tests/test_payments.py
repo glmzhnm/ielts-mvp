@@ -2,6 +2,7 @@ import pytest
 
 from app.models import Order, User
 from app.payments import service
+from app.payments.packages import PACKAGES
 from app.payments.providers import freedompay_sig
 
 
@@ -78,7 +79,7 @@ def test_freedompay_webhook(client, settings, monkeypatch, make_user, auth_heade
         "pg_order_id": str(oid),
         "pg_payment_id": "777",
         "pg_result": "1",
-        "pg_amount": "2990",
+        "pg_amount": str(PACKAGES["mock1"]["amount_kzt"]),
         "pg_salt": "x",
     }
 
