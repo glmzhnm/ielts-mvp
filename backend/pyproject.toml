@@ -1,0 +1,36 @@
+[project]
+name = "ielts-backend"
+version = "0.1.0"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+    "sqlalchemy>=2",
+    "alembic",
+    "psycopg[binary]",
+    "pydantic>=2",
+    "pydantic-settings",
+    "python-multipart",
+    "boto3",
+    "redis",
+    "rq",
+    "httpx",
+    "anthropic",
+]
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP"]
+ignore = ["B008"]  # Depends() в аргументах — стандартный паттерн FastAPI
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

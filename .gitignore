@@ -1,0 +1,16 @@
+# локальные инструменты (node и т.п. ставим в проект, не глобально)
+.tools/
+.env
+.env.*
+!.env.example
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+.next/
+frontend/out/
+*.log
+backups/
+scratch/

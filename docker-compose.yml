@@ -1,0 +1,98 @@
+# Dev-окружение: всё поднимается одной командой `docker compose up --build`
+# (или `podman-compose up --build`). Код backend/bot/frontend монтируется томами — hot reload.
+name: ielts
+
+x-backend-env: &backend-env
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ielts}:${POSTGRES_PASSWORD:-ielts}@postgres:5432/${POSTGRES_DB:-ielts}
+    REDIS_URL: redis://redis:6379/0
+    S3_ENDPOINT_URL: http://s3:8333
+    PROMPTS_DIR: /app/prompts
+    SEED_DIR: /app/seed
+
+services:
+  postgres:
+    image: docker.io/library/postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-ielts}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-ielts}
+      POSTGRES_DB: ${POSTGRES_DB:-ielts}
+    ports: ["5432:5432"]
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-ielts}"]
+      interval: 3s
+      retries: 20
+
+  redis:
+    image: docker.io/library/redis:7-alpine
+    ports: ["6379:6379"]
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 3s
+      retries: 20
+
+  # S3-совместимое хранилище. MinIO перестал публиковать docker-образы, поэтому SeaweedFS
+  # (Apache 2.0). Ключи доступа — в infra/seaweedfs-s3.json (только для dev).
+  s3:
+    image: docker.io/chrislusf/seaweedfs:latest
+    command: server -s3 -s3.config=/etc/s3.json -dir=/data -ip.bind=0.0.0.0
+    ports: ["8333:8333"]
+    volumes:
+      - s3data:/data
+      - ./infra/seaweedfs-s3.json:/etc/s3.json:ro,Z
+
+  backend:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    <<: *backend-env
+    command: sh -c "alembic upgrade head && python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    ports: ["8000:8000"]
+    volumes:
+      - ./backend/app:/app/backend/app
+      - ./backend/alembic:/app/backend/alembic
+      - ./backend/scripts:/app/backend/scripts
+      - ./prompts:/app/prompts
+      - ./seed:/app/seed
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_healthy}
+      s3: {condition: service_started}
+
+  worker:
+    build: {context: ., dockerfile: backend/Dockerfile}
+    <<: *backend-env
+    # RQ-воркер: оценка моков. Перезапусти сервис после правки кода пайплайна.
+    command: rq worker --url redis://redis:6379/0 scoring
+    volumes:
+      - ./backend/app:/app/backend/app
+      - ./prompts:/app/prompts
+      - ./seed:/app/seed
+    depends_on:
+      backend: {condition: service_started}
+
+  bot:
+    build: {context: ., dockerfile: bot/Dockerfile}
+    env_file: .env
+    environment:
+      BACKEND_URL: http://backend:8000
+    volumes: [./bot/ielts_bot:/app/bot/ielts_bot]
+    depends_on:
+      backend: {condition: service_started}
+
+  frontend:
+    build: {context: ./frontend, dockerfile: Dockerfile.dev}
+    env_file: .env
+    environment:
+      BACKEND_INTERNAL_URL: http://backend:8000
+      WATCHPACK_POLLING: "true"
+    ports: ["3000:3000"]
+    volumes:
+      - ./frontend/src:/app/src
+      - ./frontend/public:/app/public
+    depends_on:
+      backend: {condition: service_started}
+
+volumes:
+  pgdata:
+  s3data:

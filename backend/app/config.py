@@ -1,0 +1,80 @@
+"""Все настройки приложения. Читаются из переменных окружения / .env (см. .env.example)."""
+
+from functools import lru_cache
+from pathlib import Path
+
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+# Корень монорепо: тут лежат prompts/ и seed/. В docker-образе их монтируют/копируют в /app/..
+REPO_ROOT = Path(__file__).resolve().parents[2]
+
+
+class Settings(BaseSettings):
+    model_config = SettingsConfigDict(env_file=(REPO_ROOT / ".env", ".env"), extra="ignore")
+
+    app_env: str = "dev"
+    app_base_url: str = "http://localhost:3000"
+    secret_key: str = "dev-secret-change-me"
+    log_level: str = "INFO"
+
+    database_url: str = "postgresql+psycopg://ielts:ielts@localhost:5432/ielts"
+    redis_url: str = "redis://localhost:6379/0"
+
+    s3_endpoint_url: str = "http://localhost:8333"
+    s3_public_endpoint_url: str = "http://localhost:8333"
+    s3_access_key: str = "minioadmin"
+    s3_secret_key: str = "minioadmin"
+    s3_bucket: str = "ielts-audio"
+    s3_region: str = "us-east-1"
+    presigned_url_ttl_sec: int = 600
+
+    stt_provider: str = "auto"
+    tts_provider: str = "auto"
+    llm_provider: str = "auto"
+    pronunciation_provider: str = "auto"
+
+    openai_api_key: str = ""
+    openai_stt_model: str = "whisper-1"
+    openai_tts_model: str = "tts-1"
+    openai_tts_voice: str = "onyx"
+
+    anthropic_api_key: str = ""
+    llm_model: str = "claude-opus-5-5"
+    llm_fast_model: str = "claude-opus-5-5"
+    llm_effort: str = "medium"
+    llm_fast_effort: str = "low"
+
+    azure_speech_key: str = ""
+    azure_speech_region: str = "westeurope"
+
+    followup_timeout_sec: float = 6.0
+    calibration_model_path: str = ""
+
+    google_client_id: str = ""
+    admin_password: str = ""
+    bot_internal_token: str = ""
+
+    telegram_bot_token: str = ""
+    telegram_bot_username: str = ""
+    telegram_webapp_url: str = "http://localhost:3000"
+
+    free_mocks: int = 1
+    payment_provider: str = "fake_door"
+    freedompay_merchant_id: str = ""
+    freedompay_secret_key: str = ""
+    freedompay_api_url: str = "https://api.freedompay.kz"
+
+    sentry_dsn: str = ""
+
+    # Пути к файлам вне кода (промпты, сиды). Можно переопределить в docker.
+    prompts_dir: Path = REPO_ROOT / "prompts"
+    seed_dir: Path = REPO_ROOT / "seed"
+
+    @property
+    def is_prod(self) -> bool:
+        return self.app_env == "prod"
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()
