@@ -12,6 +12,7 @@ from app.config import get_settings
 from app.db import session_factory
 from app.mock import flow
 from app.mock.followup import generate_followup
+from app.observability import init_sentry
 from app.services import storage
 from app.worker import enqueue_scoring
 
@@ -19,6 +20,28 @@ settings = get_settings()
 logging.basicConfig(level=settings.log_level, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
 
 log = logging.getLogger(__name__)
+
+
+def check_prod_config() -> None:
+    """В проде не стартуем с небезопасными настройками из примера."""
+    if not settings.is_prod:
+        return
+    problems = []
+    if (
+        settings.secret_key in ("", "dev-secret-change-me", "change-me-to-a-long-random-string")
+        or len(settings.secret_key) < 32
+    ):
+        problems.append("SECRET_KEY must be a random string of 32+ chars")
+    if settings.admin_password in ("change-me-admin",) or 0 < len(settings.admin_password) < 12:
+        problems.append("ADMIN_PASSWORD is weak (12+ chars) or default")
+    if not settings.app_base_url.startswith("https://"):
+        problems.append("APP_BASE_URL must be https in prod")
+    if problems:
+        raise RuntimeError("Unsafe prod config: " + "; ".join(problems))
+
+
+check_prod_config()
+init_sentry("backend")
 
 
 @asynccontextmanager

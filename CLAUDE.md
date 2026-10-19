@@ -3,7 +3,7 @@
 Полное ТЗ: `ielts-mvp-claude-code-prompt.md`. Журнал этапов и решений: `PROGRESS.md`. Отложенное: `TODO.md`.
 
 ## Текущий этап
-Этап 7 — оплата (готов). Следующий: этап 8.
+Все этапы 0–8 готовы (MVP). Дальше — задачи из TODO.md. Деплой — DEPLOY.md (только по команде владельца).
 
 ## Архитектура
 ```
@@ -29,6 +29,7 @@ infra/     конфиги инфраструктуры (dev S3).
 - Backend локально: `cd backend && uv sync && uv run pytest`, `uv run ruff check . && uv run ruff format .`.
 - Оценить папку с аудио без фронта: `cd backend && uv run python scripts/score_folder.py <папка>`.
 - Воркер не перезагружается сам: после правок пайплайна `podman restart ielts_worker_1`.
+- Прод: `docker compose -f docker-compose.prod.yml up -d --build`, подробности в DEPLOY.md.
 - Новая миграция: `cd backend && uv run alembic revision --autogenerate -m "..."` (нужен доступный Postgres в DATABASE_URL).
 - Frontend: `cd frontend && npm install && npm run dev`. Node в этой машине лежит в `.tools/node/bin` (не глобально):
   `export PATH=$PWD/.tools/node/bin:$PATH`.

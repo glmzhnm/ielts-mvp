@@ -7,11 +7,15 @@ import logging
 
 from app.db import session_factory
 from app.models import MockSession, Score
+from app.observability import init_sentry
 from app.scoring.pipeline import AnswerInput, score_answers
 from app.services import audio, notify, storage
 
 log = logging.getLogger(__name__)
 QUEUE = "scoring"
+
+# Воркер RQ импортирует этот модуль при старте задач — тут же включаем Sentry для ошибок оценки
+init_sentry("worker")
 
 
 def enqueue_scoring(session: MockSession) -> None:

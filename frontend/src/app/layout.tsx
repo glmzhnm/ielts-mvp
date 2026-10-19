@@ -4,6 +4,7 @@ import "./globals.css";
 import { t } from "@/i18n";
 import { AuthProvider } from "@/lib/auth";
 import { Header } from "@/components/Header";
+import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: t("app.name"),
@@ -22,6 +23,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <AuthProvider>
           <Header />
           {children}
+          <Footer />
         </AuthProvider>
       </body>
     </html>

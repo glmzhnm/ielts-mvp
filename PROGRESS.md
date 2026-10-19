@@ -307,3 +307,36 @@ Telegram требует HTTPS-адрес. Для локальной провер
 - Моки списываются из бесплатных, потом из оплаченных (этап 3); пакеты пополняют `paid_mocks_left`.
 - Админ может подтвердить и fake-door заказ (когда договорился с человеком в личке и получил оплату) —
   это тот же идемпотентный путь начисления.
+
+## Этап 8 — подготовка к проду ✅
+
+**Сделано**
+- Прод-образы: `frontend/Dockerfile` (Next.js standalone, `NEXT_PUBLIC_*` как build args, пользователь node),
+  `backend/Dockerfile` (не root, 2 воркера uvicorn). Оба собраны и проверены локально.
+- `docker-compose.prod.yml`: postgres, redis (AOF), backend, worker, bot, frontend, backup; порты только на 127.0.0.1,
+  ротация логов, `restart: unless-stopped`. Хранилище — Cloudflare R2.
+- Бэкапы: `scripts/backup_postgres.sh` + сервис `backup` (pg_dump раз в сутки, 14 дней); восстановление — в DEPLOY.md.
+- Sentry для backend и воркера (`SENTRY_DSN`, без PII и трейсинга). Backend в `APP_ENV=prod` не стартует
+  со слабым `SECRET_KEY`/`ADMIN_PASSWORD`, не-https `APP_BASE_URL` и мок-провайдерами AI.
+- Лендинг `/` (в Mini App сразу редирект в кабинет), `/legal/offer`, `/legal/privacy` — шаблоны-черновики
+  (`frontend/src/content/legal.ts`, плашка «черновик»), `/about` с цитированием CEFR-J/Octanove (условие лицензии).
+- `infra/nginx.conf` (HTTPS, лимит тела 20 МБ, перезапись X-Forwarded-For, Permissions-Policy для микрофона),
+  `DEPLOY.md` — пошаговый деплой на один VPS, R2, Telegram, бэкапы, обновление.
+- Все e2e (`auth`, `mock`, `admin`, `buy`) проходят, CI зелёный.
+
+**Что нужно от тебя для прода**
+- Домен + VPS, ключи в `.env` (см. DEPLOY.md, раздел 3), SMTP для magic link.
+- Юридические тексты оферты и политики (`frontend/src/content/legal.ts`).
+- Официальные band descriptors в `prompts/descriptors.md`.
+
+**Решения**
+- nginx на хосте, а не в контейнере: certbot из коробки продлевает сертификаты, compose проще.
+- Sentry только на бэкенде: на фронте ошибки пользователя сейчас видны по статусам моков; фронтовый Sentry — в TODO.
+- `X-Frame-Options` не ставим: Telegram Web открывает Mini App во фрейме.
+
+---
+
+## Итог MVP
+Все этапы 0–8 выполнены. Без ключей весь продукт работает на моках (экзамен → оценка → отчёт → админка → оплата
+fake door). Чтобы получить реальные оценки, достаточно положить ключи OpenAI и Anthropic в `.env` и перезапустить
+`backend` и `worker`; Azure добавит оценку произношения.
