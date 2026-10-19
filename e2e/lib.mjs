@@ -21,7 +21,8 @@ export async function loginByEmail(page, email) {
   await page.click("form button");
   const link = await page.locator("a.break-all").getAttribute("href");
   await page.goto(link);
-  await page.waitForURL(/\/(dashboard|consent)/, { timeout: 15000 });
+  // сравниваем pathname: в самой magic-ссылке есть "next=/dashboard"
+  await page.waitForURL((u) => /^\/(dashboard|consent)/.test(new URL(u).pathname), { timeout: 15000 });
 }
 
 export function assert(cond, msg) {

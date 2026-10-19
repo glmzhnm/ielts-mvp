@@ -14,7 +14,8 @@ export const viewport: Viewport = { width: "device-width", initialScale: 1, maxi
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="ru" className="h-full antialiased">
+    // suppressHydrationWarning: скрипт Telegram дописывает CSS-переменные в <html> до гидрации
+    <html lang="ru" className="h-full antialiased" suppressHydrationWarning>
       <body className="min-h-full flex flex-col">
         {/* SDK Telegram Mini App; вне Telegram ничего не делает */}
         <Script src="https://telegram.org/js/telegram-web-app.js" strategy="beforeInteractive" />

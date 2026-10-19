@@ -12,12 +12,12 @@ MAX_BYTES = 10 * 1024 * 1024  # 60 с opus ≈ 0.5 МБ, mp4/aac на iOS бол
 
 
 @router.post("/upload")
-async def upload(
+def upload(
     request: Request, file: UploadFile = File(...), client_duration: float | None = Form(None)
 ) -> dict:
     # Страница доступна без логина (проверить микрофон до регистрации), поэтому лимит по IP
     ratelimit.enforce(f"mic_test:{ratelimit.client_ip(request)}", 30, 3600)
-    data = await file.read()
+    data = file.file.read()
     if not data:
         raise HTTPException(400, "empty file")
     if len(data) > MAX_BYTES:
