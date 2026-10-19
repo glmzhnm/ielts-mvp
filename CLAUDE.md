@@ -3,7 +3,7 @@
 Полное ТЗ: `ielts-mvp-claude-code-prompt.md`. Журнал этапов и решений: `PROGRESS.md`. Отложенное: `TODO.md`.
 
 ## Текущий этап
-Этап 0 — каркас.
+Этап 2 — авторизация и модели (готов). Следующий: этап 3.
 
 ## Архитектура
 ```
@@ -15,6 +15,8 @@ bot/       aiogram 3: /start с кнопкой Mini App. Уведомления 
 prompts/   Все промпты LLM отдельными файлами (descriptors.md — официальные дескрипторы, вставляет владелец).
 seed/      questions.json — банк вопросов.
 scripts/   ci.sh (линтеры+тесты), dev.sh (поднять всё).
+e2e/       сценарии Playwright против запущенного стека.
+infra/     конфиги инфраструктуры (dev S3).
 ```
 Инфраструктура в docker-compose: postgres, redis, s3 (SeaweedFS, S3-совместимый), backend, worker, bot, frontend.
 
@@ -22,6 +24,8 @@ scripts/   ci.sh (линтеры+тесты), dev.sh (поднять всё).
 - Всё поднять: `./scripts/dev.sh` (docker compose или podman-compose; создаст .env из .env.example).
   Фронт: http://localhost:3000, API: http://localhost:8000/api/docs, S3: http://localhost:8333.
 - CI локально: `./scripts/ci.sh`.
+- e2e в Chromium (микрофон подменяется WAV): `cd e2e && npm i && npx playwright install chromium && node auth.mjs`.
+  На этой машине браузеры лежат в `.tools/pw-browsers` (`PLAYWRIGHT_BROWSERS_PATH`).
 - Backend локально: `cd backend && uv sync && uv run pytest`, `uv run ruff check . && uv run ruff format .`.
 - Новая миграция: `cd backend && uv run alembic revision --autogenerate -m "..."` (нужен доступный Postgres в DATABASE_URL).
 - Frontend: `cd frontend && npm install && npm run dev`. Node в этой машине лежит в `.tools/node/bin` (не глобально):

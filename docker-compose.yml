@@ -46,7 +46,7 @@ services:
   backend:
     build: {context: ., dockerfile: backend/Dockerfile}
     <<: *backend-env
-    command: sh -c "alembic upgrade head && python -m app.seed && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
+    command: sh -c "alembic upgrade head && python -m app.seed && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload"
     ports: ["8000:8000"]
     volumes:
       - ./backend/app:/app/backend/app

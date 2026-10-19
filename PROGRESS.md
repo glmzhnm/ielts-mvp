@@ -75,3 +75,44 @@ Telegram требует HTTPS-адрес. Для локальной провер
 - Цикл VAD на `setInterval(50 мс)`, а не `requestAnimationFrame`: rAF замирает, когда WebView свёрнут.
 - Формат записи выбирается по `MediaRecorder.isTypeSupported`: webm/opus → mp4 → ogg.
 - Длину считает сервер (ffprobe), браузерная оценка присылается для сравнения/фолбэка.
+
+## Этап 2 — авторизация и модели ✅
+
+**Сделано**
+- Все таблицы ТЗ + миграция Alembic (`backend/alembic/versions/*_initial_schema.py`).
+- Вход:
+  - **Telegram Mini App**: `POST /api/auth/telegram` — проверка подписи initData по алгоритму Telegram
+    (HMAC "WebAppData" → bot token), отказ для initData старше 24 ч. Фронт логинится автоматически.
+  - **Email magic link**: `POST /api/auth/email/request` → ссылка `/auth/magic?token=…` (15 мин).
+    Без SMTP письмо пишется в лог backend, а в dev ссылка ещё и возвращается в ответе (`dev_link`)
+    и показывается на странице входа. Если задать `SMTP_*` — уходит настоящее письмо.
+  - **Google**: кнопка Google Identity Services → `POST /api/auth/google` (проверка ID token через
+    tokeninfo, `aud` = `GOOGLE_CLIENT_ID`). Кнопка появляется, только если задан `NEXT_PUBLIC_GOOGLE_CLIENT_ID`.
+  - **Перенос сессии во внешний браузер** (`/api/auth/handoff`): токен на 3 минуты для случая,
+    когда в WebView Telegram нет микрофона.
+- Сидинг `seed/questions.json` (10 вопросов: 4 × Part 1, 1 карточка Part 2, 5 × Part 3 по той же теме),
+  идемпотентный по полю `code`; запускается при старте backend. Реплики экзаменатора — `seed/examiner_script.json`.
+- Экран согласия `/consent` (галочка, сохраняем `consent_at`). `RequireAuth consent` не пускает дальше без него.
+- Кабинет `/dashboard` (сколько моков осталось). Rate limiting на логин/magic link/загрузку (Redis, фолбэк в памяти).
+- e2e-сценарий в настоящем Chromium: `e2e/auth.mjs` (вход → кабинет → согласие).
+
+**Проверить руками**
+1. http://localhost:3000/login → ввести email → нажать ссылку из зелёной плашки → кабинет «Доступно моков: 1».
+2. http://localhost:3000/consent → галочка → «Продолжить».
+3. Telegram: открой Mini App (см. этап 1) — вход без формы, в кабинете имя из Telegram.
+   Нужен `TELEGRAM_BOT_TOKEN` в `.env` (иначе бэкенд ответит 401 — подпись не проверить).
+4. Тесты: `cd backend && uv run pytest -q`; e2e: `cd e2e && npm i && node auth.mjs`.
+
+**Решения**
+- Таблицы, которых не было в ТЗ, и новые поля помечены в `models.py` словом «ДОБАВЛЕНО». Главное:
+  - `mock_sessions.id` — uuid, а не число: id светится в ссылке на отчёт, перебирать его не должно быть возможно;
+  - `mock_sessions.plan_json` — план вопросов фиксируется при старте мока (повторяемость, отладка);
+  - `answers.mime_type`, `repeat_used`, `stt_meta_json`, `pron_json`; `questions.code` для идемпотентного сидинга;
+  - `orders.mocks_count`, `orders.contact`, уникальность `(provider, provider_payment_id)` — защита от двойного начисления;
+  - новая таблица `usage_events` — себестоимость по каждому вызову платного API.
+- Свои подписанные токены (HMAC-SHA256, stdlib) вместо JWT-библиотеки: одна функция, поле `purpose` не даёт
+  использовать magic-токен как сессионный. Сессия — 30 дней, хранится в localStorage (работает и в Mini App,
+  где cookies в WebView ведут себя непредсказуемо).
+- Google ID token проверяется через `oauth2.googleapis.com/tokeninfo`, без google-auth библиотеки.
+- Один бесплатный мок на аккаунт; аккаунт уникален по `telegram_id` или `email`. Склейка Telegram+email — в TODO.
+- Query-параметры на клиенте читаются через `useSyncExternalStore` (у `useSearchParams` в Next 16 нужен Suspense).

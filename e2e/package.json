@@ -1,0 +1,11 @@
+{
+  "name": "ielts-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "auth": "node auth.mjs"
+  },
+  "dependencies": {
+    "playwright": "^1"
+  }
+}

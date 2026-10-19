@@ -28,3 +28,57 @@ def client(engine):
     from app.main import app
 
     return TestClient(app)
+
+
+@pytest.fixture(autouse=True)
+def _reset_ratelimit():
+    from app.services import ratelimit
+
+    ratelimit.reset_memory()
+
+
+BOT_TOKEN = "123456:TEST"
+
+
+@pytest.fixture()
+def settings(monkeypatch):
+    """Настройки с тестовыми значениями; можно менять поля в тесте."""
+    from app.config import get_settings
+
+    s = get_settings()
+    monkeypatch.setattr(s, "telegram_bot_token", BOT_TOKEN)
+    monkeypatch.setattr(s, "app_base_url", "http://test")
+    monkeypatch.setattr(s, "smtp_host", "")
+    return s
+
+
+@pytest.fixture()
+def db(engine):
+    from app.db import session_factory
+
+    with session_factory() as s:
+        yield s
+
+
+@pytest.fixture()
+def make_user(db):
+    from app.models import User
+
+    def _make(**kw):
+        defaults = {"free_mocks_left": 1, "paid_mocks_left": 0, "consent_recordings": True}
+        u = User(**{**defaults, **kw})
+        db.add(u)
+        db.commit()
+        return u
+
+    return _make
+
+
+@pytest.fixture()
+def auth_header():
+    from app.services import tokens
+
+    def _h(user):
+        return {"Authorization": f"Bearer {tokens.sign('session', {'uid': user.id}, 3600)}"}
+
+    return _h

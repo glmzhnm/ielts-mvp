@@ -2,9 +2,9 @@
 
 import uuid
 
-from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
 
-from app.services import audio, storage
+from app.services import audio, ratelimit, storage
 
 router = APIRouter(prefix="/api/mic-test", tags=["mic-test"])
 
@@ -12,7 +12,11 @@ MAX_BYTES = 10 * 1024 * 1024  # 60 с opus ≈ 0.5 МБ, mp4/aac на iOS бол
 
 
 @router.post("/upload")
-async def upload(file: UploadFile = File(...), client_duration: float | None = Form(None)) -> dict:
+async def upload(
+    request: Request, file: UploadFile = File(...), client_duration: float | None = Form(None)
+) -> dict:
+    # Страница доступна без логина (проверить микрофон до регистрации), поэтому лимит по IP
+    ratelimit.enforce(f"mic_test:{ratelimit.client_ip(request)}", 30, 3600)
     data = await file.read()
     if not data:
         raise HTTPException(400, "empty file")

@@ -50,6 +50,12 @@ class Settings(BaseSettings):
     followup_timeout_sec: float = 6.0
     calibration_model_path: str = ""
 
+    smtp_host: str = ""
+    smtp_port: int = 587
+    smtp_user: str = ""
+    smtp_password: str = ""
+    smtp_from: str = "IELTS Mock <no-reply@example.com>"
+
     google_client_id: str = ""
     admin_password: str = ""
     bot_internal_token: str = ""

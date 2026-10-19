@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from sqlalchemy import text
 
-from app.api import mic_test
+from app.api import auth, me, mic_test
 from app.config import get_settings
 from app.db import session_factory
 from app.services import storage
@@ -39,6 +39,8 @@ app = FastAPI(
     lifespan=lifespan,
 )
 app.include_router(mic_test.router)
+app.include_router(auth.router)
+app.include_router(me.router)
 
 
 @app.get("/api/health")

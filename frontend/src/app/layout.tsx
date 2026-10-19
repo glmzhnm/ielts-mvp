@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import Script from "next/script";
 import "./globals.css";
 import { t } from "@/i18n";
+import { AuthProvider } from "@/lib/auth";
+import { Header } from "@/components/Header";
 
 export const metadata: Metadata = {
   title: t("app.name"),
@@ -16,7 +18,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <body className="min-h-full flex flex-col">
         {/* SDK Telegram Mini App; вне Telegram ничего не делает */}
         <Script src="https://telegram.org/js/telegram-web-app.js" strategy="beforeInteractive" />
-        {children}
+        <AuthProvider>
+          <Header />
+          {children}
+        </AuthProvider>
       </body>
     </html>
   );

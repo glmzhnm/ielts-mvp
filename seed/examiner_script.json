@@ -1,0 +1,9 @@
+{
+  "_comment": "Реплики экзаменатора между вопросами (озвучиваются TTS и кешируются). Можно править текст.",
+  "intro": "Good morning. My name is Alex and I will be your examiner today. In this first part, I'd like to ask you some questions about yourself.",
+  "part2_intro": "Now I'm going to give you a topic, and I'd like you to talk about it for one to two minutes. Before you talk, you'll have one minute to think about what you're going to say. You can make some notes if you wish. Here is your topic.",
+  "part2_start": "All right? Remember, you have one to two minutes for this. I'll tell you when the time is up. Can you start speaking now, please?",
+  "part2_end": "Thank you.",
+  "part3_intro": "Thank you. Now I'd like to discuss with you some more general questions related to this topic.",
+  "outro": "Thank you. That is the end of the speaking test."
+}

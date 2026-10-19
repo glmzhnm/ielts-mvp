@@ -1,0 +1,26 @@
+{
+  "_comment": "Банк вопросов. code — стабильный ключ (повторный сидинг обновляет вопрос по code). part: 1/2/3. Part 3 привязывается к Part 2 по одинаковому topic. is_active=false — вопрос не попадёт в новые моки.",
+  "questions": [
+    {"code": "p1-hometown-1", "part": 1, "topic": "hometown", "text": "Let's talk about your hometown. Where is your hometown?"},
+    {"code": "p1-hometown-2", "part": 1, "topic": "hometown", "text": "What do you like most about living there?"},
+    {"code": "p1-work-1", "part": 1, "topic": "work_study", "text": "Do you work or are you a student?"},
+    {"code": "p1-work-2", "part": 1, "topic": "work_study", "text": "What do you find most interesting about your work or studies?"},
+    {
+      "code": "p2-book-1",
+      "part": 2,
+      "topic": "books",
+      "text": "Describe a book you have read that you found interesting.",
+      "cue_card_points": [
+        "what the book was",
+        "when you read it",
+        "what it was about",
+        "and explain why you found it interesting"
+      ]
+    },
+    {"code": "p3-books-1", "part": 3, "topic": "books", "text": "Do you think people read less than they used to in the past? Why?"},
+    {"code": "p3-books-2", "part": 3, "topic": "books", "text": "What are the advantages of reading books compared to watching films?"},
+    {"code": "p3-books-3", "part": 3, "topic": "books", "text": "Should parents encourage their children to read? How can they do that?"},
+    {"code": "p3-books-4", "part": 3, "topic": "books", "text": "Do you think e-books will completely replace printed books in the future?"},
+    {"code": "p3-books-5", "part": 3, "topic": "books", "text": "Why do you think some books become popular all over the world?"}
+  ]
+}
