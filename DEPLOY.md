@@ -82,3 +82,13 @@ docker compose -f docker-compose.prod.yml up -d --build    # миграции п
 - `https://ielts.example.kz` — лендинг; `/api/health` — `{"status":"ok"}`.
 - Пройти мок с телефона в Telegram и в браузере; отчёт приходит за 30–90 с, в Telegram — уведомление.
 - `/admin` → «Себестоимость» — видны реальные расходы по провайдерам.
+
+## Self-host без root (текущий прод: 192.241.120.201, rootless podman)
+Вместо nginx+certbot — Caddy, вместо R2 — SeaweedFS (`docker-compose.selfhost.yml`).
+- Код: `~/ielts-prod` — клон `~/ielts-mvp`. Обновление: `cd ~/ielts-prod && git pull && uvx podman-compose -f docker-compose.prod.yml -f docker-compose.selfhost.yml up -d --build`.
+- Домен `192-241-120-201.sslip.io` (DNS указывает на IP сам), аудио — `s3.<DOMAIN>`. В `.env`: `DOMAIN=...`,
+  `S3_PUBLIC_ENDPOINT_URL=https://s3.<DOMAIN>`; ключи S3 те же, что в `infra/seaweedfs-s3.prod.json` (в .gitignore).
+- Один раз под root (rootless не может слушать 80/443):
+  `echo 'net.ipv4.ip_unprivileged_port_start=80' > /etc/sysctl.d/90-ports.conf && sysctl --system`,
+  `firewall-cmd --permanent --add-service=http --add-service=https && firewall-cmd --reload`.
+- Автозапуск: `systemctl --user enable ielts-prod.service` (`~/.config/systemd/user/`, нужен linger).
