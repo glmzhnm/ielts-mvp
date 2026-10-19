@@ -340,3 +340,10 @@ Telegram требует HTTPS-адрес. Для локальной провер
 Все этапы 0–8 выполнены. Без ключей весь продукт работает на моках (экзамен → оценка → отчёт → админка → оплата
 fake door). Чтобы получить реальные оценки, достаточно положить ключи OpenAI и Anthropic в `.env` и перезапустить
 `backend` и `worker`; Azure добавит оценку произношения.
+
+## После MVP: LLM через OpenAI (2026-10-19)
+Ключа Anthropic нет, поэтому добавлен `OpenAiLlm` (Responses API, structured outputs из тех же Pydantic-схем,
+`reasoning.effort` = `LLM_EFFORT`/`LLM_FAST_EFFORT`, один повтор при невалидном/обрезанном ответе).
+`LLM_PROVIDER=auto` выбирает Claude, если есть `ANTHROPIC_API_KEY`, иначе OpenAI, иначе мок.
+Модели: `OPENAI_LLM_MODEL=gpt-5.5` (оценка, отчёт), `OPENAI_LLM_FAST_MODEL=gpt-5.4-mini` (follow-up, ~3 с при
+лимите 6 с). Цены gpt-моделей в `pricing.py` не сверены — проверить по прайсу OpenAI.

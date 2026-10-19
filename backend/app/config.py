@@ -37,6 +37,8 @@ class Settings(BaseSettings):
     openai_stt_model: str = "whisper-1"
     openai_tts_model: str = "tts-1"
     openai_tts_voice: str = "onyx"
+    openai_llm_model: str = "gpt-5.5"
+    openai_llm_fast_model: str = "gpt-5.4-mini"
 
     anthropic_api_key: str = ""
     llm_model: str = "claude-opus-5-5"

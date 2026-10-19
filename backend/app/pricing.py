@@ -8,6 +8,9 @@ LLM_PRICES = {
     "claude-opus-5-5": (4.00, 20.00),
     "claude-sonnet-5-5": (2.00, 10.00),
     "claude-haiku-4-5": (1.00, 5.00),
+    # OpenAI: цены не сверены с прайсом — ПРОВЕРЬ на openai.com/api/pricing
+    "gpt-5.5": (1.25, 10.00),
+    "gpt-5.4-mini": (0.25, 2.00),
 }
 STT_PER_MIN = {"whisper-1": 0.006}
 TTS_PER_1M_CHARS = {"tts-1": 15.0, "tts-1-hd": 30.0}
