@@ -5,11 +5,12 @@ services:
   s3:
     image: docker.io/chrislusf/seaweedfs:latest
     restart: unless-stopped
-    command: server -s3 -s3.config=/etc/s3.json -dir=/data -ip.bind=0.0.0.0
+    # -ip=s3: стабильный адрес мастера (IP контейнера меняется при рестарте, raft его запоминает)
+    command: server -s3 -s3.config=/etc/s3.json -dir=/data -ip=s3 -ip.bind=0.0.0.0
     ports: ["127.0.0.1:8333:8333"]
     volumes:
       - s3data:/data
-      # Ключи генерирует scripts/selfhost_init.sh, файл в .gitignore
+      # Ключи — свои для прода (файл в .gitignore). Права 644: контейнер читает его не от нашего uid
       - ./infra/seaweedfs-s3.prod.json:/etc/s3.json:ro,Z
 
   backend:
