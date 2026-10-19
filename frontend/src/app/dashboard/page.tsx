@@ -75,6 +75,9 @@ function Dashboard() {
         <Link href="/profile" className="text-blue-700 underline">
           {t("dash.profile")}
         </Link>
+        <Link href="/buy" className="text-blue-700 underline">
+          {t("dash.buy")}
+        </Link>
       </div>
 
       <section>

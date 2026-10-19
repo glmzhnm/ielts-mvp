@@ -7,7 +7,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from sqlalchemy import text
 
-from app.api import admin, auth, internal, me, mic_test, mocks, reports
+from app.api import admin, auth, internal, me, mic_test, mocks, payments, reports
 from app.config import get_settings
 from app.db import session_factory
 from app.mock import flow
@@ -48,6 +48,7 @@ app.include_router(mocks.router)
 app.include_router(reports.router)
 app.include_router(admin.router)
 app.include_router(internal.router)
+app.include_router(payments.router)
 
 # Когда мок завершён — ставим оценку в очередь RQ
 flow.on_submitted = enqueue_scoring

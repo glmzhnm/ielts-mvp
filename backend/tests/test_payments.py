@@ -1,0 +1,118 @@
+import pytest
+
+from app.models import Order, User
+from app.payments import service
+from app.payments.providers import freedompay_sig
+
+
+@pytest.fixture()
+def admin_h(client, settings, monkeypatch):
+    monkeypatch.setattr(settings, "admin_password", "pw")
+    return {
+        "Authorization": f"Bearer {client.post('/api/admin/login', json={'password': 'pw'}).json()['token']}"
+    }
+
+
+def _order(client, h, code="mock3"):
+    r = client.post("/api/orders", headers=h, json={"package_code": code})
+    assert r.status_code == 200, r.text
+    return r.json()
+
+
+def test_packages(client):
+    p = client.get("/api/payments/packages").json()
+    assert {x["code"] for x in p["packages"]} >= {"mock1", "mock3"}
+
+
+def test_fake_door_saves_intent_and_contact(client, settings, make_user, auth_header, db):
+    u = make_user()
+    h = auth_header(u)
+    o = _order(client, h)
+    assert o["mode"] == "fake_door"
+    assert (
+        client.post(f"/api/orders/{o['order_id']}/contact", headers=h, json={"contact": "@aru"}).status_code
+        == 200
+    )
+    order = db.get(Order, o["order_id"])
+    db.refresh(order)
+    assert order.contact == "@aru" and order.status == "created"
+    db.refresh(u)
+    assert u.paid_mocks_left == 0  # без оплаты ничего не начисляем
+    assert client.post("/api/orders", headers=h, json={"package_code": "nope"}).status_code == 400
+
+
+def test_manual_confirm_idempotent(client, settings, monkeypatch, make_user, auth_header, admin_h, db):
+    monkeypatch.setattr(settings, "payment_provider", "manual")
+    u = make_user()
+    o = _order(client, auth_header(u))
+    assert o["mode"] == "manual" and f"#{o['order_id']}" in o["instructions"]
+    assert client.post(f"/api/admin/orders/{o['order_id']}/confirm", headers=admin_h).json() == {
+        "granted": True
+    }
+    assert client.post(f"/api/admin/orders/{o['order_id']}/confirm", headers=admin_h).json() == {
+        "granted": False
+    }
+    db.expire_all()
+    assert db.get(User, u.id).paid_mocks_left == 3
+    assert client.get("/api/admin/orders", headers=admin_h).json()[0]["status"] == "paid"
+
+
+def test_cancelled_order_cannot_be_paid(client, make_user, auth_header, admin_h, db):
+    o = _order(client, auth_header(make_user()))
+    assert client.post(f"/api/admin/orders/{o['order_id']}/cancel", headers=admin_h).status_code == 200
+    assert client.post(f"/api/admin/orders/{o['order_id']}/confirm", headers=admin_h).status_code == 400
+
+
+def _signed(form, secret="s3cret"):
+    return {**form, "pg_sig": freedompay_sig("freedompay", form, secret)}
+
+
+def test_freedompay_webhook(client, settings, monkeypatch, make_user, auth_header, db):
+    monkeypatch.setattr(settings, "freedompay_secret_key", "s3cret")
+    u = make_user()
+    o = _order(
+        client, auth_header(u), "mock1"
+    )  # создаётся через fake door — провайдер вебхука проверяется отдельно
+    oid = o["order_id"]
+    form = {
+        "pg_order_id": str(oid),
+        "pg_payment_id": "777",
+        "pg_result": "1",
+        "pg_amount": "2990",
+        "pg_salt": "x",
+    }
+
+    bad = {**form, "pg_sig": "0" * 32}
+    assert client.post("/api/payments/webhook/freedompay", data=bad).status_code == 403
+
+    for _ in range(2):  # провайдеры повторяют вебхуки — второй не должен начислить ещё раз
+        r = client.post("/api/payments/webhook/freedompay", data=_signed(form))
+        assert r.status_code == 200 and "<pg_status>ok</pg_status>" in r.text
+    db.expire_all()
+    assert db.get(User, u.id).paid_mocks_left == 1
+
+
+def test_freedompay_amount_mismatch(client, settings, monkeypatch, make_user, auth_header, db):
+    monkeypatch.setattr(settings, "freedompay_secret_key", "s3cret")
+    u = make_user()
+    oid = _order(client, auth_header(u), "mock1")["order_id"]
+    form = {
+        "pg_order_id": str(oid),
+        "pg_payment_id": "1",
+        "pg_result": "1",
+        "pg_amount": "10",
+        "pg_salt": "x",
+    }
+    r = client.post("/api/payments/webhook/freedompay", data=_signed(form))
+    assert "rejected" in r.text
+    db.expire_all()
+    assert db.get(User, u.id).paid_mocks_left == 0
+
+
+def test_unknown_webhook_provider(client):
+    assert client.post("/api/payments/webhook/evil", data={}).status_code == 404
+
+
+def test_grant_unknown_order(db):
+    with pytest.raises(service.PaymentError):
+        service.grant_paid(db, 999, "x")

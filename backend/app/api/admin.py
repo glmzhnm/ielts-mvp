@@ -12,7 +12,8 @@ from app.admin_metrics import mae, qwk
 from app.config import get_settings
 from app.db import get_db
 from app.deps import require_admin
-from app.models import HumanRating, MockSession, RealExamResult, Score, UsageEvent, User
+from app.models import HumanRating, MockSession, Order, RealExamResult, Score, UsageEvent, User
+from app.payments.service import PaymentError, grant_paid
 from app.scoring.calibration import CRITERIA
 from app.scoring.rounding import ielts_overall
 from app.services import ratelimit, storage, tokens
@@ -252,3 +253,38 @@ def costs(date_from: str | None = None, date_to: str | None = None, db: Session 
             for p, op, n, c, it, ot, a, ch in by_op
         ],
     }  # fmt: skip
+
+
+@router.get("/orders", dependencies=admin_only)
+def list_orders(db: Session = Depends(get_db)) -> list[dict]:
+    rows = db.scalars(select(Order).order_by(Order.created_at.desc()).limit(300))
+    return [
+        {
+            "id": o.id, "user": _user_label(o.user), "package_code": o.package_code, "mocks_count": o.mocks_count,
+            "amount_kzt": o.amount_kzt, "status": o.status, "provider": o.provider, "contact": o.contact,
+            "created_at": o.created_at, "paid_at": o.paid_at,
+        }
+        for o in rows
+    ]  # fmt: skip
+
+
+@router.post("/orders/{order_id}/confirm", dependencies=admin_only)
+def confirm_order(order_id: int, db: Session = Depends(get_db)) -> dict:
+    """Ручное подтверждение оплаты (ManualProvider). Повторное нажатие ничего не начислит."""
+    try:
+        granted = grant_paid(db, order_id, f"manual-{order_id}")
+    except PaymentError as e:
+        raise HTTPException(400, str(e)) from e
+    return {"granted": granted}
+
+
+@router.post("/orders/{order_id}/cancel", dependencies=admin_only)
+def cancel_order(order_id: int, db: Session = Depends(get_db)) -> dict:
+    o = db.get(Order, order_id)
+    if o is None:
+        raise HTTPException(404, "not_found")
+    if o.status != "created":
+        raise HTTPException(400, f"order_in_status_{o.status}")
+    o.status = "cancelled"
+    db.commit()
+    return {"status": o.status}
