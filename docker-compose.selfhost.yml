@@ -1,0 +1,37 @@
+# Self-host дополнение к docker-compose.prod.yml: свой S3 (SeaweedFS) вместо R2 и Caddy вместо nginx+certbot.
+# Нужно, когда на сервере нет root (rootless podman). См. DEPLOY.md, раздел «Self-host без root».
+# Запуск: podman-compose -f docker-compose.prod.yml -f docker-compose.selfhost.yml up -d --build
+services:
+  s3:
+    image: docker.io/chrislusf/seaweedfs:latest
+    restart: unless-stopped
+    command: server -s3 -s3.config=/etc/s3.json -dir=/data -ip.bind=0.0.0.0
+    ports: ["127.0.0.1:8333:8333"]
+    volumes:
+      - s3data:/data
+      # Ключи генерирует scripts/selfhost_init.sh, файл в .gitignore
+      - ./infra/seaweedfs-s3.prod.json:/etc/s3.json:ro,Z
+
+  backend:
+    depends_on:
+      postgres: {condition: service_healthy}
+      redis: {condition: service_started}
+      s3: {condition: service_started}
+
+  # network_mode: host — чтобы Caddy видел настоящий IP клиента (rootless port forwarding его теряет)
+  caddy:
+    image: docker.io/library/caddy:2-alpine
+    restart: unless-stopped
+    network_mode: host
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./infra/Caddyfile:/etc/caddy/Caddyfile:ro,Z
+      - caddydata:/data
+      - caddyconfig:/config
+    depends_on: [backend, frontend]
+
+volumes:
+  s3data:
+  caddydata:
+  caddyconfig:

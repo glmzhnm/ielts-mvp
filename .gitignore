@@ -14,3 +14,4 @@ frontend/out/
 *.log
 backups/
 scratch/
+infra/seaweedfs-s3.prod.json

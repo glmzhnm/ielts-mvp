@@ -1,0 +1,30 @@
+# HTTPS для self-host варианта (docker-compose.selfhost.yml): Caddy сам получает и продлевает
+# сертификат Let's Encrypt. Аналог infra/nginx.conf, но без root и certbot.
+# DOMAIN задаётся в .env, например 192-241-120-201.sslip.io. Аудио (SeaweedFS) — на s3.<DOMAIN>.
+{$DOMAIN} {
+	# Ответы до 2 минут речи (mp4 с iOS) — с запасом
+	request_body {
+		max_size 20MB
+	}
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+		# microphone=(self): запись голоса разрешена только нашему сайту. X-Frame-Options не ставим — Telegram Web
+		Permissions-Policy "microphone=(self), camera=()"
+	}
+	handle /api/* {
+		# X-Forwarded-For ПЕРЕЗАПИСЫВАЕМ реальным IP клиента — иначе rate limit можно обойти
+		reverse_proxy 127.0.0.1:8000 {
+			header_up X-Forwarded-For {remote_host}
+		}
+	}
+	handle {
+		reverse_proxy 127.0.0.1:3000
+	}
+}
+
+# Presigned URL подписаны с Host s3.<DOMAIN>; Caddy передаёт Host как есть, подпись сходится
+s3.{$DOMAIN} {
+	reverse_proxy 127.0.0.1:8333
+}
