@@ -76,7 +76,7 @@ def start_mock(user: User = Depends(current_user), db: Session = Depends(get_db)
             db.rollback()
             raise HTTPException(402, "no_mocks_left")
     try:
-        plan = flow.build_plan(db)
+        plan = flow.build_plan(db, user_id=user.id)
     except flow.FlowError as e:
         db.rollback()
         raise HTTPException(e.status, e.code) from e

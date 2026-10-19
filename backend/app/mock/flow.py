@@ -21,7 +21,9 @@ from app.services.speech import examiner_script, speech_item
 
 log = logging.getLogger(__name__)
 
-PART1_COUNT = 4
+PART1_COUNT = 4  # 2 темы по 2 вопроса
+# С этих тем экзаменатор начинает Part 1; вторая тема — любая другая
+CORE_P1_TOPICS = {"work_study", "hometown", "home"}
 PART3_SLOTS = ["bank", "followup", "bank", "followup"]
 
 # Параметры записи для фронта: лимит длины, тишина = конец ответа, «так и не начал говорить»
@@ -45,33 +47,60 @@ class FlowError(Exception):
 # --- План -----------------------------------------------------------------------------------
 
 
-def build_plan(db: Session, rng: random.Random | None = None) -> dict:
+def _used_by_user(db: Session, user_id: int | None) -> tuple[set[int], set[int]]:
+    """Вопросы Part 1 и карточки Part 2 из прошлых моков пользователя — чтобы не повторять их."""
+    if user_id is None:
+        return set(), set()
+    p1, cards = set(), set()
+    for plan in db.scalars(select(MockSession.plan_json).where(MockSession.user_id == user_id)):
+        p1.update((plan or {}).get("part1", []))
+        if (plan or {}).get("part2"):
+            cards.add(plan["part2"])
+    return p1, cards
+
+
+def _fresh(items: list, used: set) -> list:
+    """Ещё не использованные элементы; если все уже были — все (банк пошёл по второму кругу)."""
+    return [x for x in items if x not in used] or items
+
+
+def build_plan(db: Session, rng: random.Random | None = None, user_id: int | None = None) -> dict:
     rng = rng or random.Random()
     active = list(db.scalars(select(Question).where(Question.is_active.is_(True)).order_by(Question.code)))
     by_part: dict[int, list[Question]] = {1: [], 2: [], 3: []}
     for q in active:
         by_part.setdefault(q.part, []).append(q)
+    used_p1, used_cards = _used_by_user(db, user_id)
 
-    # Part 1: перемешиваем темы, внутри темы порядок как в банке (первый вопрос темы — вводный)
+    # Part 1, как на экзамене: вводная тема (работа/учёба/дом), затем случайная. Из темы — её первый
+    # (вводный) вопрос + случайные из остальных. Темы, которые пользователь уже проходил, — в последнюю очередь.
     topics: dict[str, list[Question]] = {}
     for q in by_part[1]:
         topics.setdefault(q.topic, []).append(q)
-    topic_names = list(topics)
-    rng.shuffle(topic_names)
+    used_topics = {q.topic for q in by_part[1] if q.id in used_p1}
+    core = [t for t in topics if t in CORE_P1_TOPICS]
+    other = [t for t in topics if t not in CORE_P1_TOPICS]
+    chosen = [rng.choice(_fresh(core, used_topics))] if core else []
+    rest = [t for t in other if t not in chosen] or [t for t in core if t not in chosen]
+    rng.shuffle(rest)
+    chosen += sorted(rest, key=lambda t: t in used_topics)
     part1: list[int] = []
-    for name in topic_names:
-        for q in topics[name]:
-            if len(part1) < PART1_COUNT:
-                part1.append(q.id)
+    per_topic = PART1_COUNT // 2
+    for name in chosen:
+        qs = topics[name]
+        picked = [qs[0], *rng.sample(qs[1:], min(per_topic - 1, len(qs) - 1))]
+        part1 += [q.id for q in picked][: PART1_COUNT - len(part1)]
+        if len(part1) >= PART1_COUNT:
+            break
 
-    # Part 2: карточка, для которой есть хотя бы 2 вопроса Part 3 той же темы
+    # Part 2: карточка, для которой есть хотя бы 2 вопроса Part 3 той же темы; новые для пользователя — первыми
     p3_by_topic: dict[str, list[Question]] = {}
     for q in by_part[3]:
         p3_by_topic.setdefault(q.topic, []).append(q)
     cards = [c for c in by_part[2] if len(p3_by_topic.get(c.topic, [])) >= 2] or by_part[2]
     if not part1 or not cards:
         raise FlowError("question_bank_empty", 500)
-    card = rng.choice(cards)
+    card = rng.choice([c for c in cards if c.id not in used_cards] or cards)
     bank = [q.id for q in p3_by_topic.get(card.topic, [])]
     rng.shuffle(bank)
     return {"part1": part1, "part2": card.id, "part3_bank": bank, "part3_slots": PART3_SLOTS, "resolved": {}}

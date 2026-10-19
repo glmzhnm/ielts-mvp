@@ -1,10 +1,30 @@
 {
   "_comment": "Банк вопросов. code — стабильный ключ (повторный сидинг обновляет вопрос по code). part: 1/2/3. Part 3 привязывается к Part 2 по одинаковому topic. is_active=false — вопрос не попадёт в новые моки.",
   "questions": [
-    {"code": "p1-hometown-1", "part": 1, "topic": "hometown", "text": "Let's talk about your hometown. Where is your hometown?"},
-    {"code": "p1-hometown-2", "part": 1, "topic": "hometown", "text": "What do you like most about living there?"},
-    {"code": "p1-work-1", "part": 1, "topic": "work_study", "text": "Do you work or are you a student?"},
-    {"code": "p1-work-2", "part": 1, "topic": "work_study", "text": "What do you find most interesting about your work or studies?"},
+    {
+      "code": "p1-hometown-1",
+      "part": 1,
+      "topic": "hometown",
+      "text": "Let's talk about your hometown. Where is your hometown?"
+    },
+    {
+      "code": "p1-hometown-2",
+      "part": 1,
+      "topic": "hometown",
+      "text": "What do you like most about living there?"
+    },
+    {
+      "code": "p1-work-1",
+      "part": 1,
+      "topic": "work_study",
+      "text": "Do you work or are you a student?"
+    },
+    {
+      "code": "p1-work-2",
+      "part": 1,
+      "topic": "work_study",
+      "text": "What do you find most interesting about your work or studies?"
+    },
     {
       "code": "p2-book-1",
       "part": 2,
@@ -17,10 +37,2921 @@
         "and explain why you found it interesting"
       ]
     },
-    {"code": "p3-books-1", "part": 3, "topic": "books", "text": "Do you think people read less than they used to in the past? Why?"},
-    {"code": "p3-books-2", "part": 3, "topic": "books", "text": "What are the advantages of reading books compared to watching films?"},
-    {"code": "p3-books-3", "part": 3, "topic": "books", "text": "Should parents encourage their children to read? How can they do that?"},
-    {"code": "p3-books-4", "part": 3, "topic": "books", "text": "Do you think e-books will completely replace printed books in the future?"},
-    {"code": "p3-books-5", "part": 3, "topic": "books", "text": "Why do you think some books become popular all over the world?"}
+    {
+      "code": "p3-books-1",
+      "part": 3,
+      "topic": "books",
+      "text": "Do you think people read less than they used to in the past? Why?"
+    },
+    {
+      "code": "p3-books-2",
+      "part": 3,
+      "topic": "books",
+      "text": "What are the advantages of reading books compared to watching films?"
+    },
+    {
+      "code": "p3-books-3",
+      "part": 3,
+      "topic": "books",
+      "text": "Should parents encourage their children to read? How can they do that?"
+    },
+    {
+      "code": "p3-books-4",
+      "part": 3,
+      "topic": "books",
+      "text": "Do you think e-books will completely replace printed books in the future?"
+    },
+    {
+      "code": "p3-books-5",
+      "part": 3,
+      "topic": "books",
+      "text": "Why do you think some books become popular all over the world?"
+    },
+    {
+      "code": "p1-hometown-3",
+      "part": 1,
+      "topic": "hometown",
+      "text": "Has your hometown changed much since you were a child?"
+    },
+    {
+      "code": "p1-hometown-4",
+      "part": 1,
+      "topic": "hometown",
+      "text": "Would you like to live there in the future? Why or why not?"
+    },
+    {
+      "code": "p1-work-3",
+      "part": 1,
+      "topic": "work_study",
+      "text": "Why did you choose this job or subject?"
+    },
+    {
+      "code": "p1-work-4",
+      "part": 1,
+      "topic": "work_study",
+      "text": "What would you like to do after you finish your studies, or in your next job?"
+    },
+    {
+      "code": "p1-home-1",
+      "part": 1,
+      "topic": "home",
+      "text": "Let's talk about where you live. Do you live in a house or a flat?"
+    },
+    {
+      "code": "p1-home-2",
+      "part": 1,
+      "topic": "home",
+      "text": "Which room in your home do you like the most? Why?"
+    },
+    {
+      "code": "p1-home-3",
+      "part": 1,
+      "topic": "home",
+      "text": "What would you like to change about your home?"
+    },
+    {
+      "code": "p1-home-4",
+      "part": 1,
+      "topic": "home",
+      "text": "Do you plan to live there for a long time?"
+    },
+    {
+      "code": "p1-food-1",
+      "part": 1,
+      "topic": "food",
+      "text": "Let's talk about food. What kind of food do you like to eat?"
+    },
+    {
+      "code": "p1-food-2",
+      "part": 1,
+      "topic": "food",
+      "text": "Is there any food you didn't like as a child but enjoy now?"
+    },
+    {
+      "code": "p1-food-3",
+      "part": 1,
+      "topic": "food",
+      "text": "Do you prefer eating at home or eating out?"
+    },
+    {
+      "code": "p1-food-4",
+      "part": 1,
+      "topic": "food",
+      "text": "What is a traditional dish from your country that you would recommend?"
+    },
+    {
+      "code": "p1-music-1",
+      "part": 1,
+      "topic": "music",
+      "text": "Let's talk about music. What kind of music do you enjoy?"
+    },
+    {
+      "code": "p1-music-2",
+      "part": 1,
+      "topic": "music",
+      "text": "When do you usually listen to music?"
+    },
+    {
+      "code": "p1-music-3",
+      "part": 1,
+      "topic": "music",
+      "text": "Did you learn to play a musical instrument as a child?"
+    },
+    {
+      "code": "p1-music-4",
+      "part": 1,
+      "topic": "music",
+      "text": "Has your taste in music changed over the years?"
+    },
+    {
+      "code": "p1-weather-1",
+      "part": 1,
+      "topic": "weather",
+      "text": "Let's talk about the weather. What's the weather usually like where you live?"
+    },
+    {
+      "code": "p1-weather-2",
+      "part": 1,
+      "topic": "weather",
+      "text": "What kind of weather do you like best?"
+    },
+    {
+      "code": "p1-weather-3",
+      "part": 1,
+      "topic": "weather",
+      "text": "Does the weather ever affect your mood?"
+    },
+    {
+      "code": "p1-weather-4",
+      "part": 1,
+      "topic": "weather",
+      "text": "Do you check the weather forecast often?"
+    },
+    {
+      "code": "p1-sport-1",
+      "part": 1,
+      "topic": "sport",
+      "text": "Let's talk about sport. Do you do any sport or exercise?"
+    },
+    {
+      "code": "p1-sport-2",
+      "part": 1,
+      "topic": "sport",
+      "text": "What sports are popular in your country?"
+    },
+    {
+      "code": "p1-sport-3",
+      "part": 1,
+      "topic": "sport",
+      "text": "Did you play any sports at school?"
+    },
+    {
+      "code": "p1-sport-4",
+      "part": 1,
+      "topic": "sport",
+      "text": "Do you prefer watching sport or doing it yourself?"
+    },
+    {
+      "code": "p1-reading_habits-1",
+      "part": 1,
+      "topic": "reading_habits",
+      "text": "Let's talk about reading. Do you like reading?"
+    },
+    {
+      "code": "p1-reading_habits-2",
+      "part": 1,
+      "topic": "reading_habits",
+      "text": "What kind of things do you usually read?"
+    },
+    {
+      "code": "p1-reading_habits-3",
+      "part": 1,
+      "topic": "reading_habits",
+      "text": "Do you prefer reading on paper or on a screen?"
+    },
+    {
+      "code": "p1-reading_habits-4",
+      "part": 1,
+      "topic": "reading_habits",
+      "text": "Did you read a lot when you were a child?"
+    },
+    {
+      "code": "p1-travel-1",
+      "part": 1,
+      "topic": "travel",
+      "text": "Let's talk about travelling. Do you like travelling?"
+    },
+    {
+      "code": "p1-travel-2",
+      "part": 1,
+      "topic": "travel",
+      "text": "Where did you go on your last trip?"
+    },
+    {
+      "code": "p1-travel-3",
+      "part": 1,
+      "topic": "travel",
+      "text": "Do you prefer travelling alone or with other people?"
+    },
+    {
+      "code": "p1-travel-4",
+      "part": 1,
+      "topic": "travel",
+      "text": "Is there a place you would really like to visit in the future?"
+    },
+    {
+      "code": "p1-shopping-1",
+      "part": 1,
+      "topic": "shopping",
+      "text": "Let's talk about shopping. Do you enjoy shopping?"
+    },
+    {
+      "code": "p1-shopping-2",
+      "part": 1,
+      "topic": "shopping",
+      "text": "Do you prefer shopping online or in shops?"
+    },
+    {
+      "code": "p1-shopping-3",
+      "part": 1,
+      "topic": "shopping",
+      "text": "What was the last thing you bought?"
+    },
+    {
+      "code": "p1-shopping-4",
+      "part": 1,
+      "topic": "shopping",
+      "text": "Is there anything you would never buy online?"
+    },
+    {
+      "code": "p1-friends-1",
+      "part": 1,
+      "topic": "friends",
+      "text": "Let's talk about friends. Do you have a lot of friends?"
+    },
+    {
+      "code": "p1-friends-2",
+      "part": 1,
+      "topic": "friends",
+      "text": "How do you usually spend time with your friends?"
+    },
+    {
+      "code": "p1-friends-3",
+      "part": 1,
+      "topic": "friends",
+      "text": "Is it easy for you to make new friends?"
+    },
+    {
+      "code": "p1-friends-4",
+      "part": 1,
+      "topic": "friends",
+      "text": "Are your friends mostly similar to you or different from you?"
+    },
+    {
+      "code": "p1-free_time-1",
+      "part": 1,
+      "topic": "free_time",
+      "text": "Let's talk about your free time. What do you usually do in your free time?"
+    },
+    {
+      "code": "p1-free_time-2",
+      "part": 1,
+      "topic": "free_time",
+      "text": "Do you have more free time now than a few years ago?"
+    },
+    {
+      "code": "p1-free_time-3",
+      "part": 1,
+      "topic": "free_time",
+      "text": "Do you prefer spending free time alone or with others?"
+    },
+    {
+      "code": "p1-free_time-4",
+      "part": 1,
+      "topic": "free_time",
+      "text": "Is there a hobby you would like to try in the future?"
+    },
+    {
+      "code": "p1-mobile_phones-1",
+      "part": 1,
+      "topic": "mobile_phones",
+      "text": "Let's talk about mobile phones. How often do you use your phone?"
+    },
+    {
+      "code": "p1-mobile_phones-2",
+      "part": 1,
+      "topic": "mobile_phones",
+      "text": "What do you use your phone for most?"
+    },
+    {
+      "code": "p1-mobile_phones-3",
+      "part": 1,
+      "topic": "mobile_phones",
+      "text": "Could you live without your phone for a week?"
+    },
+    {
+      "code": "p1-mobile_phones-4",
+      "part": 1,
+      "topic": "mobile_phones",
+      "text": "How old were you when you got your first phone?"
+    },
+    {
+      "code": "p1-internet-1",
+      "part": 1,
+      "topic": "internet",
+      "text": "Let's talk about the internet. How much time do you spend online every day?"
+    },
+    {
+      "code": "p1-internet-2",
+      "part": 1,
+      "topic": "internet",
+      "text": "What websites or apps do you use most?"
+    },
+    {
+      "code": "p1-internet-3",
+      "part": 1,
+      "topic": "internet",
+      "text": "Do you think you spend too much time on the internet?"
+    },
+    {
+      "code": "p1-internet-4",
+      "part": 1,
+      "topic": "internet",
+      "text": "How did you use the internet when you were younger?"
+    },
+    {
+      "code": "p1-films-1",
+      "part": 1,
+      "topic": "films",
+      "text": "Let's talk about films. Do you like watching films?"
+    },
+    {
+      "code": "p1-films-2",
+      "part": 1,
+      "topic": "films",
+      "text": "What kind of films do you usually watch?"
+    },
+    {
+      "code": "p1-films-3",
+      "part": 1,
+      "topic": "films",
+      "text": "Do you prefer watching films at home or in the cinema?"
+    },
+    {
+      "code": "p1-films-4",
+      "part": 1,
+      "topic": "films",
+      "text": "Is there a film you have watched more than once?"
+    },
+    {
+      "code": "p1-transport-1",
+      "part": 1,
+      "topic": "transport",
+      "text": "Let's talk about transport. How do you usually get around your city?"
+    },
+    {
+      "code": "p1-transport-2",
+      "part": 1,
+      "topic": "transport",
+      "text": "Is public transport good where you live?"
+    },
+    {
+      "code": "p1-transport-3",
+      "part": 1,
+      "topic": "transport",
+      "text": "Do you prefer walking or taking transport for short distances?"
+    },
+    {
+      "code": "p1-transport-4",
+      "part": 1,
+      "topic": "transport",
+      "text": "How do you think transport in your city will change in the future?"
+    },
+    {
+      "code": "p1-mornings-1",
+      "part": 1,
+      "topic": "mornings",
+      "text": "Let's talk about mornings. Are you a morning person?"
+    },
+    {
+      "code": "p1-mornings-2",
+      "part": 1,
+      "topic": "mornings",
+      "text": "What do you usually do in the morning?"
+    },
+    {
+      "code": "p1-mornings-3",
+      "part": 1,
+      "topic": "mornings",
+      "text": "Has your morning routine changed recently?"
+    },
+    {
+      "code": "p1-mornings-4",
+      "part": 1,
+      "topic": "mornings",
+      "text": "What makes a good start to the day for you?"
+    },
+    {
+      "code": "p1-sleep-1",
+      "part": 1,
+      "topic": "sleep",
+      "text": "Let's talk about sleep. How many hours do you usually sleep?"
+    },
+    {
+      "code": "p1-sleep-2",
+      "part": 1,
+      "topic": "sleep",
+      "text": "Do you ever take a nap during the day?"
+    },
+    {
+      "code": "p1-sleep-3",
+      "part": 1,
+      "topic": "sleep",
+      "text": "What do you do when you can't fall asleep?"
+    },
+    {
+      "code": "p1-sleep-4",
+      "part": 1,
+      "topic": "sleep",
+      "text": "Do you think people today get enough sleep?"
+    },
+    {
+      "code": "p1-cooking-1",
+      "part": 1,
+      "topic": "cooking",
+      "text": "Let's talk about cooking. Do you like cooking?"
+    },
+    {
+      "code": "p1-cooking-2",
+      "part": 1,
+      "topic": "cooking",
+      "text": "Who usually cooks in your family?"
+    },
+    {
+      "code": "p1-cooking-3",
+      "part": 1,
+      "topic": "cooking",
+      "text": "What was the first dish you learned to cook?"
+    },
+    {
+      "code": "p1-cooking-4",
+      "part": 1,
+      "topic": "cooking",
+      "text": "Would you like to take a cooking class?"
+    },
+    {
+      "code": "p1-photography-1",
+      "part": 1,
+      "topic": "photography",
+      "text": "Let's talk about photos. Do you like taking photos?"
+    },
+    {
+      "code": "p1-photography-2",
+      "part": 1,
+      "topic": "photography",
+      "text": "What do you usually take photos of?"
+    },
+    {
+      "code": "p1-photography-3",
+      "part": 1,
+      "topic": "photography",
+      "text": "Do you prefer taking photos with a phone or a camera?"
+    },
+    {
+      "code": "p1-photography-4",
+      "part": 1,
+      "topic": "photography",
+      "text": "Do you keep printed photos at home?"
+    },
+    {
+      "code": "p1-birthdays-1",
+      "part": 1,
+      "topic": "birthdays",
+      "text": "Let's talk about birthdays. How do you usually celebrate your birthday?"
+    },
+    {
+      "code": "p1-birthdays-2",
+      "part": 1,
+      "topic": "birthdays",
+      "text": "Which birthday do you remember the most?"
+    },
+    {
+      "code": "p1-birthdays-3",
+      "part": 1,
+      "topic": "birthdays",
+      "text": "Do you prefer giving or receiving birthday presents?"
+    },
+    {
+      "code": "p1-birthdays-4",
+      "part": 1,
+      "topic": "birthdays",
+      "text": "Are birthdays important in your culture?"
+    },
+    {
+      "code": "p1-holidays-1",
+      "part": 1,
+      "topic": "holidays",
+      "text": "Let's talk about holidays. What is your favourite public holiday?"
+    },
+    {
+      "code": "p1-holidays-2",
+      "part": 1,
+      "topic": "holidays",
+      "text": "How do people in your country celebrate it?"
+    },
+    {
+      "code": "p1-holidays-3",
+      "part": 1,
+      "topic": "holidays",
+      "text": "Do you prefer spending holidays at home or travelling?"
+    },
+    {
+      "code": "p1-holidays-4",
+      "part": 1,
+      "topic": "holidays",
+      "text": "How did you spend your last holiday?"
+    },
+    {
+      "code": "p1-art-1",
+      "part": 1,
+      "topic": "art",
+      "text": "Let's talk about art. Are you interested in art?"
+    },
+    {
+      "code": "p1-art-2",
+      "part": 1,
+      "topic": "art",
+      "text": "Have you ever been to an art gallery or museum?"
+    },
+    {
+      "code": "p1-art-3",
+      "part": 1,
+      "topic": "art",
+      "text": "Did you enjoy drawing or painting as a child?"
+    },
+    {
+      "code": "p1-art-4",
+      "part": 1,
+      "topic": "art",
+      "text": "Is there any art in your home?"
+    },
+    {
+      "code": "p1-nature-1",
+      "part": 1,
+      "topic": "nature",
+      "text": "Let's talk about nature. Do you like spending time in nature?"
+    },
+    {
+      "code": "p1-nature-2",
+      "part": 1,
+      "topic": "nature",
+      "text": "Are there any parks or natural areas near where you live?"
+    },
+    {
+      "code": "p1-nature-3",
+      "part": 1,
+      "topic": "nature",
+      "text": "Did you spend a lot of time outdoors as a child?"
+    },
+    {
+      "code": "p1-nature-4",
+      "part": 1,
+      "topic": "nature",
+      "text": "Would you prefer to live in the countryside or in a city?"
+    },
+    {
+      "code": "p1-animals-1",
+      "part": 1,
+      "topic": "animals",
+      "text": "Let's talk about animals. Do you have a pet?"
+    },
+    {
+      "code": "p1-animals-2",
+      "part": 1,
+      "topic": "animals",
+      "text": "What animals are popular as pets in your country?"
+    },
+    {
+      "code": "p1-animals-3",
+      "part": 1,
+      "topic": "animals",
+      "text": "Did you have a pet when you were a child?"
+    },
+    {
+      "code": "p1-animals-4",
+      "part": 1,
+      "topic": "animals",
+      "text": "Which wild animal would you most like to see?"
+    },
+    {
+      "code": "p1-clothes-1",
+      "part": 1,
+      "topic": "clothes",
+      "text": "Let's talk about clothes. What kind of clothes do you usually wear?"
+    },
+    {
+      "code": "p1-clothes-2",
+      "part": 1,
+      "topic": "clothes",
+      "text": "Do you wear different clothes on weekdays and at weekends?"
+    },
+    {
+      "code": "p1-clothes-3",
+      "part": 1,
+      "topic": "clothes",
+      "text": "Do you care about fashion?"
+    },
+    {
+      "code": "p1-clothes-4",
+      "part": 1,
+      "topic": "clothes",
+      "text": "Where do you usually buy your clothes?"
+    },
+    {
+      "code": "p1-colours-1",
+      "part": 1,
+      "topic": "colours",
+      "text": "Let's talk about colours. What is your favourite colour?"
+    },
+    {
+      "code": "p1-colours-2",
+      "part": 1,
+      "topic": "colours",
+      "text": "Are there any colours you don't like?"
+    },
+    {
+      "code": "p1-colours-3",
+      "part": 1,
+      "topic": "colours",
+      "text": "What colour is your room?"
+    },
+    {
+      "code": "p1-colours-4",
+      "part": 1,
+      "topic": "colours",
+      "text": "Do colours affect how you feel?"
+    },
+    {
+      "code": "p1-social_media-1",
+      "part": 1,
+      "topic": "social_media",
+      "text": "Let's talk about social media. Which social media do you use?"
+    },
+    {
+      "code": "p1-social_media-2",
+      "part": 1,
+      "topic": "social_media",
+      "text": "What kind of things do you post online?"
+    },
+    {
+      "code": "p1-social_media-3",
+      "part": 1,
+      "topic": "social_media",
+      "text": "Do you think you spend too much time on social media?"
+    },
+    {
+      "code": "p1-social_media-4",
+      "part": 1,
+      "topic": "social_media",
+      "text": "Have you ever taken a break from social media?"
+    },
+    {
+      "code": "p1-neighbours-1",
+      "part": 1,
+      "topic": "neighbours",
+      "text": "Let's talk about your neighbours. Do you know your neighbours well?"
+    },
+    {
+      "code": "p1-neighbours-2",
+      "part": 1,
+      "topic": "neighbours",
+      "text": "How often do you see or talk to them?"
+    },
+    {
+      "code": "p1-neighbours-3",
+      "part": 1,
+      "topic": "neighbours",
+      "text": "Have your neighbours ever helped you?"
+    },
+    {
+      "code": "p1-neighbours-4",
+      "part": 1,
+      "topic": "neighbours",
+      "text": "What makes a good neighbour?"
+    },
+    {
+      "code": "p1-weekends-1",
+      "part": 1,
+      "topic": "weekends",
+      "text": "Let's talk about weekends. What do you usually do at the weekend?"
+    },
+    {
+      "code": "p1-weekends-2",
+      "part": 1,
+      "topic": "weekends",
+      "text": "What did you do last weekend?"
+    },
+    {
+      "code": "p1-weekends-3",
+      "part": 1,
+      "topic": "weekends",
+      "text": "Do you prefer busy or relaxing weekends?"
+    },
+    {
+      "code": "p1-weekends-4",
+      "part": 1,
+      "topic": "weekends",
+      "text": "Are your weekends different now from when you were a child?"
+    },
+    {
+      "code": "p1-languages-1",
+      "part": 1,
+      "topic": "languages",
+      "text": "Let's talk about languages. What languages can you speak?"
+    },
+    {
+      "code": "p1-languages-2",
+      "part": 1,
+      "topic": "languages",
+      "text": "Why are you learning English?"
+    },
+    {
+      "code": "p1-languages-3",
+      "part": 1,
+      "topic": "languages",
+      "text": "What do you find most difficult about learning English?"
+    },
+    {
+      "code": "p1-languages-4",
+      "part": 1,
+      "topic": "languages",
+      "text": "Would you like to learn another language in the future?"
+    },
+    {
+      "code": "p1-handwriting-1",
+      "part": 1,
+      "topic": "handwriting",
+      "text": "Let's talk about handwriting. Do you write by hand much these days?"
+    },
+    {
+      "code": "p1-handwriting-2",
+      "part": 1,
+      "topic": "handwriting",
+      "text": "Is your handwriting easy to read?"
+    },
+    {
+      "code": "p1-handwriting-3",
+      "part": 1,
+      "topic": "handwriting",
+      "text": "When did you last write a card or a letter by hand?"
+    },
+    {
+      "code": "p1-handwriting-4",
+      "part": 1,
+      "topic": "handwriting",
+      "text": "Do you think children should still learn handwriting at school?"
+    },
+    {
+      "code": "p2-person_admire-1",
+      "part": 2,
+      "topic": "person_admire",
+      "text": "Describe a person you admire.",
+      "cue_card_points": [
+        "who this person is",
+        "how you know them",
+        "what they have done",
+        "and explain why you admire them"
+      ]
+    },
+    {
+      "code": "p3-person_admire-1",
+      "part": 3,
+      "topic": "person_admire",
+      "text": "What qualities make someone a good role model?"
+    },
+    {
+      "code": "p3-person_admire-2",
+      "part": 3,
+      "topic": "person_admire",
+      "text": "Do you think celebrities are good role models for young people?"
+    },
+    {
+      "code": "p3-person_admire-3",
+      "part": 3,
+      "topic": "person_admire",
+      "text": "Who do children admire more today, family members or famous people?"
+    },
+    {
+      "code": "p3-person_admire-4",
+      "part": 3,
+      "topic": "person_admire",
+      "text": "Is it important for young people to have someone to look up to? Why?"
+    },
+    {
+      "code": "p3-person_admire-5",
+      "part": 3,
+      "topic": "person_admire",
+      "text": "How has social media changed the kind of people we admire?"
+    },
+    {
+      "code": "p2-teacher-1",
+      "part": 2,
+      "topic": "teacher",
+      "text": "Describe a teacher who has influenced you.",
+      "cue_card_points": [
+        "who the teacher was",
+        "what subject they taught",
+        "what they were like",
+        "and explain how they influenced you"
+      ]
+    },
+    {
+      "code": "p3-teacher-1",
+      "part": 3,
+      "topic": "teacher",
+      "text": "What makes a good teacher?"
+    },
+    {
+      "code": "p3-teacher-2",
+      "part": 3,
+      "topic": "teacher",
+      "text": "Do you think teachers are respected enough in your country?"
+    },
+    {
+      "code": "p3-teacher-3",
+      "part": 3,
+      "topic": "teacher",
+      "text": "Will technology ever replace teachers?"
+    },
+    {
+      "code": "p3-teacher-4",
+      "part": 3,
+      "topic": "teacher",
+      "text": "Should teachers be friends with their students?"
+    },
+    {
+      "code": "p3-teacher-5",
+      "part": 3,
+      "topic": "teacher",
+      "text": "How has the role of teachers changed compared with the past?"
+    },
+    {
+      "code": "p2-old_person-1",
+      "part": 2,
+      "topic": "old_person",
+      "text": "Describe an elderly person you know and enjoy spending time with.",
+      "cue_card_points": [
+        "who this person is",
+        "how you know them",
+        "what you do together",
+        "and explain why you enjoy spending time with them"
+      ]
+    },
+    {
+      "code": "p3-old_person-1",
+      "part": 3,
+      "topic": "old_person",
+      "text": "What can young people learn from older people?"
+    },
+    {
+      "code": "p3-old_person-2",
+      "part": 3,
+      "topic": "old_person",
+      "text": "How are elderly people looked after in your country?"
+    },
+    {
+      "code": "p3-old_person-3",
+      "part": 3,
+      "topic": "old_person",
+      "text": "Is it better for old people to live with their families or in care homes?"
+    },
+    {
+      "code": "p3-old_person-4",
+      "part": 3,
+      "topic": "old_person",
+      "text": "Do you think older people find it hard to adapt to new technology?"
+    },
+    {
+      "code": "p3-old_person-5",
+      "part": 3,
+      "topic": "old_person",
+      "text": "How do you think life for old people will change in the future?"
+    },
+    {
+      "code": "p2-friend-1",
+      "part": 2,
+      "topic": "friend",
+      "text": "Describe a friend you have known for a long time.",
+      "cue_card_points": [
+        "who this friend is",
+        "how and when you met",
+        "what you usually do together",
+        "and explain why your friendship has lasted"
+      ]
+    },
+    {
+      "code": "p3-friend-1",
+      "part": 3,
+      "topic": "friend",
+      "text": "Is it easier to make friends as a child or as an adult?"
+    },
+    {
+      "code": "p3-friend-2",
+      "part": 3,
+      "topic": "friend",
+      "text": "How has the internet changed the way people make friends?"
+    },
+    {
+      "code": "p3-friend-3",
+      "part": 3,
+      "topic": "friend",
+      "text": "Can online friends be as close as friends in real life?"
+    },
+    {
+      "code": "p3-friend-4",
+      "part": 3,
+      "topic": "friend",
+      "text": "Why do some friendships end?"
+    },
+    {
+      "code": "p3-friend-5",
+      "part": 3,
+      "topic": "friend",
+      "text": "Do you think people today have fewer close friends than in the past?"
+    },
+    {
+      "code": "p2-famous_person-1",
+      "part": 2,
+      "topic": "famous_person",
+      "text": "Describe a famous person you would like to meet.",
+      "cue_card_points": [
+        "who this person is",
+        "what they are famous for",
+        "what you would like to ask them",
+        "and explain why you would like to meet them"
+      ]
+    },
+    {
+      "code": "p3-famous_person-1",
+      "part": 3,
+      "topic": "famous_person",
+      "text": "Why do people want to become famous?"
+    },
+    {
+      "code": "p3-famous_person-2",
+      "part": 3,
+      "topic": "famous_person",
+      "text": "Is it harder to be famous today than in the past?"
+    },
+    {
+      "code": "p3-famous_person-3",
+      "part": 3,
+      "topic": "famous_person",
+      "text": "Should famous people have a private life?"
+    },
+    {
+      "code": "p3-famous_person-4",
+      "part": 3,
+      "topic": "famous_person",
+      "text": "Do famous people have a responsibility to society?"
+    },
+    {
+      "code": "p3-famous_person-5",
+      "part": 3,
+      "topic": "famous_person",
+      "text": "Why do some people become famous for doing nothing special?"
+    },
+    {
+      "code": "p2-helpful_person-1",
+      "part": 2,
+      "topic": "helpful_person",
+      "text": "Describe a time when someone helped you.",
+      "cue_card_points": [
+        "who helped you",
+        "what the situation was",
+        "how they helped you",
+        "and explain how you felt about it"
+      ]
+    },
+    {
+      "code": "p3-helpful_person-1",
+      "part": 3,
+      "topic": "helpful_person",
+      "text": "Are people today less willing to help strangers than before?"
+    },
+    {
+      "code": "p3-helpful_person-2",
+      "part": 3,
+      "topic": "helpful_person",
+      "text": "Why do some people enjoy helping others?"
+    },
+    {
+      "code": "p3-helpful_person-3",
+      "part": 3,
+      "topic": "helpful_person",
+      "text": "Should schools teach children to help others?"
+    },
+    {
+      "code": "p3-helpful_person-4",
+      "part": 3,
+      "topic": "helpful_person",
+      "text": "What kinds of volunteer work are popular in your country?"
+    },
+    {
+      "code": "p3-helpful_person-5",
+      "part": 3,
+      "topic": "helpful_person",
+      "text": "Should the government or individuals be responsible for helping people in need?"
+    },
+    {
+      "code": "p2-city_visit-1",
+      "part": 2,
+      "topic": "city_visit",
+      "text": "Describe a city you have visited and enjoyed.",
+      "cue_card_points": [
+        "which city it was",
+        "when you went there",
+        "what you did there",
+        "and explain why you enjoyed it"
+      ]
+    },
+    {
+      "code": "p3-city_visit-1",
+      "part": 3,
+      "topic": "city_visit",
+      "text": "What makes a city a good place to visit?"
+    },
+    {
+      "code": "p3-city_visit-2",
+      "part": 3,
+      "topic": "city_visit",
+      "text": "What are the advantages and disadvantages of living in a big city?"
+    },
+    {
+      "code": "p3-city_visit-3",
+      "part": 3,
+      "topic": "city_visit",
+      "text": "How can cities attract more tourists?"
+    },
+    {
+      "code": "p3-city_visit-4",
+      "part": 3,
+      "topic": "city_visit",
+      "text": "Does tourism have negative effects on cities?"
+    },
+    {
+      "code": "p3-city_visit-5",
+      "part": 3,
+      "topic": "city_visit",
+      "text": "How do you think cities will change in the next twenty years?"
+    },
+    {
+      "code": "p2-quiet_place-1",
+      "part": 2,
+      "topic": "quiet_place",
+      "text": "Describe a quiet place where you like to spend time.",
+      "cue_card_points": [
+        "where it is",
+        "how often you go there",
+        "what you do there",
+        "and explain why you like this place"
+      ]
+    },
+    {
+      "code": "p3-quiet_place-1",
+      "part": 3,
+      "topic": "quiet_place",
+      "text": "Why do people need quiet places in their lives?"
+    },
+    {
+      "code": "p3-quiet_place-2",
+      "part": 3,
+      "topic": "quiet_place",
+      "text": "Is it difficult to find quiet places in cities today?"
+    },
+    {
+      "code": "p3-quiet_place-3",
+      "part": 3,
+      "topic": "quiet_place",
+      "text": "Should cities create more green spaces?"
+    },
+    {
+      "code": "p3-quiet_place-4",
+      "part": 3,
+      "topic": "quiet_place",
+      "text": "Do young people like quiet places as much as older people?"
+    },
+    {
+      "code": "p3-quiet_place-5",
+      "part": 3,
+      "topic": "quiet_place",
+      "text": "How does noise affect people's health and work?"
+    },
+    {
+      "code": "p2-building-1",
+      "part": 2,
+      "topic": "building",
+      "text": "Describe an interesting building you have seen.",
+      "cue_card_points": [
+        "where the building is",
+        "what it looks like",
+        "what it is used for",
+        "and explain why you find it interesting"
+      ]
+    },
+    {
+      "code": "p3-building-1",
+      "part": 3,
+      "topic": "building",
+      "text": "Should old buildings be protected or replaced with modern ones?"
+    },
+    {
+      "code": "p3-building-2",
+      "part": 3,
+      "topic": "building",
+      "text": "What makes a building beautiful?"
+    },
+    {
+      "code": "p3-building-3",
+      "part": 3,
+      "topic": "building",
+      "text": "Who should pay for the protection of historic buildings?"
+    },
+    {
+      "code": "p3-building-4",
+      "part": 3,
+      "topic": "building",
+      "text": "How has architecture in your country changed over time?"
+    },
+    {
+      "code": "p3-building-5",
+      "part": 3,
+      "topic": "building",
+      "text": "Should cities limit the height of new buildings?"
+    },
+    {
+      "code": "p2-childhood_place-1",
+      "part": 2,
+      "topic": "childhood_place",
+      "text": "Describe a place from your childhood that you remember well.",
+      "cue_card_points": [
+        "where it was",
+        "what you did there",
+        "who you went there with",
+        "and explain why you remember it so well"
+      ]
+    },
+    {
+      "code": "p3-childhood_place-1",
+      "part": 3,
+      "topic": "childhood_place",
+      "text": "How is childhood today different from childhood in the past?"
+    },
+    {
+      "code": "p3-childhood_place-2",
+      "part": 3,
+      "topic": "childhood_place",
+      "text": "Do children today spend enough time playing outside?"
+    },
+    {
+      "code": "p3-childhood_place-3",
+      "part": 3,
+      "topic": "childhood_place",
+      "text": "Why do people often feel nostalgic about their childhood?"
+    },
+    {
+      "code": "p3-childhood_place-4",
+      "part": 3,
+      "topic": "childhood_place",
+      "text": "Should parents limit how much time children spend on screens?"
+    },
+    {
+      "code": "p3-childhood_place-5",
+      "part": 3,
+      "topic": "childhood_place",
+      "text": "What kind of places are good for children to grow up in?"
+    },
+    {
+      "code": "p2-restaurant-1",
+      "part": 2,
+      "topic": "restaurant",
+      "text": "Describe a restaurant or café you enjoy going to.",
+      "cue_card_points": [
+        "where it is",
+        "what kind of food it serves",
+        "how often you go there",
+        "and explain why you like it"
+      ]
+    },
+    {
+      "code": "p3-restaurant-1",
+      "part": 3,
+      "topic": "restaurant",
+      "text": "Why do people eat out more often these days?"
+    },
+    {
+      "code": "p3-restaurant-2",
+      "part": 3,
+      "topic": "restaurant",
+      "text": "Is fast food a problem in your country?"
+    },
+    {
+      "code": "p3-restaurant-3",
+      "part": 3,
+      "topic": "restaurant",
+      "text": "What makes a restaurant successful?"
+    },
+    {
+      "code": "p3-restaurant-4",
+      "part": 3,
+      "topic": "restaurant",
+      "text": "Should restaurants be required to show calories on their menus?"
+    },
+    {
+      "code": "p3-restaurant-5",
+      "part": 3,
+      "topic": "restaurant",
+      "text": "How have people's eating habits changed in recent years?"
+    },
+    {
+      "code": "p2-foreign_country-1",
+      "part": 2,
+      "topic": "foreign_country",
+      "text": "Describe a foreign country you would like to visit.",
+      "cue_card_points": [
+        "which country it is",
+        "what you know about it",
+        "what you would do there",
+        "and explain why you want to visit it"
+      ]
+    },
+    {
+      "code": "p3-foreign_country-1",
+      "part": 3,
+      "topic": "foreign_country",
+      "text": "Why do people travel to other countries?"
+    },
+    {
+      "code": "p3-foreign_country-2",
+      "part": 3,
+      "topic": "foreign_country",
+      "text": "What can people learn from visiting other countries?"
+    },
+    {
+      "code": "p3-foreign_country-3",
+      "part": 3,
+      "topic": "foreign_country",
+      "text": "Is it necessary to learn the local language before travelling?"
+    },
+    {
+      "code": "p3-foreign_country-4",
+      "part": 3,
+      "topic": "foreign_country",
+      "text": "How has international travel changed in recent decades?"
+    },
+    {
+      "code": "p3-foreign_country-5",
+      "part": 3,
+      "topic": "foreign_country",
+      "text": "Does international tourism help or harm local cultures?"
+    },
+    {
+      "code": "p2-natural_place-1",
+      "part": 2,
+      "topic": "natural_place",
+      "text": "Describe a beautiful natural place you have been to.",
+      "cue_card_points": [
+        "where it is",
+        "when you went there",
+        "what you saw and did there",
+        "and explain why you think it is beautiful"
+      ]
+    },
+    {
+      "code": "p3-natural_place-1",
+      "part": 3,
+      "topic": "natural_place",
+      "text": "Why is it important to protect natural places?"
+    },
+    {
+      "code": "p3-natural_place-2",
+      "part": 3,
+      "topic": "natural_place",
+      "text": "Should the number of tourists in natural areas be limited?"
+    },
+    {
+      "code": "p3-natural_place-3",
+      "part": 3,
+      "topic": "natural_place",
+      "text": "Do people in cities lose their connection with nature?"
+    },
+    {
+      "code": "p3-natural_place-4",
+      "part": 3,
+      "topic": "natural_place",
+      "text": "What can individuals do to protect the environment?"
+    },
+    {
+      "code": "p3-natural_place-5",
+      "part": 3,
+      "topic": "natural_place",
+      "text": "Should children learn about nature at school?"
+    },
+    {
+      "code": "p2-shop-1",
+      "part": 2,
+      "topic": "shop",
+      "text": "Describe a shop you like to visit.",
+      "cue_card_points": [
+        "what kind of shop it is",
+        "where it is",
+        "what you usually buy there",
+        "and explain why you like it"
+      ]
+    },
+    {
+      "code": "p3-shop-1",
+      "part": 3,
+      "topic": "shop",
+      "text": "Will online shopping completely replace shops in the future?"
+    },
+    {
+      "code": "p3-shop-2",
+      "part": 3,
+      "topic": "shop",
+      "text": "Why do some people enjoy shopping and others don't?"
+    },
+    {
+      "code": "p3-shop-3",
+      "part": 3,
+      "topic": "shop",
+      "text": "Do small local shops have a future?"
+    },
+    {
+      "code": "p3-shop-4",
+      "part": 3,
+      "topic": "shop",
+      "text": "How does advertising influence what people buy?"
+    },
+    {
+      "code": "p3-shop-5",
+      "part": 3,
+      "topic": "shop",
+      "text": "Do people buy too many things they don't need?"
+    },
+    {
+      "code": "p2-gift-1",
+      "part": 2,
+      "topic": "gift",
+      "text": "Describe a gift you gave to someone.",
+      "cue_card_points": [
+        "what the gift was",
+        "who you gave it to",
+        "why you chose it",
+        "and explain how the person felt about it"
+      ]
+    },
+    {
+      "code": "p3-gift-1",
+      "part": 3,
+      "topic": "gift",
+      "text": "Is it better to give money or a present?"
+    },
+    {
+      "code": "p3-gift-2",
+      "part": 3,
+      "topic": "gift",
+      "text": "Do people spend too much money on gifts these days?"
+    },
+    {
+      "code": "p3-gift-3",
+      "part": 3,
+      "topic": "gift",
+      "text": "Why is gift-giving important in many cultures?"
+    },
+    {
+      "code": "p3-gift-4",
+      "part": 3,
+      "topic": "gift",
+      "text": "Are handmade gifts more valuable than bought ones?"
+    },
+    {
+      "code": "p3-gift-5",
+      "part": 3,
+      "topic": "gift",
+      "text": "How have gift-giving traditions changed in your country?"
+    },
+    {
+      "code": "p2-object_important-1",
+      "part": 2,
+      "topic": "object_important",
+      "text": "Describe an object that is important to you.",
+      "cue_card_points": [
+        "what the object is",
+        "how you got it",
+        "how long you have had it",
+        "and explain why it is important to you"
+      ]
+    },
+    {
+      "code": "p3-object_important-1",
+      "part": 3,
+      "topic": "object_important",
+      "text": "Why do people keep things that have no practical use?"
+    },
+    {
+      "code": "p3-object_important-2",
+      "part": 3,
+      "topic": "object_important",
+      "text": "Do people today own too many things?"
+    },
+    {
+      "code": "p3-object_important-3",
+      "part": 3,
+      "topic": "object_important",
+      "text": "Are young people more materialistic than older generations?"
+    },
+    {
+      "code": "p3-object_important-4",
+      "part": 3,
+      "topic": "object_important",
+      "text": "What kinds of things do people collect in your country?"
+    },
+    {
+      "code": "p3-object_important-5",
+      "part": 3,
+      "topic": "object_important",
+      "text": "Should children be taught to look after their possessions?"
+    },
+    {
+      "code": "p2-technology-1",
+      "part": 2,
+      "topic": "technology",
+      "text": "Describe a piece of technology you find useful.",
+      "cue_card_points": [
+        "what it is",
+        "when you started using it",
+        "how you use it",
+        "and explain why it is useful to you"
+      ]
+    },
+    {
+      "code": "p3-technology-1",
+      "part": 3,
+      "topic": "technology",
+      "text": "Has technology made people's lives easier or more complicated?"
+    },
+    {
+      "code": "p3-technology-2",
+      "part": 3,
+      "topic": "technology",
+      "text": "Are older people disadvantaged by modern technology?"
+    },
+    {
+      "code": "p3-technology-3",
+      "part": 3,
+      "topic": "technology",
+      "text": "Should children be allowed to use smartphones?"
+    },
+    {
+      "code": "p3-technology-4",
+      "part": 3,
+      "topic": "technology",
+      "text": "What technology will change our lives most in the next ten years?"
+    },
+    {
+      "code": "p3-technology-5",
+      "part": 3,
+      "topic": "technology",
+      "text": "Do people depend too much on technology?"
+    },
+    {
+      "code": "p2-website-1",
+      "part": 2,
+      "topic": "website",
+      "text": "Describe a website or app you use often.",
+      "cue_card_points": [
+        "what it is",
+        "how you found it",
+        "what you use it for",
+        "and explain why you use it so often"
+      ]
+    },
+    {
+      "code": "p3-website-1",
+      "part": 3,
+      "topic": "website",
+      "text": "How has the internet changed the way people get information?"
+    },
+    {
+      "code": "p3-website-2",
+      "part": 3,
+      "topic": "website",
+      "text": "Should the internet be controlled by governments?"
+    },
+    {
+      "code": "p3-website-3",
+      "part": 3,
+      "topic": "website",
+      "text": "Can people trust the information they find online?"
+    },
+    {
+      "code": "p3-website-4",
+      "part": 3,
+      "topic": "website",
+      "text": "How do apps make money if they are free to use?"
+    },
+    {
+      "code": "p3-website-5",
+      "part": 3,
+      "topic": "website",
+      "text": "Is it a problem that a few big companies control the internet?"
+    },
+    {
+      "code": "p2-photo-1",
+      "part": 2,
+      "topic": "photo",
+      "text": "Describe a photograph that you like.",
+      "cue_card_points": [
+        "what the photo shows",
+        "when and where it was taken",
+        "who took it",
+        "and explain why you like it"
+      ]
+    },
+    {
+      "code": "p3-photo-1",
+      "part": 3,
+      "topic": "photo",
+      "text": "Why do people take so many photos today?"
+    },
+    {
+      "code": "p3-photo-2",
+      "part": 3,
+      "topic": "photo",
+      "text": "Are photos on phones less valuable than printed photos?"
+    },
+    {
+      "code": "p3-photo-3",
+      "part": 3,
+      "topic": "photo",
+      "text": "Is professional photography still important?"
+    },
+    {
+      "code": "p3-photo-4",
+      "part": 3,
+      "topic": "photo",
+      "text": "Should people be allowed to take photos of strangers in public?"
+    },
+    {
+      "code": "p3-photo-5",
+      "part": 3,
+      "topic": "photo",
+      "text": "How has social media changed photography?"
+    },
+    {
+      "code": "p2-clothes_item-1",
+      "part": 2,
+      "topic": "clothes_item",
+      "text": "Describe a piece of clothing you like to wear.",
+      "cue_card_points": [
+        "what it is",
+        "where you got it",
+        "when you wear it",
+        "and explain why you like it"
+      ]
+    },
+    {
+      "code": "p3-clothes_item-1",
+      "part": 3,
+      "topic": "clothes_item",
+      "text": "Why do people follow fashion?"
+    },
+    {
+      "code": "p3-clothes_item-2",
+      "part": 3,
+      "topic": "clothes_item",
+      "text": "Should schools require students to wear uniforms?"
+    },
+    {
+      "code": "p3-clothes_item-3",
+      "part": 3,
+      "topic": "clothes_item",
+      "text": "Do people judge others by their clothes?"
+    },
+    {
+      "code": "p3-clothes_item-4",
+      "part": 3,
+      "topic": "clothes_item",
+      "text": "What are the environmental effects of the fashion industry?"
+    },
+    {
+      "code": "p3-clothes_item-5",
+      "part": 3,
+      "topic": "clothes_item",
+      "text": "How have clothing styles in your country changed?"
+    },
+    {
+      "code": "p2-film-1",
+      "part": 2,
+      "topic": "film",
+      "text": "Describe a film that made a strong impression on you.",
+      "cue_card_points": [
+        "what the film was",
+        "when you watched it",
+        "what it was about",
+        "and explain why it impressed you"
+      ]
+    },
+    {
+      "code": "p3-film-1",
+      "part": 3,
+      "topic": "film",
+      "text": "Why are some films more popular than others?"
+    },
+    {
+      "code": "p3-film-2",
+      "part": 3,
+      "topic": "film",
+      "text": "Do films have a strong influence on young people?"
+    },
+    {
+      "code": "p3-film-3",
+      "part": 3,
+      "topic": "film",
+      "text": "Will cinemas disappear because of streaming services?"
+    },
+    {
+      "code": "p3-film-4",
+      "part": 3,
+      "topic": "film",
+      "text": "Should governments support the local film industry?"
+    },
+    {
+      "code": "p3-film-5",
+      "part": 3,
+      "topic": "film",
+      "text": "Are films based on true stories more interesting than fictional ones?"
+    },
+    {
+      "code": "p2-song-1",
+      "part": 2,
+      "topic": "song",
+      "text": "Describe a song or piece of music that is special to you.",
+      "cue_card_points": [
+        "what it is",
+        "when you first heard it",
+        "what it sounds like",
+        "and explain why it is special to you"
+      ]
+    },
+    {
+      "code": "p3-song-1",
+      "part": 3,
+      "topic": "song",
+      "text": "Why do people of different ages like different music?"
+    },
+    {
+      "code": "p3-song-2",
+      "part": 3,
+      "topic": "song",
+      "text": "Should music be a compulsory subject at school?"
+    },
+    {
+      "code": "p3-song-3",
+      "part": 3,
+      "topic": "song",
+      "text": "How has technology changed the way people listen to music?"
+    },
+    {
+      "code": "p3-song-4",
+      "part": 3,
+      "topic": "song",
+      "text": "Is traditional music still popular in your country?"
+    },
+    {
+      "code": "p3-song-5",
+      "part": 3,
+      "topic": "song",
+      "text": "Can music bring people from different cultures together?"
+    },
+    {
+      "code": "p2-app_game-1",
+      "part": 2,
+      "topic": "app_game",
+      "text": "Describe a game you enjoyed playing.",
+      "cue_card_points": [
+        "what the game was",
+        "who you played it with",
+        "how you play it",
+        "and explain why you enjoyed it"
+      ]
+    },
+    {
+      "code": "p3-app_game-1",
+      "part": 3,
+      "topic": "app_game",
+      "text": "Are video games good or bad for children?"
+    },
+    {
+      "code": "p3-app_game-2",
+      "part": 3,
+      "topic": "app_game",
+      "text": "Why do adults play games?"
+    },
+    {
+      "code": "p3-app_game-3",
+      "part": 3,
+      "topic": "app_game",
+      "text": "Should video games be considered a sport?"
+    },
+    {
+      "code": "p3-app_game-4",
+      "part": 3,
+      "topic": "app_game",
+      "text": "How are children's games today different from the past?"
+    },
+    {
+      "code": "p3-app_game-5",
+      "part": 3,
+      "topic": "app_game",
+      "text": "Can games be used for education?"
+    },
+    {
+      "code": "p2-tv_programme-1",
+      "part": 2,
+      "topic": "tv_programme",
+      "text": "Describe a TV programme or series you enjoy watching.",
+      "cue_card_points": [
+        "what it is",
+        "what it is about",
+        "how often you watch it",
+        "and explain why you enjoy it"
+      ]
+    },
+    {
+      "code": "p3-tv_programme-1",
+      "part": 3,
+      "topic": "tv_programme",
+      "text": "Do people watch less television than in the past?"
+    },
+    {
+      "code": "p3-tv_programme-2",
+      "part": 3,
+      "topic": "tv_programme",
+      "text": "Is there too much advertising on TV and online?"
+    },
+    {
+      "code": "p3-tv_programme-3",
+      "part": 3,
+      "topic": "tv_programme",
+      "text": "Should children's television be educational?"
+    },
+    {
+      "code": "p3-tv_programme-4",
+      "part": 3,
+      "topic": "tv_programme",
+      "text": "Why are reality shows popular?"
+    },
+    {
+      "code": "p3-tv_programme-5",
+      "part": 3,
+      "topic": "tv_programme",
+      "text": "How does television influence people's opinions?"
+    },
+    {
+      "code": "p2-event_celebration-1",
+      "part": 2,
+      "topic": "event_celebration",
+      "text": "Describe a celebration you attended.",
+      "cue_card_points": [
+        "what the celebration was",
+        "where and when it took place",
+        "who was there",
+        "and explain how you felt about it"
+      ]
+    },
+    {
+      "code": "p3-event_celebration-1",
+      "part": 3,
+      "topic": "event_celebration",
+      "text": "Why are celebrations important in people's lives?"
+    },
+    {
+      "code": "p3-event_celebration-2",
+      "part": 3,
+      "topic": "event_celebration",
+      "text": "Are traditional celebrations losing their importance?"
+    },
+    {
+      "code": "p3-event_celebration-3",
+      "part": 3,
+      "topic": "event_celebration",
+      "text": "Do people spend too much money on weddings and parties?"
+    },
+    {
+      "code": "p3-event_celebration-4",
+      "part": 3,
+      "topic": "event_celebration",
+      "text": "How do people in your country celebrate national holidays?"
+    },
+    {
+      "code": "p3-event_celebration-5",
+      "part": 3,
+      "topic": "event_celebration",
+      "text": "Should companies organise celebrations for their employees?"
+    },
+    {
+      "code": "p2-achievement-1",
+      "part": 2,
+      "topic": "achievement",
+      "text": "Describe an achievement you are proud of.",
+      "cue_card_points": [
+        "what you achieved",
+        "when it happened",
+        "what you did to achieve it",
+        "and explain why you are proud of it"
+      ]
+    },
+    {
+      "code": "p3-achievement-1",
+      "part": 3,
+      "topic": "achievement",
+      "text": "Is success more about hard work or about luck?"
+    },
+    {
+      "code": "p3-achievement-2",
+      "part": 3,
+      "topic": "achievement",
+      "text": "Should children be rewarded for their achievements?"
+    },
+    {
+      "code": "p3-achievement-3",
+      "part": 3,
+      "topic": "achievement",
+      "text": "Why do some people give up on their goals?"
+    },
+    {
+      "code": "p3-achievement-4",
+      "part": 3,
+      "topic": "achievement",
+      "text": "How do people in your country define success?"
+    },
+    {
+      "code": "p3-achievement-5",
+      "part": 3,
+      "topic": "achievement",
+      "text": "Is it better to have many small goals or one big goal?"
+    },
+    {
+      "code": "p2-difficult_decision-1",
+      "part": 2,
+      "topic": "difficult_decision",
+      "text": "Describe a difficult decision you had to make.",
+      "cue_card_points": [
+        "what the decision was",
+        "when you made it",
+        "how you made it",
+        "and explain why it was difficult"
+      ]
+    },
+    {
+      "code": "p3-difficult_decision-1",
+      "part": 3,
+      "topic": "difficult_decision",
+      "text": "Should young people make important decisions by themselves?"
+    },
+    {
+      "code": "p3-difficult_decision-2",
+      "part": 3,
+      "topic": "difficult_decision",
+      "text": "Do people make better decisions when they are older?"
+    },
+    {
+      "code": "p3-difficult_decision-3",
+      "part": 3,
+      "topic": "difficult_decision",
+      "text": "Is it good to ask others for advice before making decisions?"
+    },
+    {
+      "code": "p3-difficult_decision-4",
+      "part": 3,
+      "topic": "difficult_decision",
+      "text": "Why do some people find it hard to make decisions?"
+    },
+    {
+      "code": "p3-difficult_decision-5",
+      "part": 3,
+      "topic": "difficult_decision",
+      "text": "Do people today have too many choices?"
+    },
+    {
+      "code": "p2-journey-1",
+      "part": 2,
+      "topic": "journey",
+      "text": "Describe a memorable journey you have made.",
+      "cue_card_points": [
+        "where you went",
+        "how you travelled",
+        "who you went with",
+        "and explain why it was memorable"
+      ]
+    },
+    {
+      "code": "p3-journey-1",
+      "part": 3,
+      "topic": "journey",
+      "text": "What are the advantages of travelling by train compared with flying?"
+    },
+    {
+      "code": "p3-journey-2",
+      "part": 3,
+      "topic": "journey",
+      "text": "Should governments invest more in public transport?"
+    },
+    {
+      "code": "p3-journey-3",
+      "part": 3,
+      "topic": "journey",
+      "text": "How will travel change in the future?"
+    },
+    {
+      "code": "p3-journey-4",
+      "part": 3,
+      "topic": "journey",
+      "text": "Is it better to travel in a group or alone?"
+    },
+    {
+      "code": "p3-journey-5",
+      "part": 3,
+      "topic": "journey",
+      "text": "Do people travel too much, considering the environment?"
+    },
+    {
+      "code": "p2-learned_skill-1",
+      "part": 2,
+      "topic": "learned_skill",
+      "text": "Describe a skill you learned that you think is useful.",
+      "cue_card_points": [
+        "what the skill is",
+        "when and how you learned it",
+        "how you use it",
+        "and explain why it is useful"
+      ]
+    },
+    {
+      "code": "p3-learned_skill-1",
+      "part": 3,
+      "topic": "learned_skill",
+      "text": "What skills will be most important in the future?"
+    },
+    {
+      "code": "p3-learned_skill-2",
+      "part": 3,
+      "topic": "learned_skill",
+      "text": "Is it better to learn skills at school or from experience?"
+    },
+    {
+      "code": "p3-learned_skill-3",
+      "part": 3,
+      "topic": "learned_skill",
+      "text": "Should adults keep learning new skills?"
+    },
+    {
+      "code": "p3-learned_skill-4",
+      "part": 3,
+      "topic": "learned_skill",
+      "text": "Are practical skills more important than academic knowledge?"
+    },
+    {
+      "code": "p3-learned_skill-5",
+      "part": 3,
+      "topic": "learned_skill",
+      "text": "Can people learn skills well from online courses?"
+    },
+    {
+      "code": "p2-mistake-1",
+      "part": 2,
+      "topic": "mistake",
+      "text": "Describe a time you made a mistake.",
+      "cue_card_points": [
+        "what the mistake was",
+        "when it happened",
+        "what you did about it",
+        "and explain what you learned from it"
+      ]
+    },
+    {
+      "code": "p3-mistake-1",
+      "part": 3,
+      "topic": "mistake",
+      "text": "Why are some people afraid of making mistakes?"
+    },
+    {
+      "code": "p3-mistake-2",
+      "part": 3,
+      "topic": "mistake",
+      "text": "Should parents let children learn from their own mistakes?"
+    },
+    {
+      "code": "p3-mistake-3",
+      "part": 3,
+      "topic": "mistake",
+      "text": "Is it important to admit your mistakes at work?"
+    },
+    {
+      "code": "p3-mistake-4",
+      "part": 3,
+      "topic": "mistake",
+      "text": "Do successful people make fewer mistakes?"
+    },
+    {
+      "code": "p3-mistake-5",
+      "part": 3,
+      "topic": "mistake",
+      "text": "How should teachers react when students make mistakes?"
+    },
+    {
+      "code": "p2-surprise-1",
+      "part": 2,
+      "topic": "surprise",
+      "text": "Describe a time you were pleasantly surprised.",
+      "cue_card_points": [
+        "what the surprise was",
+        "when it happened",
+        "who was involved",
+        "and explain how you felt"
+      ]
+    },
+    {
+      "code": "p3-surprise-1",
+      "part": 3,
+      "topic": "surprise",
+      "text": "Do people like surprises?"
+    },
+    {
+      "code": "p3-surprise-2",
+      "part": 3,
+      "topic": "surprise",
+      "text": "Is it a good idea to organise surprise parties?"
+    },
+    {
+      "code": "p3-surprise-3",
+      "part": 3,
+      "topic": "surprise",
+      "text": "Why do some people prefer to plan everything in advance?"
+    },
+    {
+      "code": "p3-surprise-4",
+      "part": 3,
+      "topic": "surprise",
+      "text": "How do people react differently to unexpected situations?"
+    },
+    {
+      "code": "p3-surprise-5",
+      "part": 3,
+      "topic": "surprise",
+      "text": "Are surprises important in relationships?"
+    },
+    {
+      "code": "p2-busy_day-1",
+      "part": 2,
+      "topic": "busy_day",
+      "text": "Describe a day when you were very busy.",
+      "cue_card_points": [
+        "when it was",
+        "what you had to do",
+        "how you managed it",
+        "and explain how you felt at the end of the day"
+      ]
+    },
+    {
+      "code": "p3-busy_day-1",
+      "part": 3,
+      "topic": "busy_day",
+      "text": "Are people busier today than in the past?"
+    },
+    {
+      "code": "p3-busy_day-2",
+      "part": 3,
+      "topic": "busy_day",
+      "text": "How can people manage their time better?"
+    },
+    {
+      "code": "p3-busy_day-3",
+      "part": 3,
+      "topic": "busy_day",
+      "text": "Is it good for children to have busy schedules?"
+    },
+    {
+      "code": "p3-busy_day-4",
+      "part": 3,
+      "topic": "busy_day",
+      "text": "What are the effects of stress on people's health?"
+    },
+    {
+      "code": "p3-busy_day-5",
+      "part": 3,
+      "topic": "busy_day",
+      "text": "Should employers do more to reduce employees' stress?"
+    },
+    {
+      "code": "p2-news-1",
+      "part": 2,
+      "topic": "news",
+      "text": "Describe a piece of news that interested you.",
+      "cue_card_points": [
+        "what the news was",
+        "when and how you heard about it",
+        "what it was about",
+        "and explain why it interested you"
+      ]
+    },
+    {
+      "code": "p3-news-1",
+      "part": 3,
+      "topic": "news",
+      "text": "Where do young people get their news today?"
+    },
+    {
+      "code": "p3-news-2",
+      "part": 3,
+      "topic": "news",
+      "text": "Is it important to follow the news every day?"
+    },
+    {
+      "code": "p3-news-3",
+      "part": 3,
+      "topic": "news",
+      "text": "How can people recognise fake news?"
+    },
+    {
+      "code": "p3-news-4",
+      "part": 3,
+      "topic": "news",
+      "text": "Do the media focus too much on bad news?"
+    },
+    {
+      "code": "p3-news-5",
+      "part": 3,
+      "topic": "news",
+      "text": "Should news be free for everyone?"
+    },
+    {
+      "code": "p2-advice-1",
+      "part": 2,
+      "topic": "advice",
+      "text": "Describe a piece of good advice you received.",
+      "cue_card_points": [
+        "who gave you the advice",
+        "what the advice was",
+        "when you received it",
+        "and explain why it was good advice"
+      ]
+    },
+    {
+      "code": "p3-advice-1",
+      "part": 3,
+      "topic": "advice",
+      "text": "Who do young people ask for advice?"
+    },
+    {
+      "code": "p3-advice-2",
+      "part": 3,
+      "topic": "advice",
+      "text": "Is advice from family better than advice from professionals?"
+    },
+    {
+      "code": "p3-advice-3",
+      "part": 3,
+      "topic": "advice",
+      "text": "Why do some people not follow good advice?"
+    },
+    {
+      "code": "p3-advice-4",
+      "part": 3,
+      "topic": "advice",
+      "text": "Is it appropriate to give advice without being asked?"
+    },
+    {
+      "code": "p3-advice-5",
+      "part": 3,
+      "topic": "advice",
+      "text": "Can online advice be trusted?"
+    },
+    {
+      "code": "p2-goal-1",
+      "part": 2,
+      "topic": "goal",
+      "text": "Describe a goal you would like to achieve in the future.",
+      "cue_card_points": [
+        "what the goal is",
+        "when you set it",
+        "what you need to do to achieve it",
+        "and explain why it is important to you"
+      ]
+    },
+    {
+      "code": "p3-goal-1",
+      "part": 3,
+      "topic": "goal",
+      "text": "Is it important to set goals in life?"
+    },
+    {
+      "code": "p3-goal-2",
+      "part": 3,
+      "topic": "goal",
+      "text": "Do young people have realistic goals?"
+    },
+    {
+      "code": "p3-goal-3",
+      "part": 3,
+      "topic": "goal",
+      "text": "How do parents influence their children's goals?"
+    },
+    {
+      "code": "p3-goal-4",
+      "part": 3,
+      "topic": "goal",
+      "text": "Should schools help students plan their future careers?"
+    },
+    {
+      "code": "p3-goal-5",
+      "part": 3,
+      "topic": "goal",
+      "text": "Is it better to focus on long-term or short-term goals?"
+    },
+    {
+      "code": "p2-job-1",
+      "part": 2,
+      "topic": "job",
+      "text": "Describe a job you would like to have in the future.",
+      "cue_card_points": [
+        "what the job is",
+        "what it involves",
+        "what skills it needs",
+        "and explain why you would like to do it"
+      ]
+    },
+    {
+      "code": "p3-job-1",
+      "part": 3,
+      "topic": "job",
+      "text": "What makes a job satisfying?"
+    },
+    {
+      "code": "p3-job-2",
+      "part": 3,
+      "topic": "job",
+      "text": "Is salary the most important thing when choosing a job?"
+    },
+    {
+      "code": "p3-job-3",
+      "part": 3,
+      "topic": "job",
+      "text": "Will artificial intelligence replace many jobs?"
+    },
+    {
+      "code": "p3-job-4",
+      "part": 3,
+      "topic": "job",
+      "text": "Is it better to work for a big company or a small one?"
+    },
+    {
+      "code": "p3-job-5",
+      "part": 3,
+      "topic": "job",
+      "text": "Should people stay in the same job for their whole career?"
+    },
+    {
+      "code": "p2-sport_event-1",
+      "part": 2,
+      "topic": "sport_event",
+      "text": "Describe a sports event you watched or took part in.",
+      "cue_card_points": [
+        "what the event was",
+        "when and where it happened",
+        "who you were with",
+        "and explain how you felt about it"
+      ]
+    },
+    {
+      "code": "p3-sport_event-1",
+      "part": 3,
+      "topic": "sport_event",
+      "text": "Why do people enjoy watching sport?"
+    },
+    {
+      "code": "p3-sport_event-2",
+      "part": 3,
+      "topic": "sport_event",
+      "text": "Are professional athletes paid too much?"
+    },
+    {
+      "code": "p3-sport_event-3",
+      "part": 3,
+      "topic": "sport_event",
+      "text": "Should governments spend money on hosting big sports events?"
+    },
+    {
+      "code": "p3-sport_event-4",
+      "part": 3,
+      "topic": "sport_event",
+      "text": "How can people be encouraged to exercise more?"
+    },
+    {
+      "code": "p3-sport_event-5",
+      "part": 3,
+      "topic": "sport_event",
+      "text": "Is competition in sport good for children?"
+    },
+    {
+      "code": "p2-hobby-1",
+      "part": 2,
+      "topic": "hobby",
+      "text": "Describe a hobby you enjoy.",
+      "cue_card_points": [
+        "what the hobby is",
+        "when you started it",
+        "how much time you spend on it",
+        "and explain why you enjoy it"
+      ]
+    },
+    {
+      "code": "p3-hobby-1",
+      "part": 3,
+      "topic": "hobby",
+      "text": "Why is it important for people to have hobbies?"
+    },
+    {
+      "code": "p3-hobby-2",
+      "part": 3,
+      "topic": "hobby",
+      "text": "Do hobbies change as people get older?"
+    },
+    {
+      "code": "p3-hobby-3",
+      "part": 3,
+      "topic": "hobby",
+      "text": "Can a hobby become a job?"
+    },
+    {
+      "code": "p3-hobby-4",
+      "part": 3,
+      "topic": "hobby",
+      "text": "Do people today have less time for hobbies?"
+    },
+    {
+      "code": "p3-hobby-5",
+      "part": 3,
+      "topic": "hobby",
+      "text": "Are expensive hobbies better than cheap ones?"
+    },
+    {
+      "code": "p2-habit-1",
+      "part": 2,
+      "topic": "habit",
+      "text": "Describe a healthy habit you have.",
+      "cue_card_points": [
+        "what the habit is",
+        "when you started it",
+        "how often you do it",
+        "and explain how it helps you"
+      ]
+    },
+    {
+      "code": "p3-habit-1",
+      "part": 3,
+      "topic": "habit",
+      "text": "Why is it difficult for people to change bad habits?"
+    },
+    {
+      "code": "p3-habit-2",
+      "part": 3,
+      "topic": "habit",
+      "text": "Should the government encourage people to live healthily?"
+    },
+    {
+      "code": "p3-habit-3",
+      "part": 3,
+      "topic": "habit",
+      "text": "Are people today healthier than in the past?"
+    },
+    {
+      "code": "p3-habit-4",
+      "part": 3,
+      "topic": "habit",
+      "text": "Should unhealthy food be taxed?"
+    },
+    {
+      "code": "p3-habit-5",
+      "part": 3,
+      "topic": "habit",
+      "text": "Who should teach children about healthy living, parents or schools?"
+    },
+    {
+      "code": "p2-family_tradition-1",
+      "part": 2,
+      "topic": "family_tradition",
+      "text": "Describe a tradition in your family.",
+      "cue_card_points": [
+        "what the tradition is",
+        "when it takes place",
+        "what you do",
+        "and explain why it is important to your family"
+      ]
+    },
+    {
+      "code": "p3-family_tradition-1",
+      "part": 3,
+      "topic": "family_tradition",
+      "text": "Why do families keep traditions?"
+    },
+    {
+      "code": "p3-family_tradition-2",
+      "part": 3,
+      "topic": "family_tradition",
+      "text": "Are traditions disappearing in modern society?"
+    },
+    {
+      "code": "p3-family_tradition-3",
+      "part": 3,
+      "topic": "family_tradition",
+      "text": "Should young people follow the traditions of their parents?"
+    },
+    {
+      "code": "p3-family_tradition-4",
+      "part": 3,
+      "topic": "family_tradition",
+      "text": "How have family structures changed in your country?"
+    },
+    {
+      "code": "p3-family_tradition-5",
+      "part": 3,
+      "topic": "family_tradition",
+      "text": "Is it important for children to know their family history?"
+    },
+    {
+      "code": "p2-language_learning-1",
+      "part": 2,
+      "topic": "language_learning",
+      "text": "Describe your experience of learning a foreign language.",
+      "cue_card_points": [
+        "which language it was",
+        "when and how you learned it",
+        "what was difficult",
+        "and explain how you feel about learning it"
+      ]
+    },
+    {
+      "code": "p3-language_learning-1",
+      "part": 3,
+      "topic": "language_learning",
+      "text": "At what age should children start learning a foreign language?"
+    },
+    {
+      "code": "p3-language_learning-2",
+      "part": 3,
+      "topic": "language_learning",
+      "text": "Will translation technology make learning languages unnecessary?"
+    },
+    {
+      "code": "p3-language_learning-3",
+      "part": 3,
+      "topic": "language_learning",
+      "text": "Why is English so widely used around the world?"
+    },
+    {
+      "code": "p3-language_learning-4",
+      "part": 3,
+      "topic": "language_learning",
+      "text": "Is it important to protect minority languages?"
+    },
+    {
+      "code": "p3-language_learning-5",
+      "part": 3,
+      "topic": "language_learning",
+      "text": "What is the best way to learn a language?"
+    },
+    {
+      "code": "p2-website_learning-1",
+      "part": 2,
+      "topic": "website_learning",
+      "text": "Describe an online course or lesson you took.",
+      "cue_card_points": [
+        "what it was about",
+        "how you found it",
+        "what you learned",
+        "and explain whether you would recommend it"
+      ]
+    },
+    {
+      "code": "p3-website_learning-1",
+      "part": 3,
+      "topic": "website_learning",
+      "text": "What are the advantages of online learning?"
+    },
+    {
+      "code": "p3-website_learning-2",
+      "part": 3,
+      "topic": "website_learning",
+      "text": "Can online education replace traditional universities?"
+    },
+    {
+      "code": "p3-website_learning-3",
+      "part": 3,
+      "topic": "website_learning",
+      "text": "Do students need teachers to stay motivated?"
+    },
+    {
+      "code": "p3-website_learning-4",
+      "part": 3,
+      "topic": "website_learning",
+      "text": "Is a university degree still necessary to get a good job?"
+    },
+    {
+      "code": "p3-website_learning-5",
+      "part": 3,
+      "topic": "website_learning",
+      "text": "How will education change in the future?"
+    },
+    {
+      "code": "p2-environment_problem-1",
+      "part": 2,
+      "topic": "environment_problem",
+      "text": "Describe an environmental problem in your area.",
+      "cue_card_points": [
+        "what the problem is",
+        "what causes it",
+        "how it affects people",
+        "and explain what could be done about it"
+      ]
+    },
+    {
+      "code": "p3-environment_problem-1",
+      "part": 3,
+      "topic": "environment_problem",
+      "text": "Who is most responsible for protecting the environment, governments, companies or individuals?"
+    },
+    {
+      "code": "p3-environment_problem-2",
+      "part": 3,
+      "topic": "environment_problem",
+      "text": "Do people care enough about the environment?"
+    },
+    {
+      "code": "p3-environment_problem-3",
+      "part": 3,
+      "topic": "environment_problem",
+      "text": "Should plastic bags be banned?"
+    },
+    {
+      "code": "p3-environment_problem-4",
+      "part": 3,
+      "topic": "environment_problem",
+      "text": "Is it fair to ask poorer countries to reduce pollution?"
+    },
+    {
+      "code": "p3-environment_problem-5",
+      "part": 3,
+      "topic": "environment_problem",
+      "text": "Will technology solve environmental problems?"
+    },
+    {
+      "code": "p2-animal-1",
+      "part": 2,
+      "topic": "animal",
+      "text": "Describe an animal you find interesting.",
+      "cue_card_points": [
+        "what animal it is",
+        "where it lives",
+        "what it looks like",
+        "and explain why you find it interesting"
+      ]
+    },
+    {
+      "code": "p3-animal-1",
+      "part": 3,
+      "topic": "animal",
+      "text": "Should wild animals be kept in zoos?"
+    },
+    {
+      "code": "p3-animal-2",
+      "part": 3,
+      "topic": "animal",
+      "text": "Why do people keep pets?"
+    },
+    {
+      "code": "p3-animal-3",
+      "part": 3,
+      "topic": "animal",
+      "text": "Is it acceptable to test medicines on animals?"
+    },
+    {
+      "code": "p3-animal-4",
+      "part": 3,
+      "topic": "animal",
+      "text": "What can be done to protect endangered species?"
+    },
+    {
+      "code": "p3-animal-5",
+      "part": 3,
+      "topic": "animal",
+      "text": "Do children learn anything from having pets?"
+    },
+    {
+      "code": "p2-weather_event-1",
+      "part": 2,
+      "topic": "weather_event",
+      "text": "Describe a time when the weather affected your plans.",
+      "cue_card_points": [
+        "when it happened",
+        "what the weather was like",
+        "what your plans were",
+        "and explain what you did instead"
+      ]
+    },
+    {
+      "code": "p3-weather_event-1",
+      "part": 3,
+      "topic": "weather_event",
+      "text": "How does weather affect people's moods?"
+    },
+    {
+      "code": "p3-weather_event-2",
+      "part": 3,
+      "topic": "weather_event",
+      "text": "Is the weather in your country changing?"
+    },
+    {
+      "code": "p3-weather_event-3",
+      "part": 3,
+      "topic": "weather_event",
+      "text": "How can people prepare for extreme weather?"
+    },
+    {
+      "code": "p3-weather_event-4",
+      "part": 3,
+      "topic": "weather_event",
+      "text": "Do people in hot and cold countries have different lifestyles?"
+    },
+    {
+      "code": "p3-weather_event-5",
+      "part": 3,
+      "topic": "weather_event",
+      "text": "Should schools close during extreme weather?"
+    },
+    {
+      "code": "p2-party_meal-1",
+      "part": 2,
+      "topic": "party_meal",
+      "text": "Describe a special meal you had.",
+      "cue_card_points": [
+        "where you had it",
+        "who you were with",
+        "what you ate",
+        "and explain why it was special"
+      ]
+    },
+    {
+      "code": "p3-party_meal-1",
+      "part": 3,
+      "topic": "party_meal",
+      "text": "Why are meals important in family life?"
+    },
+    {
+      "code": "p3-party_meal-2",
+      "part": 3,
+      "topic": "party_meal",
+      "text": "Do families eat together less often than before?"
+    },
+    {
+      "code": "p3-party_meal-3",
+      "part": 3,
+      "topic": "party_meal",
+      "text": "Is home cooking disappearing?"
+    },
+    {
+      "code": "p3-party_meal-4",
+      "part": 3,
+      "topic": "party_meal",
+      "text": "How important is food in your culture?"
+    },
+    {
+      "code": "p3-party_meal-5",
+      "part": 3,
+      "topic": "party_meal",
+      "text": "Should children learn to cook at school?"
+    },
+    {
+      "code": "p2-rule-1",
+      "part": 2,
+      "topic": "rule",
+      "text": "Describe a rule you think is important.",
+      "cue_card_points": [
+        "what the rule is",
+        "where it applies",
+        "what happens if people break it",
+        "and explain why it is important"
+      ]
+    },
+    {
+      "code": "p3-rule-1",
+      "part": 3,
+      "topic": "rule",
+      "text": "Why do some people break rules?"
+    },
+    {
+      "code": "p3-rule-2",
+      "part": 3,
+      "topic": "rule",
+      "text": "Should children be punished for breaking rules?"
+    },
+    {
+      "code": "p3-rule-3",
+      "part": 3,
+      "topic": "rule",
+      "text": "Are there too many rules in modern society?"
+    },
+    {
+      "code": "p3-rule-4",
+      "part": 3,
+      "topic": "rule",
+      "text": "Who should make rules in schools, teachers or students?"
+    },
+    {
+      "code": "p3-rule-5",
+      "part": 3,
+      "topic": "rule",
+      "text": "Is it ever right to break a rule?"
+    },
+    {
+      "code": "p2-invention-1",
+      "part": 2,
+      "topic": "invention",
+      "text": "Describe an invention that has changed people's lives.",
+      "cue_card_points": [
+        "what the invention is",
+        "who invented it, if you know",
+        "how people use it",
+        "and explain how it has changed people's lives"
+      ]
+    },
+    {
+      "code": "p3-invention-1",
+      "part": 3,
+      "topic": "invention",
+      "text": "What is the most important invention of the last hundred years?"
+    },
+    {
+      "code": "p3-invention-2",
+      "part": 3,
+      "topic": "invention",
+      "text": "Do all inventions make life better?"
+    },
+    {
+      "code": "p3-invention-3",
+      "part": 3,
+      "topic": "invention",
+      "text": "Should governments fund scientific research?"
+    },
+    {
+      "code": "p3-invention-4",
+      "part": 3,
+      "topic": "invention",
+      "text": "Why do some countries produce more inventions than others?"
+    },
+    {
+      "code": "p3-invention-5",
+      "part": 3,
+      "topic": "invention",
+      "text": "What would you like scientists to invent in the future?"
+    },
+    {
+      "code": "p2-waiting-1",
+      "part": 2,
+      "topic": "waiting",
+      "text": "Describe a time when you had to wait for something.",
+      "cue_card_points": [
+        "what you were waiting for",
+        "where you were",
+        "how long you waited",
+        "and explain how you felt about waiting"
+      ]
+    },
+    {
+      "code": "p3-waiting-1",
+      "part": 3,
+      "topic": "waiting",
+      "text": "Are people today less patient than in the past?"
+    },
+    {
+      "code": "p3-waiting-2",
+      "part": 3,
+      "topic": "waiting",
+      "text": "In what situations do people have to wait a lot?"
+    },
+    {
+      "code": "p3-waiting-3",
+      "part": 3,
+      "topic": "waiting",
+      "text": "How can businesses make waiting less unpleasant?"
+    },
+    {
+      "code": "p3-waiting-4",
+      "part": 3,
+      "topic": "waiting",
+      "text": "Is patience an important quality in life?"
+    },
+    {
+      "code": "p3-waiting-5",
+      "part": 3,
+      "topic": "waiting",
+      "text": "Has technology made people more impatient?"
+    },
+    {
+      "code": "p2-change-1",
+      "part": 2,
+      "topic": "change",
+      "text": "Describe a change that improved your life.",
+      "cue_card_points": [
+        "what the change was",
+        "when it happened",
+        "how it happened",
+        "and explain why it improved your life"
+      ]
+    },
+    {
+      "code": "p3-change-1",
+      "part": 3,
+      "topic": "change",
+      "text": "Why do some people find change difficult?"
+    },
+    {
+      "code": "p3-change-2",
+      "part": 3,
+      "topic": "change",
+      "text": "Do young people adapt to change more easily than older people?"
+    },
+    {
+      "code": "p3-change-3",
+      "part": 3,
+      "topic": "change",
+      "text": "What are the biggest changes in your country in recent years?"
+    },
+    {
+      "code": "p3-change-4",
+      "part": 3,
+      "topic": "change",
+      "text": "Is change always a good thing?"
+    },
+    {
+      "code": "p3-change-5",
+      "part": 3,
+      "topic": "change",
+      "text": "How can people prepare for changes in their lives?"
+    },
+    {
+      "code": "p2-public_place_improve-1",
+      "part": 2,
+      "topic": "public_place_improve",
+      "text": "Describe a public place in your city that could be improved.",
+      "cue_card_points": [
+        "what the place is",
+        "where it is",
+        "what is wrong with it",
+        "and explain how you would improve it"
+      ]
+    },
+    {
+      "code": "p3-public_place_improve-1",
+      "part": 3,
+      "topic": "public_place_improve",
+      "text": "Who should pay for public facilities like parks and libraries?"
+    },
+    {
+      "code": "p3-public_place_improve-2",
+      "part": 3,
+      "topic": "public_place_improve",
+      "text": "Are public libraries still necessary today?"
+    },
+    {
+      "code": "p3-public_place_improve-3",
+      "part": 3,
+      "topic": "public_place_improve",
+      "text": "How can cities be made more pleasant to live in?"
+    },
+    {
+      "code": "p3-public_place_improve-4",
+      "part": 3,
+      "topic": "public_place_improve",
+      "text": "Should ordinary people have a say in how cities are planned?"
+    },
+    {
+      "code": "p3-public_place_improve-5",
+      "part": 3,
+      "topic": "public_place_improve",
+      "text": "What public facilities are most important for a community?"
+    }
   ]
 }

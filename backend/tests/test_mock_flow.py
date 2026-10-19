@@ -130,3 +130,29 @@ def test_other_user_cannot_access(client, seeded, make_user, auth_header):
     a, b = make_user(), make_user()
     sid = client.post("/api/mocks", headers=auth_header(a)).json()["session_id"]
     assert client.get(f"/api/mocks/{sid}/state", headers=auth_header(b)).status_code == 404
+
+
+def test_plan_part1_starts_with_core_topic(seeded):
+    from app.models import Question
+
+    plan = flow.build_plan(seeded)
+    qs = [seeded.get(Question, qid) for qid in plan["part1"]]
+    assert len(qs) == flow.PART1_COUNT
+    assert qs[0].topic in flow.CORE_P1_TOPICS
+    assert len({q.topic for q in qs}) == 2  # две темы по два вопроса
+
+
+def test_plan_does_not_repeat_cards_for_user(seeded, make_user):
+    from app.models import MockSession, Question
+
+    u = make_user()
+    n_cards = len([q for q in seeded.query(Question).filter_by(part=2, is_active=True)])
+    seen = set()
+    for _ in range(n_cards):
+        plan = flow.build_plan(seeded, user_id=u.id)
+        assert plan["part2"] not in seen
+        seen.add(plan["part2"])
+        seeded.add(MockSession(user_id=u.id, plan_json=plan, status="scored"))
+        seeded.commit()
+    # все карточки пройдены — банк идёт по второму кругу, а не падает
+    assert flow.build_plan(seeded, user_id=u.id)["part2"] in seen
