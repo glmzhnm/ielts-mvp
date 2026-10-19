@@ -32,8 +32,13 @@ def load_answers(folder: Path) -> list[AnswerInput]:
         part, order = (int(m.group(1)), int(m.group(2))) if m else (1, i)
         key = f"p{part}_{order}"
         out.append(
-            AnswerInput(part=part, order=order, question=questions.get(key, f"(question {key})"),
-                        audio=f.read_bytes(), filename=f.name)  # fmt: skip
+            AnswerInput(
+                part=part,
+                order=order,
+                question=questions.get(key, f"(question {key})"),
+                audio=f.read_bytes(),
+                filename=f.name,
+            )  # fmt: skip
         )
     return out
 
@@ -53,13 +58,18 @@ def main() -> None:
         print(f"  {k:<14} {v}")
     print(f"  {'OVERALL':<14} {res.overall}")
     m = res.report["metrics"]
-    print(f"\nwpm={m['wpm']} pauses>0.5s={m['pauses_05']} fillers={m['fillers']} mtld={m['mtld']} b2+={m['b2plus_ratio']}")
+    print(
+        f"\nwpm={m['wpm']} pauses>0.5s={m['pauses_05']} fillers={m['fillers']} mtld={m['mtld']} b2+={m['b2plus_ratio']}"
+    )
     for i, p in enumerate(res.report["priorities"], 1):
         print(f"{i}. {p['title']}")
     out = args.out or args.folder / "report.json"
     out.write_text(
-        json.dumps({"bands": res.bands, "overall": res.overall, "report": res.report, "features": res.features},
-                   ensure_ascii=False, indent=2),  # fmt: skip
+        json.dumps(
+            {"bands": res.bands, "overall": res.overall, "report": res.report, "features": res.features},
+            ensure_ascii=False,
+            indent=2,
+        ),  # fmt: skip
         encoding="utf-8",
     )
     print(f"\nfull report: {out}")
