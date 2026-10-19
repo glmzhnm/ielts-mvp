@@ -19,8 +19,14 @@ def send_email(to: str, subject: str, body: str) -> None:
     msg["To"] = to
     msg["Subject"] = subject
     msg.set_content(body)
-    with smtplib.SMTP(s.smtp_host, s.smtp_port, timeout=15) as smtp:
-        smtp.starttls()
+    # 465 — SSL сразу (у части хостингов 587 закрыт), остальные порты — STARTTLS
+    if s.smtp_port == 465:
+        conn = smtplib.SMTP_SSL(s.smtp_host, s.smtp_port, timeout=15)
+    else:
+        conn = smtplib.SMTP(s.smtp_host, s.smtp_port, timeout=15)
+    with conn as smtp:
+        if s.smtp_port != 465:
+            smtp.starttls()
         if s.smtp_user:
             smtp.login(s.smtp_user, s.smtp_password)
         smtp.send_message(msg)
