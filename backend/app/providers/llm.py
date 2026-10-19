@@ -66,9 +66,12 @@ class AnthropicLlm(LlmProvider):
         model = self.model_id(fast)
         effort = self.s.llm_fast_effort if fast else self.s.llm_effort
         kwargs: dict = {}
+        # effort поддерживают Opus/Sonnet; Haiku 4.5 отвечает на него ошибкой — для него не передаём
+        if not model.startswith("claude-haiku"):
+            kwargs["output_config"] = {"effort": effort}
         if self.s.llm_fallbacks:
             # Если классификатор безопасности отклонит запрос, API сам повторит его на другой модели
-            kwargs = {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": self.s.llm_fallbacks}
+            kwargs |= {"betas": ["server-side-fallback-2026-07-01"], "fallbacks": self.s.llm_fallbacks}
         client = self.client.with_options(timeout=timeout) if timeout else self.client
         last_err: Exception | None = None
         for attempt in range(2):  # первый запрос + один повтор при невалидном JSON
@@ -79,7 +82,6 @@ class AnthropicLlm(LlmProvider):
                     system=system,
                     messages=[{"role": "user", "content": user}],
                     output_format=schema,
-                    output_config={"effort": effort},
                     **kwargs,
                 )
             except anthropic.APIStatusError as e:

@@ -11,6 +11,7 @@ from app.api import auth, me, mic_test, mocks, reports
 from app.config import get_settings
 from app.db import session_factory
 from app.mock import flow
+from app.mock.followup import generate_followup
 from app.services import storage
 from app.worker import enqueue_scoring
 
@@ -48,6 +49,8 @@ app.include_router(reports.router)
 
 # Когда мок завершён — ставим оценку в очередь RQ
 flow.on_submitted = enqueue_scoring
+# Follow-up вопросы в Part 3 (с фолбэком на банк вопросов при ошибке/таймауте)
+flow.followup_generator = generate_followup
 
 
 @app.get("/api/health")
