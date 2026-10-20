@@ -48,7 +48,7 @@ function Buy() {
   const features = [t("buy.f1"), t("buy.f2"), t("buy.f3"), t("buy.f4")];
 
   return (
-    <main className="mx-auto w-full max-w-5xl space-y-10 px-4 py-8 sm:px-6 sm:py-12">
+    <main className="mx-auto w-full max-w-7xl space-y-10 px-6 py-8 sm:py-12 lg:px-10">
       <PageHeader eyebrow={t("buy.eyebrow")} title={t("buy.title")} subtitle={t("buy.subtitle")} />
       {failed && <p className="notice notice-error">{t("buy.failed")}</p>}
 

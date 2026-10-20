@@ -55,7 +55,7 @@ export default function Landing() {
   return (
     <main className="w-full overflow-x-clip">
       {/* ---------- Hero ---------- */}
-      <section className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-4 pb-20 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_1fr]">
+      <section className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-14 px-6 pb-20 pt-10 lg:px-10 md:pt-16 lg:grid-cols-[1.05fr_1fr]">
         <div className="rise">
           <span className="chip border border-brand/15 bg-surface text-brand shadow-sm">
             <span className="h-2 w-2 rounded-full bg-mint" />
@@ -128,7 +128,7 @@ export default function Landing() {
       </section>
 
       {/* ---------- Факты ---------- */}
-      <section className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+      <section className="mx-auto w-full max-w-7xl px-6 lg:px-10">
         <div className="card grid grid-cols-2 divide-line p-2 md:grid-cols-4 md:divide-x">
           {facts.map(([icon, key]) => (
             <div key={key} className="flex items-center gap-3 p-4">
@@ -142,7 +142,7 @@ export default function Landing() {
       </section>
 
       {/* ---------- Как это работает ---------- */}
-      <section id="how" className="mx-auto w-full max-w-6xl scroll-mt-20 px-4 py-24 sm:px-6">
+      <section id="how" className="mx-auto w-full max-w-7xl scroll-mt-20 px-6 py-24 lg:px-10">
         <p className="eyebrow">{t("landing.howEyebrow")}</p>
         <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-4xl">{t("landing.how")}</h2>
         <div className="relative mt-10 grid gap-5 md:grid-cols-3">
@@ -164,7 +164,7 @@ export default function Landing() {
 
       {/* ---------- Отчёт изнутри (bento) ---------- */}
       <section className="border-y border-line/70 bg-surface-2/70 py-24">
-        <div className="mx-auto w-full max-w-6xl px-4 sm:px-6">
+        <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
           <p className="eyebrow">{t("landing.reportEyebrow")}</p>
           <h2 className="mt-2 max-w-2xl text-3xl font-extrabold sm:text-4xl">{t("landing.reportTitle")}</h2>
           <p className="mt-3 max-w-2xl text-ink-2">{t("landing.reportText")}</p>
@@ -226,7 +226,7 @@ export default function Landing() {
       </section>
 
       {/* ---------- Три части ---------- */}
-      <section className="mx-auto w-full max-w-6xl px-4 py-24 sm:px-6">
+      <section className="mx-auto w-full max-w-7xl px-6 py-24 lg:px-10">
         <p className="eyebrow">{t("landing.partsEyebrow")}</p>
         <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">{t("landing.partsTitle")}</h2>
         <ol className="mt-10 grid gap-4 md:grid-cols-3">
@@ -264,7 +264,7 @@ export default function Landing() {
       </section>
 
       {/* ---------- Финальный CTA ---------- */}
-      <section className="mx-auto w-full max-w-6xl px-4 pb-16 sm:px-6">
+      <section className="mx-auto w-full max-w-7xl px-6 pb-16 lg:px-10">
         <div className="gradient-brand relative overflow-hidden rounded-[2rem] px-6 py-12 text-center sm:px-12 sm:py-16">
           <Wave className="pointer-events-none absolute inset-x-0 bottom-0 h-24 justify-center opacity-20" bars={60} color="#fff" />
           <h2 className="relative text-3xl font-extrabold sm:text-4xl">{t("landing.priceTitle")}</h2>
