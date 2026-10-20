@@ -28,6 +28,16 @@ def current_user(authorization: str | None = Header(None), db: Session = Depends
     return user
 
 
+def optional_user(authorization: str | None = Header(None), db: Session = Depends(get_db)) -> User | None:
+    """Как current_user, но без токена возвращает None (для публичных страниц с персональной ценой)."""
+    if not _bearer(authorization):
+        return None
+    try:
+        return current_user(authorization, db)
+    except HTTPException:
+        return None
+
+
 def require_admin(authorization: str | None = Header(None)) -> None:
     token = _bearer(authorization)
     try:

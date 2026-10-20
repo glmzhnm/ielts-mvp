@@ -38,3 +38,16 @@ def grant_paid(db: Session, order_id: int, provider_payment_id: str, amount_kzt:
     db.commit()
     log.info("order %s paid, +%s mocks to user %s", order.id, order.mocks_count, order.user_id)
     return True
+
+
+def revoke_paid(db: Session, order: Order) -> int:
+    """Откат ошибочно подтверждённой оплаты: снимаем начисленные моки (сколько ещё не потрачено).
+    Возвращает, сколько моков снято. Коммит делает вызывающий код."""
+    if order.status != "paid":
+        return 0
+    user = db.scalar(select(User).where(User.id == order.user_id).with_for_update())
+    revoked = min(order.mocks_count, user.paid_mocks_left)
+    user.paid_mocks_left -= revoked
+    order.status = "cancelled"
+    log.info("order %s payment revoked, -%s mocks from user %s", order.id, revoked, order.user_id)
+    return revoked

@@ -5,3 +5,14 @@ PACKAGES: dict[str, dict] = {
     "mock3": {"mocks": 3, "amount_kzt": 2490, "title": "3 мока"},
     "mock5": {"mocks": 5, "amount_kzt": 3490, "title": "5 моков"},
 }
+
+# Вступительная цена: пока у пользователя нет ни одного оплаченного заказа, пакет "1 мок" стоит 500 ₸
+# (бесплатный мок -> второй за 500 -> дальше обычная цена).
+INTRO_PACKAGE = "mock1"
+INTRO_PRICE_KZT = 500
+
+
+def price_for(code: str, has_paid_orders: bool) -> int:
+    if code == INTRO_PACKAGE and not has_paid_orders:
+        return INTRO_PRICE_KZT
+    return PACKAGES[code]["amount_kzt"]

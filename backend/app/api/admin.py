@@ -13,7 +13,7 @@ from app.config import get_settings
 from app.db import get_db
 from app.deps import require_admin
 from app.models import HumanRating, MockSession, Order, RealExamResult, Score, UsageEvent, User
-from app.payments.service import PaymentError, grant_paid
+from app.payments.service import PaymentError, grant_paid, revoke_paid
 from app.scoring.calibration import CRITERIA
 from app.scoring.rounding import ielts_overall
 from app.services import ratelimit, storage, tokens
@@ -280,11 +280,25 @@ def confirm_order(order_id: int, db: Session = Depends(get_db)) -> dict:
 
 @router.post("/orders/{order_id}/cancel", dependencies=admin_only)
 def cancel_order(order_id: int, db: Session = Depends(get_db)) -> dict:
+    """Отмена заказа. Если он уже оплачен (например, подтвердили по ошибке) — моки снимаются обратно."""
     o = db.get(Order, order_id)
     if o is None:
         raise HTTPException(404, "not_found")
-    if o.status != "created":
+    if o.status not in ("created", "paid"):
         raise HTTPException(400, f"order_in_status_{o.status}")
+    revoked = revoke_paid(db, o)
     o.status = "cancelled"
     db.commit()
-    return {"status": o.status}
+    return {"status": o.status, "revoked_mocks": revoked}
+
+
+@router.delete("/orders/{order_id}", dependencies=admin_only)
+def delete_order(order_id: int, db: Session = Depends(get_db)) -> dict:
+    """Удаление заказа совсем. Оплаченный заказ сначала откатывается, как при отмене."""
+    o = db.get(Order, order_id)
+    if o is None:
+        raise HTTPException(404, "not_found")
+    revoked = revoke_paid(db, o)
+    db.delete(o)
+    db.commit()
+    return {"deleted": True, "revoked_mocks": revoked}

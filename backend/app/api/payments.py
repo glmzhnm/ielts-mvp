@@ -10,10 +10,10 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.db import get_db
-from app.deps import current_user
+from app.deps import current_user, optional_user
 from app.models import Order, User
 from app.payments.base import InvalidSignature
-from app.payments.packages import PACKAGES
+from app.payments.packages import PACKAGES, price_for
 from app.payments.providers import get_provider
 from app.payments.service import PaymentError, grant_paid
 from app.services import ratelimit
@@ -22,11 +22,23 @@ router = APIRouter(prefix="/api", tags=["payments"])
 log = logging.getLogger(__name__)
 
 
+def _has_paid_orders(db: Session, user: User) -> bool:
+    return (
+        db.scalar(select(Order.id).where(Order.user_id == user.id, Order.status == "paid").limit(1))
+        is not None
+    )
+
+
 @router.get("/payments/packages")
-def packages() -> dict:
+def packages(user: User | None = Depends(optional_user), db: Session = Depends(get_db)) -> dict:
+    paid_before = _has_paid_orders(db, user) if user else False
     return {
         "mode": get_settings().payment_provider,
-        "packages": [{"code": c, **p} for c, p in PACKAGES.items()],
+        # regular_amount_kzt — обычная цена: фронт зачёркивает её, если amount_kzt ниже (вступительная цена)
+        "packages": [
+            {"code": c, **p, "amount_kzt": price_for(c, paid_before), "regular_amount_kzt": p["amount_kzt"]}
+            for c, p in PACKAGES.items()
+        ],
     }
 
 
@@ -42,7 +54,7 @@ def create_order(body: OrderIn, user: User = Depends(current_user), db: Session 
     ratelimit.enforce(f"order:{user.id}", 10, 3600)
     provider = get_provider()
     order = Order(user_id=user.id, package_code=body.package_code, mocks_count=pkg["mocks"],
-                  amount_kzt=pkg["amount_kzt"], provider=provider.name, status="created")  # fmt: skip
+                  amount_kzt=price_for(body.package_code, _has_paid_orders(db, user)), provider=provider.name, status="created")  # fmt: skip
     db.add(order)
     db.commit()
     try:

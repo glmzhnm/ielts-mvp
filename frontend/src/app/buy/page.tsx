@@ -7,7 +7,7 @@ import { openExternal } from "@/lib/telegram";
 import { useQueryParam } from "@/lib/useQuery";
 import { RequireAuth } from "@/components/RequireAuth";
 
-type Pkg = { code: string; mocks: number; amount_kzt: number; title: string };
+type Pkg = { code: string; mocks: number; amount_kzt: number; regular_amount_kzt: number; title: string };
 type OrderResp = { order_id: number; mode: "fake_door" | "manual" | "redirect"; redirect_url: string | null; instructions: string | null };
 
 function Buy() {
@@ -55,6 +55,9 @@ function Buy() {
               <div>
                 <p className="font-medium">{p.title}</p>
                 <p className="text-sm text-stone-500">
+                  {p.amount_kzt < p.regular_amount_kzt && (
+                    <span className="mr-1 line-through">{p.regular_amount_kzt.toLocaleString("ru-RU")} ₸</span>
+                  )}
                   {p.amount_kzt.toLocaleString("ru-RU")} ₸ ·{" "}
                   {t("buy.perMock", { price: Math.round(p.amount_kzt / p.mocks).toLocaleString("ru-RU") })}
                 </p>

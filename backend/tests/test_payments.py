@@ -79,7 +79,7 @@ def test_freedompay_webhook(client, settings, monkeypatch, make_user, auth_heade
         "pg_order_id": str(oid),
         "pg_payment_id": "777",
         "pg_result": "1",
-        "pg_amount": str(PACKAGES["mock1"]["amount_kzt"]),
+        "pg_amount": str(db.get(Order, oid).amount_kzt),
         "pg_salt": "x",
     }
 
@@ -117,3 +117,45 @@ def test_unknown_webhook_provider(client):
 def test_grant_unknown_order(db):
     with pytest.raises(service.PaymentError):
         service.grant_paid(db, 999, "x")
+
+
+def test_intro_price_then_regular(client, settings, monkeypatch, make_user, auth_header, admin_h, db):
+    monkeypatch.setattr(settings, "payment_provider", "manual")
+    u = make_user()
+    h = auth_header(u)
+    regular = PACKAGES["mock1"]["amount_kzt"]
+    prices = {
+        p["code"]: p["amount_kzt"] for p in client.get("/api/payments/packages", headers=h).json()["packages"]
+    }
+    assert prices["mock1"] == 500 and prices["mock3"] == PACKAGES["mock3"]["amount_kzt"]
+    # без входа — обычная цена не ломается, вступительная тоже видна
+    assert client.get("/api/payments/packages").status_code == 200
+    o = _order(client, h, "mock1")
+    assert db.get(Order, o["order_id"]).amount_kzt == 500
+    client.post(f"/api/admin/orders/{o['order_id']}/confirm", headers=admin_h)
+    o2 = _order(client, h, "mock1")
+    db.expire_all()
+    assert db.get(Order, o2["order_id"]).amount_kzt == regular
+
+
+def test_cancel_paid_order_revokes_mocks(client, settings, monkeypatch, make_user, auth_header, admin_h, db):
+    monkeypatch.setattr(settings, "payment_provider", "manual")
+    u = make_user()
+    o = _order(client, auth_header(u))
+    client.post(f"/api/admin/orders/{o['order_id']}/confirm", headers=admin_h)
+    r = client.post(f"/api/admin/orders/{o['order_id']}/cancel", headers=admin_h).json()
+    assert r == {"status": "cancelled", "revoked_mocks": 3}
+    db.expire_all()
+    assert db.get(User, u.id).paid_mocks_left == 0
+
+
+def test_delete_order(client, settings, monkeypatch, make_user, auth_header, admin_h, db):
+    monkeypatch.setattr(settings, "payment_provider", "manual")
+    u = make_user()
+    o = _order(client, auth_header(u), "mock1")
+    client.post(f"/api/admin/orders/{o['order_id']}/confirm", headers=admin_h)
+    r = client.delete(f"/api/admin/orders/{o['order_id']}", headers=admin_h).json()
+    assert r == {"deleted": True, "revoked_mocks": 1}
+    db.expire_all()
+    assert db.get(Order, o["order_id"]) is None and db.get(User, u.id).paid_mocks_left == 0
+    assert client.delete(f"/api/admin/orders/{o['order_id']}", headers=admin_h).status_code == 404
