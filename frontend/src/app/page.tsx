@@ -55,14 +55,14 @@ export default function Landing() {
   return (
     <main className="w-full overflow-x-clip">
       {/* ---------- Hero ---------- */}
-      <section className="mx-auto grid w-full max-w-6xl items-center gap-14 px-4 pb-20 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_1fr]">
+      <section className="mx-auto grid w-full max-w-6xl grid-cols-1 items-center gap-14 px-4 pb-20 pt-10 sm:px-6 md:pt-16 lg:grid-cols-[1.05fr_1fr]">
         <div className="rise">
           <span className="chip border border-brand/15 bg-surface text-brand shadow-sm">
             <span className="h-2 w-2 rounded-full bg-mint" />
             {t("landing.badge")}
           </span>
-          <h1 className="mt-6 text-[2.6rem] font-extrabold leading-[1.05] sm:text-6xl">
-            {t("landing.titleA")} <span className="marker whitespace-nowrap">{t("landing.titleB")}</span>
+          <h1 className="mt-6 text-[2.3rem] font-extrabold leading-[1.08] sm:text-6xl">
+            {t("landing.titleA")} <span className="marker break-words sm:whitespace-nowrap">{t("landing.titleB")}</span>
           </h1>
           <p className="mt-6 max-w-xl text-lg leading-relaxed text-ink-2">{t("landing.subtitle")}</p>
           <div className="mt-9 flex flex-wrap items-center gap-3">
