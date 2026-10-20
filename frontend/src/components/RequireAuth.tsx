@@ -17,7 +17,11 @@ export function RequireAuth({ children, consent = false }: { children: React.Rea
     else if (user && consent && !user.consent_recordings) router.replace(`/consent?next=${encodeURIComponent(here)}`);
   }, [user, loading, error, consent, router]);
 
-  if (error === "tg_failed") return <p className="p-6 text-red-600">{t("auth.tgFailed")}</p>;
-  if (loading || !user || (consent && !user.consent_recordings)) return <p className="p-6">{t("common.loading")}</p>;
+  if (error === "tg_failed") return <p className="notice notice-error m-6">{t("auth.tgFailed")}</p>;
+  if (loading || !user || (consent && !user.consent_recordings)) return (
+      <div className="flex flex-1 items-center justify-center py-20" aria-label={t("common.loading")}>
+        <span className="h-10 w-10 animate-spin rounded-full border-4 border-brand-soft border-t-brand" />
+      </div>
+    );
   return <>{children}</>;
 }

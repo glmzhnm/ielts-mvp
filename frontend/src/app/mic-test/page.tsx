@@ -73,9 +73,10 @@ export default function MicTestPage() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-md p-6">
-      <h1 className="text-xl font-semibold">{t("mic.title")}</h1>
-      <p className="mt-2 text-sm text-stone-600">{t("mic.intro")}</p>
+    <main className="mx-auto w-full max-w-md px-4 py-10">
+      <div className="card p-6 sm:p-8">
+      <h1 className="text-2xl font-extrabold">{t("mic.title")}</h1>
+      <p className="mt-2 text-sm leading-relaxed text-ink-2">{t("mic.intro")}</p>
 
       {support !== "ok" && (
         <div className="mt-4">
@@ -85,26 +86,26 @@ export default function MicTestPage() {
 
       {state === "recording" && (
         <div className="mt-6 space-y-3">
-          <p>{t("mic.recording", { sec: Math.floor(elapsed) })}</p>
+          <p className="font-display text-lg font-bold">{t("mic.recording", { sec: Math.floor(elapsed) })}</p>
           <LevelMeter level={level.level} speaking={level.speaking} />
-          <button className="rounded-md border border-stone-400 px-4 py-2" onClick={() => rec.current?.stop()}>
+          <button className="btn btn-secondary" onClick={() => rec.current?.stop()}>
             {t("mic.stop")}
           </button>
         </div>
       )}
 
-      {state === "uploading" && <p className="mt-6">{t("mic.uploading")}</p>}
+      {state === "uploading" && <p className="mt-6 text-ink-2">{t("mic.uploading")}</p>}
 
       {(state === "idle" || state === "done") && (
-        <button className="mt-6 rounded-md bg-stone-900 px-5 py-3 text-white" onClick={start}>
+        <button className="btn btn-primary mt-6 w-full" onClick={start}>
           {state === "done" ? t("mic.again") : t("mic.start")}
         </button>
       )}
 
-      {error && <p className="mt-4 text-red-600">{error}</p>}
+      {error && <p className="notice notice-error mt-4">{error}</p>}
 
       {info && result && (
-        <div className="mt-6 space-y-1 rounded-lg border border-emerald-300 bg-emerald-50 p-4 text-sm">
+        <div className="notice notice-ok mt-6 space-y-1">
           <p className="font-medium">{t("mic.uploaded")}</p>
           <p>{t("mic.size", { kb: Math.round(info.size_bytes / 1024) })}</p>
           <p>{t("mic.format", { type: info.content_type })}</p>
@@ -114,6 +115,7 @@ export default function MicTestPage() {
           <audio className="mt-2 w-full" controls src={playbackUrl} />
         </div>
       )}
+      </div>
     </main>
   );
 }

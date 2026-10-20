@@ -1,7 +1,7 @@
 // Все строки интерфейса. Компоненты берут текст только через t("ключ").
 // Чтобы добавить казахский: заполни kk.ts теми же ключами.
 export const ru = {
-  "app.name": "IELTS Speaking Mock",
+  "app.name": "Speakmo",
   "common.loading": "Загрузка…",
   "common.error": "Что-то пошло не так. Попробуй ещё раз.",
   "common.backendOk": "Бэкенд на связи",
@@ -263,6 +263,41 @@ export const ru = {
   "mic.error": "Не удалось включить микрофон.",
   "mic.openExternal": "Открыть во внешнем браузере",
   "mic.uploadFailed": "Не удалось загрузить запись на сервер.",
+
+  // --- редизайн
+  "landing.badge": "IELTS Speaking · Part 1–3",
+  "landing.titleA": "Пробный IELTS Speaking с",
+  "landing.titleB": "ИИ-экзаменатором",
+  "landing.howLink": "Как это устроено",
+  "landing.sample": "Пример отчёта",
+  "landing.sampleTip": "Говори больше связками: “On the other hand…”, “What I mean is…”",
+  "landing.partsTitle": "Три части — как на настоящем экзамене",
+  "landing.part1": "Короткие вопросы о тебе, учёбе, родном городе",
+  "landing.part2": "Карточка с темой, минута на подготовку, до 2 минут речи",
+  "landing.part3": "Дискуссия по теме карточки с уточняющими вопросами",
+  "landing.part1time": "4–5 мин",
+  "landing.part2time": "3–4 мин",
+  "landing.part3time": "4–5 мин",
+  "landing.priceTitle": "Попробуй без оплаты",
+  "landing.priceText": "Первый мок — бесплатно. Следующий — 500 ₸, дальше от 698 ₸ за мок в пакете.",
+  "dash.subtitle": "Каждый мок — шаг к нужному баллу. Найди тихое место и начнём.",
+  "dash.available": "Доступно моков",
+  "dash.lastBand": "Последний балл",
+  "dash.tilesMic": "Проверить микрофон",
+  "dash.tilesMicHint": "30 секунд, до экзамена",
+  "dash.tilesProfile": "Профиль",
+  "dash.tilesProfileHint": "Твой реальный балл",
+  "dash.tilesBuy": "Купить моки",
+  "dash.tilesBuyHint": "Пакеты 1, 3 и 5 моков",
+  "exam.part": "Part {n}",
+  "exam.cueTitle": "Part 2 · карточка",
+  "exam.listening": "Слушаю тебя",
+  "exam.quiet": "Говори — микрофон тебя слышит",
+  "report.bandOf": "из 9",
+  "report.example": "Пример",
+  "buy.introBadge": "Вступительная цена",
+  "buy.bestBadge": "Выгоднее всего",
+  "auth.welcome": "Вход в Speakmo",
 } as const;
 
 export type MessageKey = keyof typeof ru;

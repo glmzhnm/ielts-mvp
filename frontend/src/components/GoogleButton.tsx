@@ -29,7 +29,7 @@ export function GoogleButton({ onCredential }: { onCredential: (credential: stri
   return (
     <>
       <Script src="https://accounts.google.com/gsi/client" onLoad={() => setLoaded(true)} />
-      <div ref={ref} />
+      <div ref={ref} className="flex justify-center" />
     </>
   );
 }

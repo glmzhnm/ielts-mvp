@@ -27,24 +27,26 @@ function ConsentForm() {
   }
 
   return (
-    <main className="mx-auto w-full max-w-md p-6">
-      <h1 className="text-xl font-semibold">{t("consent.title")}</h1>
-      <p className="mt-4 text-sm leading-relaxed text-stone-700">{t("consent.text")}</p>
-      <Link href="/legal/privacy" className="mt-2 inline-block text-sm text-blue-700 underline">
+    <main className="mx-auto w-full max-w-md px-4 py-10">
+      <div className="card p-6 sm:p-8">
+      <h1 className="text-2xl font-extrabold">{t("consent.title")}</h1>
+      <p className="mt-4 text-sm leading-relaxed text-ink-2">{t("consent.text")}</p>
+      <Link href="/legal/privacy" className="link mt-2 inline-block text-sm">
         {t("consent.privacy")}
       </Link>
-      <label className="mt-6 flex items-start gap-3 text-sm">
-        <input type="checkbox" className="mt-1 h-4 w-4" checked={checked} onChange={(e) => setChecked(e.target.checked)} />
+      <label className="mt-6 flex cursor-pointer items-start gap-3 rounded-xl bg-paper p-4 text-sm">
+        <input type="checkbox" className="mt-0.5 h-4 w-4 accent-[var(--brand)]" checked={checked} onChange={(e) => setChecked(e.target.checked)} />
         <span>{t("consent.checkbox")}</span>
       </label>
-      {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
+      {error && <p className="notice notice-error mt-3">{error}</p>}
       <button
         disabled={!checked}
         onClick={submit}
-        className="mt-6 w-full rounded-md bg-stone-900 px-4 py-3 text-white disabled:opacity-40"
+        className="btn btn-primary btn-lg mt-6 w-full"
       >
         {t("consent.submit")}
       </button>
+      </div>
     </main>
   );
 }

@@ -9,10 +9,15 @@ export function Footer() {
   // На экране экзамена ничего не отвлекает
   if (path.startsWith("/mock/") || path.startsWith("/admin")) return null;
   return (
-    <footer className="mt-auto flex flex-wrap justify-center gap-4 border-t border-stone-200 px-4 py-4 text-xs text-stone-500">
-      <Link href="/legal/offer">{t("footer.offer")}</Link>
-      <Link href="/legal/privacy">{t("footer.privacy")}</Link>
-      <Link href="/about">{t("footer.about")}</Link>
+    <footer className="mt-auto border-t border-line/70">
+      <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-6 text-xs text-ink-3 sm:px-6">
+        <span>© {new Date().getFullYear()} {t("app.name")}</span>
+        <nav className="flex flex-wrap gap-5">
+          <Link href="/legal/offer" className="hover:text-ink">{t("footer.offer")}</Link>
+          <Link href="/legal/privacy" className="hover:text-ink">{t("footer.privacy")}</Link>
+          <Link href="/about" className="hover:text-ink">{t("footer.about")}</Link>
+        </nav>
+      </div>
     </footer>
   );
 }

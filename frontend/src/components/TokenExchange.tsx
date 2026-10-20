@@ -30,16 +30,19 @@ export function TokenExchange({ endpoint }: { endpoint: string }) {
 
   const failed = token === null || exchangeFailed;
   return (
-    <main className="mx-auto max-w-sm p-6">
+    <main className="mx-auto w-full max-w-sm px-6 py-16 text-center">
       {failed ? (
-        <p className="text-red-600">
+        <p className="notice notice-error">
           {t("auth.linkInvalid")}{" "}
-          <a href="/login" className="underline">
+          <a href="/login" className="link">
             {t("nav.login")}
           </a>
         </p>
       ) : (
-        <p>{t("auth.checking")}</p>
+        <>
+          <span className="mx-auto mb-4 block h-10 w-10 animate-spin rounded-full border-4 border-brand-soft border-t-brand" />
+          <p className="text-ink-2">{t("auth.checking")}</p>
+        </>
       )}
     </main>
   );

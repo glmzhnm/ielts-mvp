@@ -6,6 +6,7 @@ import { api } from "@/lib/api";
 import { openExternal } from "@/lib/telegram";
 import { useQueryParam } from "@/lib/useQuery";
 import { RequireAuth } from "@/components/RequireAuth";
+import { Icon } from "@/components/Icon";
 
 type Pkg = { code: string; mocks: number; amount_kzt: number; regular_amount_kzt: number; title: string };
 type OrderResp = { order_id: number; mode: "fake_door" | "manual" | "redirect"; redirect_url: string | null; instructions: string | null };
@@ -40,67 +41,84 @@ function Buy() {
     setSent(true);
   }
 
+  // «Выгоднее всего» — пакет с минимальной ценой за мок по обычной цене
+  const best = pkgs.reduce<Pkg | null>((b, p) => (!b || p.regular_amount_kzt / p.mocks < b.regular_amount_kzt / b.mocks ? p : b), null);
+
   return (
-    <main className="mx-auto w-full max-w-md space-y-6 p-6">
+    <main className="mx-auto w-full max-w-3xl space-y-8 px-4 py-8 sm:px-6">
       <div>
-        <h1 className="text-xl font-semibold">{t("buy.title")}</h1>
-        <p className="mt-1 text-sm text-stone-600">{t("buy.subtitle")}</p>
+        <h1 className="text-3xl font-extrabold">{t("buy.title")}</h1>
+        <p className="mt-2 text-ink-2">{t("buy.subtitle")}</p>
       </div>
-      {failed && <p className="text-sm text-red-600">{t("buy.failed")}</p>}
+      {failed && <p className="notice notice-error">{t("buy.failed")}</p>}
 
       {!order && (
-        <div className="space-y-3">
-          {pkgs.map((p) => (
-            <div key={p.code} className="flex items-center justify-between rounded-lg border border-stone-200 bg-white p-4">
-              <div>
-                <p className="font-medium">{p.title}</p>
-                <p className="text-sm text-stone-500">
-                  {p.amount_kzt < p.regular_amount_kzt && (
-                    <span className="mr-1 line-through">{p.regular_amount_kzt.toLocaleString("ru-RU")} ₸</span>
+        <div className="grid gap-4 sm:grid-cols-3">
+          {pkgs.map((p) => {
+            const intro = p.amount_kzt < p.regular_amount_kzt;
+            const featured = intro || (best?.code === p.code && !pkgs.some((x) => x.amount_kzt < x.regular_amount_kzt));
+            return (
+              <div
+                key={p.code}
+                className={`card relative flex flex-col p-6 ${featured ? "ring-2 ring-brand" : ""}`}
+              >
+                {intro && <span className="chip absolute -top-3 left-5 bg-sun text-ink">{t("buy.introBadge")}</span>}
+                {!intro && best?.code === p.code && (
+                  <span className="chip absolute -top-3 left-5 bg-mint text-white">{t("buy.bestBadge")}</span>
+                )}
+                <p className="font-display text-lg font-bold">{p.title}</p>
+                <p className="mt-3 flex items-baseline gap-2">
+                  <span className="font-display text-4xl font-extrabold tabular-nums">{p.amount_kzt.toLocaleString("ru-RU")} ₸</span>
+                  {intro && (
+                    <span className="text-sm text-ink-3 line-through">{p.regular_amount_kzt.toLocaleString("ru-RU")} ₸</span>
                   )}
-                  {p.amount_kzt.toLocaleString("ru-RU")} ₸ ·{" "}
+                </p>
+                <p className="mt-1 text-sm text-ink-3">
                   {t("buy.perMock", { price: Math.round(p.amount_kzt / p.mocks).toLocaleString("ru-RU") })}
                 </p>
+                <button onClick={() => buy(p.code)} className={`btn mt-6 w-full ${featured ? "btn-primary" : "btn-secondary"}`}>
+                  {t("buy.button")}
+                </button>
               </div>
-              <button onClick={() => buy(p.code)} className="rounded-md bg-stone-900 px-4 py-2 text-white">
-                {t("buy.button")}
-              </button>
-            </div>
-          ))}
+            );
+          })}
         </div>
       )}
 
       {order?.mode === "fake_door" && (
-        <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm">
-          <p className="font-medium">{t("buy.fakeDoorTitle")}</p>
-          <p className="mt-1">{t("buy.fakeDoorText")}</p>
+        <div className="card p-6">
+          <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-sun-soft text-[#a26b00]">
+            <Icon name="clock" />
+          </span>
+          <p className="mt-4 text-lg font-bold">{t("buy.fakeDoorTitle")}</p>
+          <p className="mt-1 text-sm leading-relaxed text-ink-2">{t("buy.fakeDoorText")}</p>
           {sent ? (
-            <p className="mt-3 text-emerald-700">{t("buy.thanks")}</p>
+            <p className="notice notice-ok mt-4">{t("buy.thanks")}</p>
           ) : (
-            <form onSubmit={sendContact} className="mt-3 flex gap-2">
+            <form onSubmit={sendContact} className="mt-4 flex flex-col gap-2 sm:flex-row">
               <input
                 required
                 minLength={3}
                 value={contact}
                 onChange={(e) => setContact(e.target.value)}
                 placeholder={t("buy.contact")}
-                className="flex-1 rounded-md border border-stone-300 px-3 py-2"
+                className="input flex-1"
               />
-              <button className="rounded-md bg-stone-900 px-3 py-2 text-white">{t("buy.sendContact")}</button>
+              <button className="btn btn-primary">{t("buy.sendContact")}</button>
             </form>
           )}
         </div>
       )}
 
       {order?.mode === "manual" && (
-        <div className="rounded-lg border border-stone-300 bg-white p-4 text-sm">
-          <p className="font-medium">{t("buy.manualTitle", { id: order.order_id })}</p>
-          <p className="mt-1">{order.instructions}</p>
+        <div className="card p-6 text-sm">
+          <p className="text-lg font-bold">{t("buy.manualTitle", { id: order.order_id })}</p>
+          <p className="mt-2 leading-relaxed text-ink-2">{order.instructions}</p>
         </div>
       )}
 
-      {order?.mode === "redirect" && <p className="text-sm">{t("buy.redirecting")}</p>}
-      {error && <p className="text-sm text-red-600">{error}</p>}
+      {order?.mode === "redirect" && <p className="text-sm text-ink-2">{t("buy.redirecting")}</p>}
+      {error && <p className="notice notice-error">{error}</p>}
     </main>
   );
 }

@@ -8,6 +8,7 @@ import { useAuth, type User } from "@/lib/auth";
 import { safeNext } from "@/lib/nav";
 import { useQueryParam } from "@/lib/useQuery";
 import { GoogleButton } from "@/components/GoogleButton";
+import { Icon, Logo } from "@/components/Icon";
 
 export default function LoginPage() {
   const { user, setSession } = useAuth();
@@ -48,42 +49,52 @@ export default function LoginPage() {
   );
 
   return (
-    <main className="mx-auto w-full max-w-sm p-6">
-      <h1 className="text-2xl font-semibold">{t("auth.title")}</h1>
-      <p className="mt-2 text-sm text-stone-600">{t("auth.subtitle")}</p>
+    <main className="mx-auto w-full max-w-md px-4 py-10 sm:py-16">
+      <div className="card p-6 sm:p-8">
+        <Logo className="h-12 w-12" />
+        <h1 className="mt-5 text-2xl font-extrabold">{t("auth.title")}</h1>
+        <p className="mt-2 text-sm leading-relaxed text-ink-2">{t("auth.subtitle")}</p>
 
-      {sent ? (
-        <div className="mt-6 rounded-lg border border-emerald-300 bg-emerald-50 p-4 text-sm">
-          <p>{t("auth.linkSent", { email })}</p>
-          {devLink && (
-            <p className="mt-3">
-              {t("auth.devLink")}:{" "}
-              <a className="break-all text-blue-700 underline" href={devLink}>
-                {devLink}
-              </a>
+        {sent ? (
+          <div className="notice notice-ok mt-6">
+            <p className="flex gap-2">
+              <Icon name="check" className="h-5 w-5 shrink-0" strokeWidth={2.4} />
+              {t("auth.linkSent", { email })}
             </p>
-          )}
+            {devLink && (
+              <p className="mt-3">
+                {t("auth.devLink")}:{" "}
+                <a className="link break-all" href={devLink}>
+                  {devLink}
+                </a>
+              </p>
+            )}
+          </div>
+        ) : (
+          <form onSubmit={sendLink} className="mt-6 space-y-3">
+            <label className="block text-sm font-semibold">{t("auth.emailLabel")}</label>
+            <input
+              type="email"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder={t("auth.emailPlaceholder")}
+              className="input"
+            />
+            <button className="btn btn-primary w-full">{t("auth.sendLink")}</button>
+          </form>
+        )}
+
+        {error && <p className="notice notice-error mt-3">{error}</p>}
+
+        <div className="my-6 flex items-center gap-3 text-xs text-ink-3">
+          <span className="h-px flex-1 bg-line" />
+          {t("auth.or")}
+          <span className="h-px flex-1 bg-line" />
         </div>
-      ) : (
-        <form onSubmit={sendLink} className="mt-6 space-y-3">
-          <label className="block text-sm font-medium">{t("auth.emailLabel")}</label>
-          <input
-            type="email"
-            required
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder={t("auth.emailPlaceholder")}
-            className="w-full rounded-md border border-stone-300 px-3 py-2"
-          />
-          <button className="w-full rounded-md bg-stone-900 px-4 py-2 text-white">{t("auth.sendLink")}</button>
-        </form>
-      )}
-
-      {error && <p className="mt-3 text-sm text-red-600">{error}</p>}
-
-      <div className="my-6 text-center text-xs text-stone-400">{t("auth.or")}</div>
-      <GoogleButton onCredential={onGoogle} />
-      <p className="mt-6 text-xs text-stone-500">{t("auth.telegramHint")}</p>
+        <GoogleButton onCredential={onGoogle} />
+        <p className="mt-6 text-xs leading-relaxed text-ink-3">{t("auth.telegramHint")}</p>
+      </div>
     </main>
   );
 }

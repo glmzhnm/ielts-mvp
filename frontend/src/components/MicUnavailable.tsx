@@ -8,11 +8,11 @@ import type { MicSupport } from "@/lib/recorder";
 export function MicUnavailable({ reason, externalUrl }: { reason: MicSupport; externalUrl?: string }) {
   const text = reason === "denied" ? t("mic.denied") : reason === "no_api" ? t("mic.noApi") : t("mic.error");
   return (
-    <div className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-sm">
+    <div className="notice notice-info">
       <p>{text}</p>
       {(isTelegram() || reason === "no_api") && (
         <button
-          className="mt-3 rounded-md bg-stone-900 px-4 py-2 text-white"
+          className="btn btn-primary btn-sm mt-3"
           onClick={() => openExternal(externalUrl ?? window.location.href)}
         >
           {t("mic.openExternal")}

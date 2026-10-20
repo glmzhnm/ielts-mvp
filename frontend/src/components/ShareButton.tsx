@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { t } from "@/i18n";
 import { isTelegram, openTelegramLink } from "@/lib/telegram";
+import { Icon } from "@/components/Icon";
 
 /** «Поделиться результатом»: в Telegram — штатное окно шаринга, в вебе — Web Share API или копирование. */
 export function ShareButton({ band }: { band: number }) {
@@ -22,7 +23,8 @@ export function ShareButton({ band }: { band: number }) {
   }
 
   return (
-    <button onClick={share} className="rounded-md border border-stone-400 px-4 py-2 text-sm">
+    <button onClick={share} className="btn btn-secondary btn-sm">
+      <Icon name="share" className="h-4 w-4" />
       {copied ? t("report.copied") : t("report.share")}
     </button>
   );
