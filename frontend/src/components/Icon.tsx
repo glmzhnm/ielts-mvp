@@ -18,6 +18,19 @@ const PATHS = {
   share: "M12 3v12 M7 8l5-5 5 5 M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5",
   lock: "M6 11h12v10H6z M8 11V7a4 4 0 0 1 8 0v4",
   logout: "M15 4h4v16h-4 M10 8l-4 4 4 4 M6 12h10",
+  shield: "M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6l8-3Z M8.5 12l2.5 2.5 4.5-5",
+  chevron: "M9 6l6 6-6 6",
+  calendar: "M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4",
+  wallet: "M4 7h15a1 1 0 0 1 1 1v11H5a1 1 0 0 1-1-1V7Z M4 7l11-3v3 M16 13h.01",
+  users: "M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M2 21a7 7 0 0 1 14 0 M16 3.5a4 4 0 0 1 0 7.5 M18 14.5a7 7 0 0 1 4 6.5",
+  alert: "M12 3l10 18H2L12 3Z M12 10v4 M12 17.5h.01",
+  bolt: "M13 2L4 14h7l-1 8 9-12h-7l1-8Z",
+  globe: "M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Z M3 12h18 M12 3c2.5 2.5 3.8 5.5 3.8 9s-1.3 6.5-3.8 9c-2.5-2.5-3.8-5.5-3.8-9S9.5 5.5 12 3Z",
+  pen: "M4 20h4L19 9l-4-4L4 16v4Z M13.5 6.5l4 4",
+  trend: "M3 17l6-6 4 4 8-8 M15 7h6v6",
+  home: "M4 11l8-7 8 7v9H4z M10 20v-6h4v6",
+  trash: "M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13",
+  x: "M6 6l12 12 M18 6L6 18",
 } as const;
 
 export type IconName = keyof typeof PATHS;

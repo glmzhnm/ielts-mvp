@@ -3,6 +3,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { t, type MessageKey } from "@/i18n";
 import { adminApi, fmtDate } from "@/lib/admin";
+import { Icon } from "@/components/Icon";
+import { PageTitle, Stat, StatusPill } from "@/components/AdminUi";
 
 type O = {
   id: number;
@@ -34,49 +36,80 @@ export default function AdminOrders() {
     void load();
   }
 
+  const paid = rows.filter((o) => o.status === "paid");
+  const open = rows.filter((o) => o.status === "created");
+  const revenue = paid.reduce((a, o) => a + o.amount_kzt, 0);
+
   return (
-    <div className="overflow-x-auto">
-      <table className="w-full text-left text-sm">
-        <thead className="text-stone-500">
-          <tr>
-            {["order", "date", "user", "package", "amount", "status", "provider", "contact"].map((c) => (
-              <th key={c} className="py-2 pr-4">
-                {t(`admin.col.${c}` as MessageKey)}
-              </th>
-            ))}
-            <th />
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((o) => (
-            <tr key={o.id} className="border-t border-stone-200">
-              <td className="py-2 pr-4">#{o.id}</td>
-              <td className="pr-4 whitespace-nowrap">{fmtDate(o.created_at)}</td>
-              <td className="pr-4">{o.user}</td>
-              <td className="pr-4">{o.package_code}</td>
-              <td className="pr-4">{o.amount_kzt}</td>
-              <td className="pr-4">{t(`admin.order.${o.status}` as MessageKey)}</td>
-              <td className="pr-4">{o.provider}</td>
-              <td className="pr-4">{o.contact ?? "—"}</td>
-              <td className="space-x-2 whitespace-nowrap">
-                {o.status === "created" && (
-                  <button onClick={() => act(o.id, "confirm")} className="rounded bg-emerald-700 px-2 py-1 text-white">
-                    {t("admin.confirm")}
-                  </button>
-                )}
-                {(o.status === "created" || o.status === "paid") && (
-                  <button onClick={() => act(o.id, "cancel")} className="rounded border px-2 py-1">
-                    {t(o.status === "paid" ? "admin.cancelPaid" : "admin.cancel")}
-                  </button>
-                )}
-                <button onClick={() => act(o.id, "delete")} className="rounded border border-red-300 px-2 py-1 text-red-700">
-                  {t("admin.delete")}
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+    <div className="rise">
+      <PageTitle title={t("admin.nav.orders")} />
+      <div className="mb-6 grid gap-3 sm:grid-cols-3">
+        <Stat icon="cart" label={t("admin.statOrders")} value={rows.length} />
+        <Stat icon="clock" label={t("admin.statOpen")} value={open.length} tone="bg-sun-soft text-[#a26b00]" />
+        <Stat icon="wallet" label={t("admin.statRevenue")} value={`${revenue.toLocaleString("ru-RU")} ₸`} tone="bg-mint-soft text-mint" />
+      </div>
+      <div className="card overflow-hidden p-0">
+        <div className="overflow-x-auto">
+          <table className="table-clean">
+            <thead>
+              <tr>
+                {["order", "date", "user", "package", "amount", "status", "provider", "contact"].map((c) => (
+                  <th key={c}>{t(`admin.col.${c}` as MessageKey)}</th>
+                ))}
+                <th />
+              </tr>
+            </thead>
+            <tbody>
+              {rows.length === 0 && (
+                <tr>
+                  <td colSpan={9} className="py-10 text-center text-ink-3">
+                    {t("admin.empty")}
+                  </td>
+                </tr>
+              )}
+              {rows.map((o) => (
+                <tr key={o.id}>
+                  <td className="font-display font-extrabold">#{o.id}</td>
+                  <td className="whitespace-nowrap">{fmtDate(o.created_at)}</td>
+                  <td>
+                    <span className="block max-w-[12rem] truncate">{o.user}</span>
+                  </td>
+                  <td>{o.package_code}</td>
+                  <td className="whitespace-nowrap font-semibold tabular-nums">{o.amount_kzt.toLocaleString("ru-RU")} ₸</td>
+                  <td>
+                    <StatusPill status={o.status} kind="admin.order" />
+                  </td>
+                  <td className="text-ink-2">{o.provider}</td>
+                  <td className="text-ink-2">{o.contact ?? "—"}</td>
+                  <td>
+                    <div className="flex justify-end gap-1.5 whitespace-nowrap">
+                      {o.status === "created" && (
+                        <button onClick={() => act(o.id, "confirm")} className="btn btn-sm bg-mint text-white hover:opacity-90">
+                          <Icon name="check" className="h-4 w-4" strokeWidth={2.4} />
+                          {t("admin.confirm")}
+                        </button>
+                      )}
+                      {(o.status === "created" || o.status === "paid") && (
+                        <button onClick={() => act(o.id, "cancel")} className="btn btn-secondary btn-sm">
+                          {t(o.status === "paid" ? "admin.cancelPaid" : "admin.cancel")}
+                        </button>
+                      )}
+                      <button
+                        onClick={() => act(o.id, "delete")}
+                        className="btn btn-sm text-coral hover:bg-coral-soft"
+                        aria-label={t("admin.delete")}
+                        title={t("admin.delete")}
+                      >
+                        <Icon name="trash" className="h-4 w-4" />
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
     </div>
   );
 }

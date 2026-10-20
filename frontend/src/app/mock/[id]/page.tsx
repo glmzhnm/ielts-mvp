@@ -14,6 +14,7 @@ import { LevelMeter } from "@/components/LevelMeter";
 import { MicUnavailable } from "@/components/MicUnavailable";
 import { RequireAuth } from "@/components/RequireAuth";
 import { Icon } from "@/components/Icon";
+import { Wave } from "@/components/ui";
 
 type Rec = { max_sec: number; silence_sec: number; no_speech_sec: number; prep_sec?: number };
 type Progress = { index: number; total: number };
@@ -203,49 +204,83 @@ function Exam({ id }: { id: string }) {
   }
 
   const p = step && step.type !== "done" ? step : null;
-  const rules = [t("exam.rules1"), t("exam.rules2"), t("exam.rules3"), t("exam.rules4")];
+  const rules: [Parameters<typeof Icon>[0]["name"], string][] = [
+    ["clock", t("exam.rules1")],
+    ["headphones", t("exam.rules2")],
+    ["mic", t("exam.rules3")],
+    ["repeat", t("exam.rules4")],
+  ];
 
   return (
-    <main className="mx-auto flex w-full max-w-xl flex-1 flex-col px-4 py-6 sm:px-6">
-      {/* Прогресс по частям экзамена */}
+    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 py-6 sm:px-6">
+      {/* Шаги экзамена: Part 1 · Part 2 · Part 3 */}
       {p && (
-        <div className="space-y-2">
-          <div className="flex gap-1.5">
-            {[1, 2, 3].map((n) => (
-              <div key={n} className="h-1.5 flex-1 overflow-hidden rounded-full bg-line">
-                <div
-                  className="h-full rounded-full bg-brand transition-[width] duration-500"
-                  style={{ width: n < p.part ? "100%" : n === p.part ? `${(p.progress.index / p.progress.total) * 100}%` : "0%" }}
-                />
-              </div>
-            ))}
+        <div className="rise">
+          <div className="flex items-center gap-2">
+            {[1, 2, 3].map((n) => {
+              const done = n < p.part;
+              const cur = n === p.part;
+              return (
+                <div key={n} className="flex flex-1 items-center gap-2">
+                  <span
+                    className={`font-display flex h-8 shrink-0 items-center gap-1.5 rounded-full px-3 text-xs font-extrabold transition ${
+                      cur ? "bg-brand text-white shadow-md" : done ? "bg-mint-soft text-mint" : "bg-surface text-ink-3 ring-1 ring-line"
+                    }`}
+                  >
+                    {done && <Icon name="check" className="h-3.5 w-3.5" strokeWidth={2.8} />}
+                    {t("exam.part", { n })}
+                  </span>
+                  {n < 3 && (
+                    <span className="h-1 flex-1 overflow-hidden rounded-full bg-line">
+                      <span
+                        className="block h-full rounded-full bg-brand transition-[width] duration-500"
+                        style={{ width: done ? "100%" : cur ? `${(p.progress.index / p.progress.total) * 100}%` : "0%" }}
+                      />
+                    </span>
+                  )}
+                </div>
+              );
+            })}
           </div>
-          <p className="text-center text-xs font-medium text-ink-3">
+          <p className="mt-3 text-center text-xs font-semibold text-ink-3">
             {t("exam.progress", { part: p.part, index: p.progress.index, total: p.progress.total })}
           </p>
         </div>
       )}
 
       {phase === "ready" && (
-        <section className="card mt-4 p-6 sm:p-8">
-          <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-            <Icon name="headphones" className="h-6 w-6" />
-          </span>
-          <h1 className="mt-4 text-2xl font-extrabold">{t("exam.title")}</h1>
-          <ol className="mt-5 space-y-3">
-            {rules.map((r, i) => (
-              <li key={i} className="flex gap-3 text-sm leading-relaxed text-ink-2">
-                <span className="font-display flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-paper text-xs font-extrabold text-ink">
-                  {i + 1}
+        <section className="card rise mt-2 overflow-hidden p-0">
+          <div className="gradient-brand relative px-6 pb-8 pt-7 sm:px-8">
+            <Wave className="pointer-events-none absolute bottom-0 right-4 h-20 opacity-25" bars={26} color="#fff" />
+            <span className="glass flex h-12 w-12 items-center justify-center rounded-2xl">
+              <Icon name="headphones" className="h-6 w-6" />
+            </span>
+            <h1 className="relative mt-5 text-2xl font-extrabold sm:text-3xl">{t("exam.title")}</h1>
+            <div className="relative mt-4 flex flex-wrap gap-2 text-xs">
+              {[1, 2, 3].map((n) => (
+                <span key={n} className="chip glass">
+                  {t("exam.part", { n })}
                 </span>
-                {r}
+              ))}
+              <span className="chip glass">11–14 min</span>
+            </div>
+          </div>
+          <ul className="space-y-4 p-6 sm:p-8">
+            {rules.map(([icon, r]) => (
+              <li key={r} className="flex gap-4 text-sm leading-relaxed text-ink-2">
+                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                  <Icon name={icon} className="h-4.5 w-4.5" />
+                </span>
+                <span className="pt-1.5">{r}</span>
               </li>
             ))}
-          </ol>
-          <button onClick={start} className="btn btn-primary btn-lg mt-7 w-full">
-            <Icon name="mic" />
-            {t("exam.start")}
-          </button>
+          </ul>
+          <div className="px-6 pb-6 sm:px-8 sm:pb-8">
+            <button onClick={start} className="btn btn-primary btn-lg w-full">
+              <Icon name="mic" />
+              {t("exam.start")}
+            </button>
+          </div>
         </section>
       )}
 
@@ -257,18 +292,23 @@ function Exam({ id }: { id: string }) {
 
       {/* Карточка Part 2 видна во время подготовки и ответа — как на реальном экзамене */}
       {p?.type === "cue_card" && ["prep", "answer", "examiner"].includes(phase) && (
-        <div className="card mt-6 border-l-4 border-l-sun p-5">
-          <p className="eyebrow">{t("exam.cueTitle")}</p>
-          <p className="mt-2 text-lg font-bold leading-snug">{p.cue_card.title}</p>
-          <p className="mt-3 text-sm text-ink-3">{t("exam.cueYouShouldSay")}</p>
-          <ul className="mt-2 space-y-1.5 text-sm">
-            {p.cue_card.points.map((pt) => (
-              <li key={pt} className="flex gap-2">
-                <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-sun" />
-                {pt}
-              </li>
-            ))}
-          </ul>
+        <div className="card rise mt-6 overflow-hidden p-0">
+          <div className="flex items-center gap-2 border-b border-line bg-sun-soft px-5 py-2.5">
+            <Icon name="book" className="h-4 w-4 text-[#a26b00]" />
+            <p className="eyebrow !text-[#a26b00]">{t("exam.cueTitle")}</p>
+          </div>
+          <div className="p-5">
+            <p className="font-display text-xl font-bold leading-snug">{p.cue_card.title}</p>
+            <p className="mt-3 text-sm font-semibold text-ink-3">{t("exam.cueYouShouldSay")}</p>
+            <ul className="mt-2 space-y-2 text-sm">
+              {p.cue_card.points.map((pt) => (
+                <li key={pt} className="flex gap-2.5">
+                  <span className="mt-[7px] h-1.5 w-1.5 shrink-0 rounded-full bg-sun" />
+                  {pt}
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       )}
 
@@ -277,10 +317,15 @@ function Exam({ id }: { id: string }) {
         {phase === "thinking" && <Thinking label={t("exam.thinking")} />}
 
         {phase === "prep" && p?.type === "cue_card" && (
-          <div className="w-full space-y-4">
-            <div className="text-center">
-              <p className="eyebrow">{t("exam.prepTitle")}</p>
-              <p className="font-display mt-1 text-5xl font-extrabold tabular-nums">{fmt(prepLeft)}</p>
+          <div className="rise w-full space-y-5">
+            <div className="flex items-center justify-center gap-5">
+              <Ring value={prepLeft / (p.rec.prep_sec ?? 60)} color="var(--sun)" size={104}>
+                <span className="font-display text-2xl font-extrabold tabular-nums">{fmt(prepLeft)}</span>
+              </Ring>
+              <div>
+                <p className="font-display text-lg font-bold">{t("exam.prepTitle")}</p>
+                <p className="text-sm text-ink-3">{t("exam.prepHint")}</p>
+              </div>
             </div>
             <textarea
               value={notes}
@@ -289,40 +334,49 @@ function Exam({ id }: { id: string }) {
                 notesRef.current = e.target.value;
               }}
               placeholder={t("exam.notes")}
-              className="input h-36 resize-none bg-[repeating-linear-gradient(transparent,transparent_27px,var(--line)_28px)] leading-7"
+              className="input h-40 resize-none bg-[repeating-linear-gradient(transparent,transparent_27px,var(--line)_28px)] leading-7"
             />
             <button onClick={() => prepSkip.current?.()} className="btn btn-secondary w-full">
+              <Icon name="mic" className="h-4 w-4" />
               {t("exam.startSpeakingNow")}
             </button>
           </div>
         )}
 
         {phase === "answer" && p && (
-          <div className="w-full space-y-6 text-center">
-            {/* Кнопка-микрофон «дышит» в такт голосу */}
-            <div className="relative mx-auto flex h-28 w-28 items-center justify-center">
-              <span
-                className="absolute inset-0 rounded-full bg-mint/20 transition-transform duration-100"
-                style={{ transform: `scale(${1 + level.level * 0.6})` }}
-              />
-              <span className={`relative flex h-20 w-20 items-center justify-center rounded-full text-white shadow-lg ${level.speaking ? "bg-mint" : "bg-ink-2"}`}>
-                <Icon name="mic" className="h-8 w-8" />
-              </span>
+          <div className="rise w-full space-y-7 text-center">
+            {/* Кольцо = сколько времени ответа прошло из лимита; микрофон «дышит» в такт голосу */}
+            <div className="relative mx-auto w-fit">
+              <Ring value={Math.min(1, elapsed / p.rec.max_sec)} color={level.speaking ? "var(--mint)" : "var(--brand)"} size={176} stroke={8}>
+                <span
+                  className="absolute rounded-full bg-mint/15 transition-transform duration-100"
+                  style={{ inset: 22, transform: `scale(${1 + level.level * 0.35})` }}
+                />
+                <span
+                  className={`relative flex h-24 w-24 items-center justify-center rounded-full text-white shadow-xl transition-colors ${
+                    level.speaking ? "bg-mint" : "bg-brand"
+                  }`}
+                >
+                  <Icon name="mic" className="h-10 w-10" />
+                </span>
+              </Ring>
             </div>
             <div>
-              <p className="text-sm font-medium text-ink-2">{level.speaking ? t("exam.listening") : t("exam.yourAnswer")}</p>
-              <p className="font-display mt-1 text-4xl font-extrabold tabular-nums">{fmt(elapsed)}</p>
+              <p className="text-sm font-semibold text-ink-2">{level.speaking ? t("exam.listening") : t("exam.quiet")}</p>
+              <p className="font-display mt-1 text-4xl font-extrabold tabular-nums">
+                {fmt(elapsed)} <span className="text-lg text-ink-3">/ {fmt(p.rec.max_sec)}</span>
+              </p>
             </div>
             <LevelMeter level={level.level} speaking={level.speaking} />
             <div className="flex gap-3">
               {canRepeat && (
-                <button onClick={repeatQuestion} className="btn btn-secondary flex-1">
+                <button onClick={repeatQuestion} className="btn btn-secondary flex-1 py-3.5">
                   <Icon name="repeat" className="h-4 w-4" />
                   {t("exam.repeat")}
                 </button>
               )}
-              <button onClick={() => rec.current?.stop()} className="btn btn-primary flex-1">
-                <Icon name="check" className="h-4 w-4" strokeWidth={2.4} />
+              <button onClick={() => rec.current?.stop()} className="btn btn-primary flex-1 py-3.5">
+                <Icon name="check" className="h-5 w-5" strokeWidth={2.4} />
                 {t("exam.done")}
               </button>
             </div>
@@ -330,25 +384,39 @@ function Exam({ id }: { id: string }) {
         )}
 
         {phase === "upload_error" && (
-          <div className="w-full space-y-3 text-center">
-            <p className="notice notice-error">{t("exam.uploadError")}</p>
+          <div className="card w-full space-y-4 p-6 text-center">
+            <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-coral-soft text-coral">
+              <Icon name="alert" className="h-6 w-6" />
+            </span>
+            <p className="text-ink-2">{t("exam.uploadError")}</p>
             <button
               onClick={() => pending.current && submit(pending.current.step, pending.current.result)}
               className="btn btn-primary"
             >
+              <Icon name="repeat" className="h-4 w-4" />
               {t("exam.retryUpload")}
             </button>
           </div>
         )}
 
         {phase === "done" && (
-          <div className="card w-full space-y-4 p-8 text-center">
-            <span className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-mint-soft text-mint">
-              <Icon name="check" className="h-8 w-8" strokeWidth={2.4} />
+          <div className="card rise relative w-full overflow-hidden p-8 text-center sm:p-10">
+            {/* Конфетти из точек бренда */}
+            {[
+              ["left-[12%] top-6 bg-sun", "h-3 w-3"],
+              ["right-[14%] top-10 bg-brand", "h-2 w-2"],
+              ["left-[22%] bottom-10 bg-mint", "h-2 w-2"],
+              ["right-[20%] bottom-8 bg-violet", "h-3 w-3"],
+              ["left-1/2 top-4 bg-coral", "h-2 w-2"],
+            ].map(([pos, sz]) => (
+              <span key={pos} className={`float absolute rounded-full ${pos} ${sz}`} />
+            ))}
+            <span className="relative mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-mint text-white shadow-lg">
+              <Icon name="check" className="h-10 w-10" strokeWidth={2.6} />
             </span>
-            <h2 className="text-2xl font-extrabold">{t("exam.finishedTitle")}</h2>
-            <p className="text-sm text-ink-2">{t("exam.finishedText")}</p>
-            <Link href={`/report/${id}`} className="btn btn-primary btn-lg">
+            <h2 className="mt-6 text-3xl font-extrabold">{t("exam.finishedTitle")}</h2>
+            <p className="mx-auto mt-2 max-w-sm text-ink-2">{t("exam.finishedText")}</p>
+            <Link href={`/report/${id}`} className="btn btn-primary btn-lg mt-7">
               {t("exam.toReport")}
               <Icon name="arrow" className="h-5 w-5" />
             </Link>
@@ -359,18 +427,43 @@ function Exam({ id }: { id: string }) {
   );
 }
 
-/** Экзаменатор говорит: аватар с расходящимися кругами. */
+/** Круговой индикатор (0–1) с содержимым по центру. */
+function Ring({ value, color, size, stroke = 7, children }: { value: number; color: string; size: number; stroke?: number; children: React.ReactNode }) {
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
+  return (
+    <div className="relative flex shrink-0 items-center justify-center" style={{ width: size, height: size }}>
+      <svg width={size} height={size} className="absolute inset-0 -rotate-90">
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="var(--line)" strokeWidth={stroke} />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke={color}
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          strokeDasharray={`${c * Math.max(0, Math.min(1, value))} ${c}`}
+          className="transition-[stroke-dasharray] duration-300"
+        />
+      </svg>
+      {children}
+    </div>
+  );
+}
+
+/** Экзаменатор говорит: аватар с расходящимися кругами и волной. */
 function Examiner({ label }: { label: string }) {
   return (
-    <div className="flex flex-col items-center gap-5">
-      <div className="relative flex h-28 w-28 items-center justify-center">
-        <span className="ripple absolute inset-0 rounded-full bg-brand/30" />
-        <span className="ripple ripple-delay absolute inset-0 rounded-full bg-brand/30" />
-        <span className="relative flex h-24 w-24 items-center justify-center rounded-full bg-brand text-white shadow-lg">
-          <Icon name="headphones" className="h-10 w-10" />
+    <div className="rise flex flex-col items-center gap-6">
+      <div className="relative flex h-40 w-40 items-center justify-center">
+        <span className="ripple absolute inset-4 rounded-full bg-brand/25" />
+        <span className="ripple ripple-delay absolute inset-4 rounded-full bg-brand/25" />
+        <span className="gradient-brand relative flex h-32 w-32 items-center justify-center rounded-full shadow-[0_20px_40px_-15px_rgb(54_81_212/0.8)]">
+          <Wave className="h-12" bars={9} color="#fff" />
         </span>
       </div>
-      <p className="text-sm font-medium text-ink-2">{label}</p>
+      <p className="font-display text-lg font-bold text-ink-2">{label}</p>
     </div>
   );
 }
@@ -378,13 +471,13 @@ function Examiner({ label }: { label: string }) {
 /** Нейтральная пауза между вопросами. */
 function Thinking({ label }: { label: string }) {
   return (
-    <div className="flex flex-col items-center gap-5">
-      <div className="flex h-24 w-24 items-center justify-center gap-1.5 rounded-full bg-surface shadow-sm ring-1 ring-line">
+    <div className="flex flex-col items-center gap-6">
+      <div className="flex h-32 w-32 items-center justify-center gap-2 rounded-full bg-surface shadow-sm ring-1 ring-line">
         {[0, 1, 2].map((i) => (
-          <span key={i} className="dot h-2.5 w-2.5 rounded-full bg-brand" style={{ animationDelay: `${i * 0.15}s` }} />
+          <span key={i} className="dot h-3 w-3 rounded-full bg-brand" style={{ animationDelay: `${i * 0.15}s` }} />
         ))}
       </div>
-      <p className="text-sm font-medium text-ink-3">{label}</p>
+      <p className="font-display text-lg font-bold text-ink-3">{label}</p>
     </div>
   );
 }

@@ -9,6 +9,7 @@ import { safeNext } from "@/lib/nav";
 import { useQueryParam } from "@/lib/useQuery";
 import { GoogleButton } from "@/components/GoogleButton";
 import { Icon, Logo } from "@/components/Icon";
+import { Wave } from "@/components/ui";
 
 export default function LoginPage() {
   const { user, setSession } = useAuth();
@@ -48,15 +49,36 @@ export default function LoginPage() {
     [setSession],
   );
 
+  const perks = [t("login.perk1"), t("login.perk2"), t("login.perk3")];
+
   return (
-    <main className="mx-auto w-full max-w-md px-4 py-10 sm:py-16">
-      <div className="card p-6 sm:p-8">
-        <Logo className="h-12 w-12" />
-        <h1 className="mt-5 text-2xl font-extrabold">{t("auth.title")}</h1>
+    <main className="mx-auto grid w-full max-w-5xl flex-1 items-stretch gap-6 px-4 py-8 sm:px-6 md:grid-cols-2 md:py-14">
+      {/* Левая панель с ценностью — только на широких экранах */}
+      <section className="gradient-brand rise relative hidden overflow-hidden rounded-[2rem] p-10 md:flex md:flex-col">
+        <span className="glass flex h-14 w-14 items-center justify-center rounded-2xl">
+          <Logo className="h-10 w-10" />
+        </span>
+        <h2 className="mt-8 text-3xl font-extrabold leading-tight">{t("login.panelTitle")}</h2>
+        <ul className="mt-8 space-y-4">
+          {perks.map((x) => (
+            <li key={x} className="flex gap-3 text-white/90">
+              <span className="glass flex h-7 w-7 shrink-0 items-center justify-center rounded-full">
+                <Icon name="check" className="h-4 w-4" strokeWidth={2.6} />
+              </span>
+              {x}
+            </li>
+          ))}
+        </ul>
+        <Wave className="mt-auto h-16" bars={40} color="rgb(255 255 255 / 0.6)" />
+      </section>
+
+      <section className="card rise flex flex-col justify-center p-6 sm:p-10" style={{ animationDelay: "0.1s" }}>
+        <Logo className="h-12 w-12 md:hidden" />
+        <h1 className="mt-5 text-3xl font-extrabold md:mt-0">{t("auth.welcome")}</h1>
         <p className="mt-2 text-sm leading-relaxed text-ink-2">{t("auth.subtitle")}</p>
 
         {sent ? (
-          <div className="notice notice-ok mt-6">
+          <div className="notice notice-ok mt-8">
             <p className="flex gap-2">
               <Icon name="check" className="h-5 w-5 shrink-0" strokeWidth={2.4} />
               {t("auth.linkSent", { email })}
@@ -71,7 +93,7 @@ export default function LoginPage() {
             )}
           </div>
         ) : (
-          <form onSubmit={sendLink} className="mt-6 space-y-3">
+          <form onSubmit={sendLink} className="mt-8 space-y-3">
             <label className="block text-sm font-semibold">{t("auth.emailLabel")}</label>
             <input
               type="email"
@@ -80,21 +102,28 @@ export default function LoginPage() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder={t("auth.emailPlaceholder")}
               className="input"
+              autoComplete="email"
             />
-            <button className="btn btn-primary w-full">{t("auth.sendLink")}</button>
+            <button className="btn btn-primary w-full">
+              {t("auth.sendLink")}
+              <Icon name="arrow" className="h-4 w-4" />
+            </button>
           </form>
         )}
 
         {error && <p className="notice notice-error mt-3">{error}</p>}
 
-        <div className="my-6 flex items-center gap-3 text-xs text-ink-3">
+        <div className="my-7 flex items-center gap-3 text-xs text-ink-3">
           <span className="h-px flex-1 bg-line" />
           {t("auth.or")}
           <span className="h-px flex-1 bg-line" />
         </div>
         <GoogleButton onCredential={onGoogle} />
-        <p className="mt-6 text-xs leading-relaxed text-ink-3">{t("auth.telegramHint")}</p>
-      </div>
+        <p className="mt-7 flex gap-2 rounded-xl bg-paper p-3 text-xs leading-relaxed text-ink-2">
+          <Icon name="message" className="h-4 w-4 shrink-0 text-brand" />
+          {t("auth.telegramHint")}
+        </p>
+      </section>
     </main>
   );
 }

@@ -7,7 +7,8 @@ import { t, type MessageKey } from "@/i18n";
 import { api } from "@/lib/api";
 import { RequireAuth } from "@/components/RequireAuth";
 import { ShareButton } from "@/components/ShareButton";
-import { BandBar, BandRing, Icon } from "@/components/Icon";
+import { BandBar, Icon } from "@/components/Icon";
+import { Radar, Spinner, bandLabel } from "@/components/ui";
 
 type Token = { t: "word"; text: string; flags: string[]; err?: number; pron?: number } | { t: "pause"; sec: number };
 type GrammarErr = { id: number; fragment: string; correction: string; type: string; explanation_ru: string; found: boolean };
@@ -82,67 +83,110 @@ function ReportView({ id }: { id: string }) {
   if (!data.report)
     return (
       <Centered>
-        <span className="mx-auto mb-6 block h-14 w-14 animate-spin rounded-full border-4 border-brand-soft border-t-brand" />
-        <p className="font-display text-lg font-bold">{t("report.waiting")}</p>
-        <p className="mt-2 text-sm text-ink-3">{t("report.waitingHint")}</p>
+        <div className="card p-8">
+          <Spinner className="mx-auto mb-6 h-14 w-14" />
+          <p className="font-display text-xl font-bold">{t("report.waiting")}</p>
+          <p className="mt-2 text-sm text-ink-3">{t("report.waitingHint")}</p>
+          <ul className="mt-6 space-y-2 text-left text-sm text-ink-2">
+            {(["report.step1", "report.step2", "report.step3", "report.step4"] as MessageKey[]).map((k, i) => (
+              <li key={k} className="rise flex items-center gap-3 rounded-xl bg-paper px-3 py-2" style={{ animationDelay: `${i * 0.4}s` }}>
+                <span className="dot h-2 w-2 rounded-full bg-brand" style={{ animationDelay: `${i * 0.2}s` }} />
+                {t(k)}
+              </li>
+            ))}
+          </ul>
+        </div>
       </Centered>
     );
 
   const r = data.report;
+  const nav: [string, MessageKey][] = [
+    ["scores", "report.navScores"],
+    ["priorities", "report.navPriorities"],
+    ["metrics", "report.navMetrics"],
+    ...(r.pronunciation ? ([["pron", "report.navPron"]] as [string, MessageKey][]) : []),
+    ["improved", "report.navImproved"],
+    ["transcripts", "report.navTranscripts"],
+  ];
   return (
-    <main className="mx-auto w-full max-w-3xl space-y-10 px-4 py-8 sm:px-6">
+    <main className="mx-auto w-full max-w-4xl space-y-10 px-4 py-8 sm:px-6">
       {/* Общий балл */}
-      <section className="card flex flex-col items-center gap-6 p-6 sm:flex-row sm:p-8">
-        <BandRing band={r.overall} size={150} stroke={13} />
-        <div className="flex-1 text-center sm:text-left">
-          <p className="eyebrow">{t("report.title")}</p>
-          <h1 className="mt-1 text-3xl font-extrabold">
-            {t("report.overall")}: {r.overall.toFixed(1)}
-          </h1>
-          <p className="mt-3 text-sm leading-relaxed text-ink-2">{r.summary}</p>
-          <div className="mt-4">
-            <ShareButton band={r.overall} />
+      <section className="gradient-brand rise relative overflow-hidden rounded-[2rem] p-6 sm:p-10">
+        <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border-[28px] border-white/10" />
+        <div className="relative flex flex-col items-center gap-8 sm:flex-row">
+          <WhiteRing band={r.overall} />
+          <div className="flex-1 text-center sm:text-left">
+            <p className="text-xs font-bold uppercase tracking-[0.08em] text-white/70">{t("report.title")}</p>
+            <h1 className="mt-2 text-3xl font-extrabold sm:text-4xl">{bandLabel(r.overall)}</h1>
+            <p className="mt-3 leading-relaxed text-white/85">{r.summary}</p>
+            <div className="mt-5 [&_button]:border-white/30 [&_button]:bg-white/15 [&_button]:text-white [&_button:hover]:bg-white/25">
+              <ShareButton band={r.overall} />
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="grid gap-4 sm:grid-cols-2">
-        {CRITERIA.map((k) => (
-          <div key={k} className="card p-5">
-            <div className="flex items-baseline justify-between gap-2">
-              <p className="text-sm font-semibold">{t(`report.crit.${k}` as MessageKey)}</p>
-              <p className="font-display text-2xl font-extrabold tabular-nums">{r.criteria[k].band.toFixed(1)}</p>
+      {/* Навигация по отчёту */}
+      <nav className="sticky top-14 z-10 -mx-4 overflow-x-auto px-4 py-2 sm:mx-0 sm:px-0">
+        <div className="flex w-max gap-2 rounded-2xl border border-line bg-surface/90 p-1.5 shadow-sm backdrop-blur">
+          {nav.map(([id, k]) => (
+            <a key={id} href={`#${id}`} className="rounded-xl px-3 py-1.5 text-sm font-semibold text-ink-2 transition hover:bg-paper hover:text-ink">
+              {t(k)}
+            </a>
+          ))}
+        </div>
+      </nav>
+
+      <section id="scores" className="grid scroll-mt-32 items-center gap-5 md:grid-cols-[280px_1fr]">
+        <div className="card flex justify-center p-4">
+          <Radar
+            axes={CRITERIA.map((k) => ({ label: SHORT[k], value: r.criteria[k].band, color: CRIT_COLOR[k] }))}
+          />
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2">
+          {CRITERIA.map((k) => (
+            <div key={k} className="card p-5">
+              <div className="flex items-baseline justify-between gap-2">
+                <p className="flex items-center gap-2 text-sm font-semibold">
+                  <span className="h-2.5 w-2.5 rounded-full" style={{ background: CRIT_COLOR[k] }} />
+                  {t(`report.crit.${k}` as MessageKey)}
+                </p>
+                <p className="font-display text-2xl font-extrabold tabular-nums">{r.criteria[k].band.toFixed(1)}</p>
+              </div>
+              <div className="mt-3">
+                <BandBar band={r.criteria[k].band} color={CRIT_COLOR[k]} />
+              </div>
+              <p className="mt-3 text-sm leading-relaxed text-ink-2">{r.criteria[k].justification}</p>
             </div>
-            <div className="mt-3">
-              <BandBar band={r.criteria[k].band} color={CRIT_COLOR[k]} />
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-ink-2">{r.criteria[k].justification}</p>
-          </div>
-        ))}
+          ))}
+        </div>
       </section>
 
-      <Section title={t("report.priorities")} icon="target">
+      <Section id="priorities" title={t("report.priorities")} icon="target">
         <ol className="space-y-4">
           {r.priorities.map((p, i) => (
-            <li key={i} className="card p-5">
-              <div className="flex gap-3">
-                <span className="font-display flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-sun text-sm font-extrabold text-ink">
+            <li key={i} className="card p-5 sm:p-6">
+              <div className="flex gap-4">
+                <span className="font-display flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-sun text-base font-extrabold text-ink">
                   {i + 1}
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="font-bold">{p.title}</p>
+                  <p className="text-lg font-bold">{p.title}</p>
                   <p className="mt-1 text-sm leading-relaxed text-ink-2">{p.explanation}</p>
                 </div>
               </div>
               {p.examples.map((ex, j) => (
-                <div key={j} className="mt-4 grid gap-2 text-sm sm:grid-cols-2">
-                  <div className="rounded-xl bg-coral-soft p-3">
+                <div key={j} className="mt-4 grid items-stretch gap-2 text-sm sm:grid-cols-[1fr_auto_1fr]">
+                  <div className="rounded-xl bg-coral-soft p-3.5">
                     <p className="eyebrow !text-coral">{t("report.youSaid")}</p>
-                    <p className="mt-1 italic">“{ex.quote}”</p>
+                    <p className="mt-1 italic leading-relaxed">“{ex.quote}”</p>
                   </div>
-                  <div className="rounded-xl bg-mint-soft p-3">
+                  <span className="hidden items-center text-ink-3 sm:flex">
+                    <Icon name="arrow" className="h-5 w-5" />
+                  </span>
+                  <div className="rounded-xl bg-mint-soft p-3.5">
                     <p className="eyebrow !text-mint">{t("report.better")}</p>
-                    <p className="mt-1">“{ex.better}”</p>
+                    <p className="mt-1 leading-relaxed">“{ex.better}”</p>
                   </div>
                 </div>
               ))}
@@ -151,31 +195,41 @@ function ReportView({ id }: { id: string }) {
         </ol>
       </Section>
 
-      <Section title={t("report.metrics")} icon="chart">
+      <Section id="metrics" title={t("report.metrics")} icon="chart">
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-          <Metric value={r.metrics.wpm} label={t("report.m.wpm")} />
-          <Metric value={r.metrics.pauses_05} label={t("report.m.pauses")} />
-          <Metric value={r.metrics.pauses_05_mean} label={t("report.m.pauseMean")} />
-          <Metric value={r.metrics.fillers} label={t("report.m.fillers")} />
-          <Metric value={r.metrics.total_words} label={t("report.m.words")} />
-          <Metric value={r.metrics.mtld} label={t("report.m.mtld")} />
-          <Metric value={`${Math.round(r.metrics.b2plus_ratio * 100)}%`} label={t("report.m.b2")} />
+          <Metric value={r.metrics.wpm} label={t("report.m.wpm")} icon="bolt" />
+          <Metric value={r.metrics.pauses_05} label={t("report.m.pauses")} icon="clock" />
+          <Metric value={r.metrics.pauses_05_mean} label={t("report.m.pauseMean")} icon="clock" />
+          <Metric value={r.metrics.fillers} label={t("report.m.fillers")} icon="message" />
+          <Metric value={r.metrics.total_words} label={t("report.m.words")} icon="book" />
+          <Metric value={r.metrics.mtld} label={t("report.m.mtld")} icon="sparkles" />
+          <Metric value={`${Math.round(r.metrics.b2plus_ratio * 100)}%`} label={t("report.m.b2")} icon="trend" />
         </div>
       </Section>
 
       {r.pronunciation && (
-        <Section title={t("report.pron")} icon="message">
-          <div className="card p-5">
-            <p className="text-sm text-ink-2">
-              {t("report.pronScores", {
-                acc: r.pronunciation.accuracy,
-                flu: r.pronunciation.fluency,
-                pros: r.pronunciation.prosody,
-              })}
-            </p>
+        <Section id="pron" title={t("report.pron")} icon="message">
+          <div className="card p-5 sm:p-6">
+            <div className="grid grid-cols-3 gap-3">
+              {(
+                [
+                  ["report.pronAcc", r.pronunciation.accuracy],
+                  ["report.pronFlu", r.pronunciation.fluency],
+                  ["report.pronPros", r.pronunciation.prosody],
+                ] as [MessageKey, number][]
+              ).map(([k, v]) => (
+                <div key={k} className="rounded-xl bg-paper p-3">
+                  <p className="text-xs text-ink-3">{t(k)}</p>
+                  <p className="font-display mt-1 text-2xl font-extrabold tabular-nums">{Math.round(v)}</p>
+                  <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
+                    <div className="h-full rounded-full bg-violet" style={{ width: `${v}%` }} />
+                  </div>
+                </div>
+              ))}
+            </div>
             {r.pronunciation.problem_words.length > 0 && (
               <>
-                <p className="mt-4 text-sm font-semibold">{t("report.pronWords")}</p>
+                <p className="mt-5 text-sm font-semibold">{t("report.pronWords")}</p>
                 <div className="mt-2 flex flex-wrap gap-2">
                   {r.pronunciation.problem_words.map((w) => (
                     <span key={w.word} className="chip bg-violet-soft text-violet">
@@ -189,24 +243,29 @@ function ReportView({ id }: { id: string }) {
         </Section>
       )}
 
-      <Section title={t("report.improved")} icon="sparkles">
-        <div className="card space-y-4 p-5 text-sm">
-          {r.improved_answer.question && <p className="font-bold">{r.improved_answer.question}</p>}
-          {r.improved_answer.original && (
-            <div className="rounded-xl bg-paper p-4">
-              <p className="eyebrow">{t("report.original")}</p>
-              <p className="mt-1 leading-relaxed text-ink-2">{r.improved_answer.original}</p>
+      <Section id="improved" title={t("report.improved")} icon="sparkles">
+        <div className="card space-y-4 p-5 text-sm sm:p-6">
+          {r.improved_answer.question && <p className="font-display text-lg font-bold">{r.improved_answer.question}</p>}
+          <div className="grid gap-3 md:grid-cols-2">
+            {r.improved_answer.original && (
+              <div className="rounded-xl bg-paper p-4">
+                <p className="eyebrow">{t("report.original")}</p>
+                <p className="mt-1.5 leading-relaxed text-ink-2">{r.improved_answer.original}</p>
+              </div>
+            )}
+            <div className="rounded-xl border border-mint/30 bg-mint-soft p-4">
+              <p className="eyebrow !text-mint">{t("report.improvedVersion", { band: r.improved_answer.target_band })}</p>
+              <p className="mt-1.5 leading-relaxed">{r.improved_answer.improved}</p>
             </div>
-          )}
-          <div className="rounded-xl border border-mint/30 bg-mint-soft p-4">
-            <p className="eyebrow !text-mint">{t("report.improvedVersion", { band: r.improved_answer.target_band })}</p>
-            <p className="mt-1 leading-relaxed">{r.improved_answer.improved}</p>
           </div>
-          <p className="leading-relaxed text-ink-2">{r.improved_answer.why_ru}</p>
+          <p className="flex gap-2 leading-relaxed text-ink-2">
+            <Icon name="sparkles" className="mt-0.5 h-4 w-4 shrink-0 text-sun" />
+            {r.improved_answer.why_ru}
+          </p>
         </div>
       </Section>
 
-      <Section title={t("report.transcripts")} icon="book">
+      <Section id="transcripts" title={t("report.transcripts")} icon="book">
         <Legend />
         <div className="mt-4 space-y-4">
           {r.answers.map((a) => (
@@ -215,7 +274,7 @@ function ReportView({ id }: { id: string }) {
         </div>
       </Section>
 
-      <div className="text-center">
+      <div className="flex flex-wrap justify-center gap-3">
         <Link href="/dashboard" className="btn btn-secondary">
           {t("report.toDashboard")}
         </Link>
@@ -224,9 +283,45 @@ function ReportView({ id }: { id: string }) {
   );
 }
 
-function Section({ title, icon, children }: { title: string; icon: Parameters<typeof Icon>[0]["name"]; children: React.ReactNode }) {
+const SHORT: Record<(typeof CRITERIA)[number], string> = {
+  fluency: "Fluency",
+  lexical: "Lexical",
+  grammar: "Grammar",
+  pronunciation: "Pronunc.",
+};
+
+/** Белое кольцо балла для синего фона. */
+function WhiteRing({ band }: { band: number }) {
+  const size = 168;
+  const stroke = 14;
+  const r = (size - stroke) / 2;
+  const c = 2 * Math.PI * r;
   return (
-    <section>
+    <div className="relative shrink-0" style={{ width: size, height: size }}>
+      <svg width={size} height={size} className="-rotate-90">
+        <circle cx={size / 2} cy={size / 2} r={r} fill="none" stroke="rgb(255 255 255 / 0.18)" strokeWidth={stroke} />
+        <circle
+          cx={size / 2}
+          cy={size / 2}
+          r={r}
+          fill="none"
+          stroke="#fff"
+          strokeWidth={stroke}
+          strokeLinecap="round"
+          strokeDasharray={`${(c * band) / 9} ${c}`}
+        />
+      </svg>
+      <div className="absolute inset-0 flex flex-col items-center justify-center">
+        <span className="font-display text-5xl font-extrabold tabular-nums">{band.toFixed(1)}</span>
+        <span className="text-xs font-semibold text-white/70">{t("report.overall")}</span>
+      </div>
+    </div>
+  );
+}
+
+function Section({ id, title, icon, children }: { id: string; title: string; icon: Parameters<typeof Icon>[0]["name"]; children: React.ReactNode }) {
+  return (
+    <section id={id} className="scroll-mt-32">
       <h2 className="mb-4 flex items-center gap-2.5 text-xl font-bold">
         <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-brand-soft text-brand">
           <Icon name={icon} className="h-4.5 w-4.5" />
@@ -312,17 +407,18 @@ function Legend() {
   );
 }
 
-function Metric({ value, label }: { value: number | string; label: string }) {
+function Metric({ value, label, icon }: { value: number | string; label: string; icon: Parameters<typeof Icon>[0]["name"] }) {
   return (
-    <div className="card p-4 text-center">
-      <p className="font-display text-2xl font-extrabold tabular-nums">{value}</p>
-      <p className="mt-1 text-xs leading-snug text-ink-3">{label}</p>
+    <div className="card p-4">
+      <Icon name={icon} className="h-4 w-4 text-ink-3" />
+      <p className="font-display mt-2 text-2xl font-extrabold tabular-nums">{value}</p>
+      <p className="mt-0.5 text-xs leading-snug text-ink-3">{label}</p>
     </div>
   );
 }
 
 function Centered({ children }: { children: React.ReactNode }) {
-  return <main className="mx-auto w-full max-w-md px-6 py-16 text-center">{children}</main>;
+  return <main className="mx-auto w-full max-w-md px-4 py-16 text-center">{children}</main>;
 }
 
 export default function ReportPage() {
