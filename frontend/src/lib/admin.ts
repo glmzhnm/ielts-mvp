@@ -1,15 +1,27 @@
 // Запросы админки: отдельный токен (выдаётся по паролю), не смешивается с токеном пользователя.
-import { api } from "./api";
+import { ApiError, api } from "./api";
 
 const KEY = "ielts_admin_token";
+// storage-событие приходит только из других вкладок — для своей шлём собственное
+export const ADMIN_TOKEN_EVENT = "ielts-admin-token";
 
 export const adminToken = {
   get: () => (typeof window === "undefined" ? null : localStorage.getItem(KEY)),
-  set: (t: string | null) => (t ? localStorage.setItem(KEY, t) : localStorage.removeItem(KEY)),
+  set: (t: string | null) => {
+    if (t) localStorage.setItem(KEY, t);
+    else localStorage.removeItem(KEY);
+    window.dispatchEvent(new Event(ADMIN_TOKEN_EVENT));
+  },
 };
 
-export function adminApi<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
-  return api<T>(path, { ...init, token: adminToken.get() ?? "" });
+export async function adminApi<T>(path: string, init?: { method?: string; body?: unknown }): Promise<T> {
+  try {
+    return await api<T>(path, { ...init, token: adminToken.get() ?? "" });
+  } catch (e) {
+    // Токен истёк (12 ч) — сбрасываем, layout покажет форму входа вместо пустых таблиц
+    if (e instanceof ApiError && e.status === 401) adminToken.set(null);
+    throw e;
+  }
 }
 
 export const fmtDate = (s: string) =>

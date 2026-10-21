@@ -5,19 +5,21 @@ import { usePathname } from "next/navigation";
 import { useState, useSyncExternalStore } from "react";
 import { t } from "@/i18n";
 import { ApiError, api } from "@/lib/api";
-import { adminToken } from "@/lib/admin";
+import { ADMIN_TOKEN_EVENT, adminToken } from "@/lib/admin";
 import { Icon, Logo, type IconName } from "@/components/Icon";
 
 // Токен читаем из localStorage как внешний источник (на сервере его нет)
 const subscribe = (cb: () => void) => {
   window.addEventListener("storage", cb);
-  return () => window.removeEventListener("storage", cb);
+  window.addEventListener(ADMIN_TOKEN_EVENT, cb);
+  return () => {
+    window.removeEventListener("storage", cb);
+    window.removeEventListener(ADMIN_TOKEN_EVENT, cb);
+  };
 };
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
-  const stored = useSyncExternalStore(subscribe, adminToken.get, () => null);
-  const [token, setToken] = useState<string | null | undefined>(undefined);
-  const current = token === undefined ? stored : token;
+  const current = useSyncExternalStore(subscribe, adminToken.get, () => null);
   const path = usePathname();
   const [pw, setPw] = useState("");
   const [err, setErr] = useState("");
@@ -27,7 +29,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     try {
       const r = await api<{ token: string }>("/api/admin/login", { body: { password: pw } });
       adminToken.set(r.token);
-      setToken(r.token);
     } catch (e) {
       setErr(e instanceof ApiError && e.status === 401 ? t("admin.wrongPassword") : t("common.error"));
     }
@@ -95,7 +96,6 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
             className="mt-3 flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink-3 hover:bg-paper lg:mt-auto"
             onClick={() => {
               adminToken.set(null);
-              setToken(null);
             }}
           >
             <Icon name="logout" className="h-4.5 w-4.5" />
