@@ -1,6 +1,7 @@
 """Покупка пакетов моков: список пакетов, создание заказа, контакт для fake door, вебхук провайдера."""
 
 import logging
+from datetime import datetime
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, Field
@@ -13,32 +14,43 @@ from app.db import get_db
 from app.deps import current_user, optional_user
 from app.models import Order, User
 from app.payments.base import InvalidSignature
-from app.payments.packages import PACKAGES, price_for
+from app.payments.packages import MOCKS_VALID_DAYS, PACKAGES, price_for, regular_price
 from app.payments.providers import get_provider
-from app.payments.service import PaymentError, grant_paid
+from app.payments.service import PaymentError, grant_paid, has_paid_orders, upgrade_until
 from app.services import ratelimit
 
 router = APIRouter(prefix="/api", tags=["payments"])
 log = logging.getLogger(__name__)
 
 
-def _has_paid_orders(db: Session, user: User) -> bool:
-    return (
-        db.scalar(select(Order.id).where(Order.user_id == user.id, Order.status == "paid").limit(1))
-        is not None
-    )
+def _price(db: Session, user: User | None, code: str) -> tuple[int, str | None, datetime | None]:
+    if user is None:
+        return (*price_for(code, has_paid_orders=False), None)
+    until = upgrade_until(db, user)
+    return (*price_for(code, has_paid_orders(db, user), until), until)
+
+
+def _package_out(db: Session, user: User | None, code: str) -> dict:
+    amount, promo, until = _price(db, user, code)
+    regular = regular_price(code)
+    return {
+        "code": code,
+        **PACKAGES[code],
+        "amount_kzt": amount,
+        # regular_amount_kzt — моки × обычная цена мока: фронт зачёркивает её и показывает скидку
+        "regular_amount_kzt": regular,
+        "discount_pct": round((1 - amount / regular) * 100),
+        "promo": promo,  # "intro" | "upgrade" | None
+        "promo_until": until if promo == "upgrade" else None,
+    }
 
 
 @router.get("/payments/packages")
 def packages(user: User | None = Depends(optional_user), db: Session = Depends(get_db)) -> dict:
-    paid_before = _has_paid_orders(db, user) if user else False
     return {
         "mode": get_settings().payment_provider,
-        # regular_amount_kzt — обычная цена: фронт зачёркивает её, если amount_kzt ниже (вступительная цена)
-        "packages": [
-            {"code": c, **p, "amount_kzt": price_for(c, paid_before), "regular_amount_kzt": p["amount_kzt"]}
-            for c, p in PACKAGES.items()
-        ],
+        "valid_days": MOCKS_VALID_DAYS,
+        "packages": [_package_out(db, user, c) for c in PACKAGES],
     }
 
 
@@ -54,7 +66,7 @@ def create_order(body: OrderIn, user: User = Depends(current_user), db: Session 
     ratelimit.enforce(f"order:{user.id}", 10, 3600)
     provider = get_provider()
     order = Order(user_id=user.id, package_code=body.package_code, mocks_count=pkg["mocks"],
-                  amount_kzt=price_for(body.package_code, _has_paid_orders(db, user)), provider=provider.name, status="created")  # fmt: skip
+                  amount_kzt=_price(db, user, body.package_code)[0], provider=provider.name, status="created")  # fmt: skip
     db.add(order)
     db.commit()
     try:

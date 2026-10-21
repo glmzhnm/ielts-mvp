@@ -10,6 +10,7 @@ import { ShareButton } from "@/components/ShareButton";
 import { BandBar, Icon } from "@/components/Icon";
 import { Radar, Spinner, bandLabel } from "@/components/ui";
 import { Container } from "@/components/Container";
+import { formatUntil } from "@/lib/format";
 
 type Token = { t: "word"; text: string; flags: string[]; err?: number; pron?: number } | { t: "pause"; sec: number };
 type GrammarErr = { id: number; fragment: string; correction: string; type: string; explanation_ru: string; found: boolean };
@@ -45,6 +46,31 @@ const CRIT_COLOR: Record<(typeof CRITERIA)[number], string> = {
   grammar: "var(--mint)",
   pronunciation: "var(--violet)",
 };
+
+/** Зачёт первого мока: показываем, только если бэкенд вернул личную акцию на пакет (48 ч после первого мока) */
+function UpgradeOffer() {
+  const [until, setUntil] = useState<string | null>(null);
+  useEffect(() => {
+    api<{ packages: { promo: string | null; promo_until: string | null }[] }>("/api/payments/packages")
+      .then((r) => setUntil(r.packages.find((p) => p.promo === "upgrade")?.promo_until ?? null))
+      .catch(() => setUntil(null));
+  }, []);
+  if (!until) return null;
+  return (
+    <section className="card rise flex flex-col gap-4 border-2 border-sun p-6 sm:flex-row sm:items-center">
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-sun-soft text-[#a26b00]">
+        <Icon name="cart" className="h-6 w-6" />
+      </span>
+      <div className="flex-1">
+        <p className="text-lg font-extrabold">{t("report.upgradeTitle")}</p>
+        <p className="mt-1 text-sm leading-relaxed text-ink-2">{t("report.upgradeText", { until: formatUntil(until) })}</p>
+      </div>
+      <Link href="/buy" className="btn btn-primary shrink-0">
+        {t("report.upgradeCta")}
+      </Link>
+    </section>
+  );
+}
 
 function ReportView({ id }: { id: string }) {
   const [data, setData] = useState<Resp | null>(null);
@@ -126,6 +152,8 @@ function ReportView({ id }: { id: string }) {
           </div>
         </div>
       </section>
+
+      <UpgradeOffer />
 
       {/* Навигация по отчёту */}
       <nav className="sticky top-14 z-10 -mx-4 overflow-x-auto px-4 py-2 sm:mx-0 sm:px-0">

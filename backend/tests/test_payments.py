@@ -159,3 +159,82 @@ def test_delete_order(client, settings, monkeypatch, make_user, auth_header, adm
     db.expire_all()
     assert db.get(Order, o["order_id"]) is None and db.get(User, u.id).paid_mocks_left == 0
     assert client.delete(f"/api/admin/orders/{o['order_id']}", headers=admin_h).status_code == 404
+
+
+def _pay(client, h, admin_h, code):
+    o = _order(client, h, code)
+    client.post(f"/api/admin/orders/{o['order_id']}/confirm", headers=admin_h)
+    return o["order_id"]
+
+
+def _pkgs(client, h):
+    return {p["code"]: p for p in client.get("/api/payments/packages", headers=h).json()["packages"]}
+
+
+def test_packages_show_anchor_and_discount(client):
+    p = client.get("/api/payments/packages").json()
+    assert p["valid_days"] == 90
+    m5 = {x["code"]: x for x in p["packages"]}["mock5"]
+    assert m5["regular_amount_kzt"] == 5 * 990 and m5["amount_kzt"] == 3490 and m5["discount_pct"] == 29
+
+
+def test_upgrade_credit_after_first_mock(client, settings, monkeypatch, make_user, auth_header, admin_h, db):
+    from datetime import timedelta
+
+    from app.models import MockSession, utcnow
+
+    monkeypatch.setattr(settings, "payment_provider", "manual")
+    u = make_user()
+    h = auth_header(u)
+    _pay(client, h, admin_h, "mock1")  # вступительный мок за 500
+    assert _pkgs(client, h)["mock5"]["promo"] is None  # мок ещё не пройден — зачёта нет
+
+    s = MockSession(user_id=u.id, plan_json={}, status="scored", finished_at=utcnow() - timedelta(hours=47))
+    db.add(s)
+    db.commit()
+    m5 = _pkgs(client, h)["mock5"]
+    assert m5["promo"] == "upgrade" and m5["amount_kzt"] == 2990 and m5["promo_until"]
+    oid = _pay(client, h, admin_h, "mock5")
+    db.expire_all()
+    assert db.get(Order, oid).amount_kzt == 2990
+    assert _pkgs(client, h)["mock5"]["amount_kzt"] == 3490  # зачёт одноразовый
+
+
+def test_upgrade_credit_expires_after_48h(client, settings, monkeypatch, make_user, auth_header, admin_h, db):
+    from datetime import timedelta
+
+    from app.models import MockSession, utcnow
+
+    monkeypatch.setattr(settings, "payment_provider", "manual")
+    u = make_user()
+    h = auth_header(u)
+    _pay(client, h, admin_h, "mock1")
+    db.add(
+        MockSession(user_id=u.id, plan_json={}, status="scored", finished_at=utcnow() - timedelta(hours=49))
+    )
+    db.commit()
+    assert _pkgs(client, h)["mock5"]["amount_kzt"] == 3490
+
+
+def test_paid_mocks_expire(client, settings, monkeypatch, make_user, auth_header, admin_h, db):
+    from datetime import timedelta
+
+    from app.models import utcnow
+
+    monkeypatch.setattr(settings, "payment_provider", "manual")
+    u = make_user()
+    h = auth_header(u)
+    _pay(client, h, admin_h, "mock3")
+    db.expire_all()
+    user = db.get(User, u.id)
+    left = user.paid_mocks_expire_at.replace(tzinfo=None) - utcnow().replace(tzinfo=None)
+    assert timedelta(days=89) < left <= timedelta(days=90)
+    assert client.get("/api/me", headers=h).json()["paid_mocks_left"] == 3
+
+    user.paid_mocks_expire_at = utcnow() - timedelta(seconds=1)
+    db.commit()
+    assert client.get("/api/me", headers=h).json()["paid_mocks_left"] == 0
+    # новая покупка не воскрешает сгоревшие моки
+    _pay(client, h, admin_h, "mock1")
+    db.expire_all()
+    assert db.get(User, u.id).paid_mocks_left == 1

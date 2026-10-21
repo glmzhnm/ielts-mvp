@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import { t, type MessageKey } from "@/i18n";
 import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
+import { formatDate } from "@/lib/format";
 import { RequireAuth } from "@/components/RequireAuth";
 import { Container } from "@/components/Container";
 import { Icon, type IconName } from "@/components/Icon";
@@ -105,6 +106,9 @@ function Dashboard() {
               <div className="mt-3 flex flex-wrap gap-2 text-xs">
                 {user.free_mocks_left > 0 && <span className="chip glass">{t("dash.freeLeft", { n: user.free_mocks_left })}</span>}
                 <span className="chip glass">{t("dash.paidLeft", { n: user.paid_mocks_left })}</span>
+                {user.paid_mocks_left > 0 && user.paid_mocks_expire_at && (
+                  <span className="chip glass">{t("dash.paidUntil", { date: formatDate(user.paid_mocks_expire_at) })}</span>
+                )}
               </div>
             </div>
             <span className="glass hidden h-12 w-12 items-center justify-center rounded-2xl sm:flex">

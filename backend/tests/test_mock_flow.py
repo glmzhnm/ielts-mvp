@@ -118,6 +118,15 @@ def test_paid_mock_used_after_free(client, seeded, make_user, auth_header):
     assert client.get("/api/me", headers=h).json()["paid_mocks_left"] == 1
 
 
+def test_expired_paid_mocks_not_spent(client, seeded, make_user, auth_header):
+    from datetime import timedelta
+
+    from app.models import utcnow
+
+    u = make_user(free_mocks_left=0, paid_mocks_left=2, paid_mocks_expire_at=utcnow() - timedelta(days=1))
+    assert client.post("/api/mocks", headers=auth_header(u)).status_code == 402
+
+
 def test_wrong_step_rejected(client, seeded, make_user, auth_header):
     u = make_user()
     h = auth_header(u)

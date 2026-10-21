@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.db import get_db
 from app.models import MockSession, User
+from app.payments.service import paid_mocks_available
 from app.services.notify import share_url
 
 
@@ -32,7 +33,7 @@ def last_result(telegram_id: int, db: Session = Depends(get_db)) -> dict:
         .order_by(MockSession.started_at.desc())
     )
     if s is None or s.score is None:
-        return {"found": False, "mocks_left": user.free_mocks_left + user.paid_mocks_left}
+        return {"found": False, "mocks_left": user.free_mocks_left + paid_mocks_available(user)}
     sc = s.score
     return {
         "found": True,
@@ -43,5 +44,5 @@ def last_result(telegram_id: int, db: Session = Depends(get_db)) -> dict:
         "grammar": sc.grammar,
         "pronunciation": sc.pronunciation,
         "share_url": share_url(sc.overall),
-        "mocks_left": user.free_mocks_left + user.paid_mocks_left,
+        "mocks_left": user.free_mocks_left + paid_mocks_available(user),
     }

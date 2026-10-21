@@ -39,6 +39,8 @@ class User(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     free_mocks_left: Mapped[int] = mapped_column(Integer, default=0)
     paid_mocks_left: Mapped[int] = mapped_column(Integer, default=0)
+    # ДОБАВЛЕНО: срок действия платного баланса (каждая покупка: сейчас + 90 дней); None — бессрочно
+    paid_mocks_expire_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     consent_recordings: Mapped[bool] = mapped_column(Boolean, default=False)
     consent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 

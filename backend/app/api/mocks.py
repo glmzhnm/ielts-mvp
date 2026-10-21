@@ -11,6 +11,7 @@ from app.db import get_db
 from app.deps import current_user
 from app.mock import flow
 from app.models import Answer, MockSession, User, utcnow
+from app.payments.service import paid_not_expired
 from app.services import audio, ratelimit, storage
 
 router = APIRouter(prefix="/api/mocks", tags=["mocks"])
@@ -69,8 +70,10 @@ def start_mock(user: User = Depends(current_user), db: Session = Depends(get_db)
     if not is_free:
         paid = db.execute(
             update(User)
-            .where(User.id == user.id, User.paid_mocks_left > 0)
+            .where(User.id == user.id, User.paid_mocks_left > 0, paid_not_expired(utcnow()))
             .values(paid_mocks_left=User.paid_mocks_left - 1)
+            # "fetch": сравнение дат в Python ломается на naive/aware (SQLite) — пусть решает БД
+            .execution_options(synchronize_session="fetch")
         ).rowcount
         if paid != 1:
             db.rollback()

@@ -13,6 +13,7 @@ export type User = {
   telegram_id: number | null;
   free_mocks_left: number;
   paid_mocks_left: number;
+  paid_mocks_expire_at: string | null;
   consent_recordings: boolean;
   consent_at: string | null;
 };

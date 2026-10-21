@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { t } from "@/i18n";
 import { api } from "@/lib/api";
+import { formatUntil } from "@/lib/format";
 import { openExternal } from "@/lib/telegram";
 import { useQueryParam } from "@/lib/useQuery";
 import { RequireAuth } from "@/components/RequireAuth";
@@ -10,11 +11,21 @@ import { Container } from "@/components/Container";
 import { Icon } from "@/components/Icon";
 import { PageHeader } from "@/components/ui";
 
-type Pkg = { code: string; mocks: number; amount_kzt: number; regular_amount_kzt: number; title: string };
+type Pkg = {
+  code: string;
+  mocks: number;
+  amount_kzt: number;
+  regular_amount_kzt: number;
+  discount_pct: number;
+  promo: "intro" | "upgrade" | null;
+  promo_until: string | null;
+  title: string;
+};
 type OrderResp = { order_id: number; mode: "fake_door" | "manual" | "redirect"; redirect_url: string | null; instructions: string | null };
 
 function Buy() {
   const [pkgs, setPkgs] = useState<Pkg[]>([]);
+  const [validDays, setValidDays] = useState(90);
   const [order, setOrder] = useState<OrderResp | null>(null);
   const [contact, setContact] = useState("");
   const [sent, setSent] = useState(false);
@@ -22,7 +33,10 @@ function Buy() {
   const failed = useQueryParam("failed");
 
   useEffect(() => {
-    api<{ packages: Pkg[] }>("/api/payments/packages").then((r) => setPkgs(r.packages));
+    api<{ packages: Pkg[]; valid_days: number }>("/api/payments/packages").then((r) => {
+      setPkgs(r.packages);
+      setValidDays(r.valid_days);
+    });
   }, []);
 
   async function buy(code: string) {
@@ -43,9 +57,10 @@ function Buy() {
     setSent(true);
   }
 
-  // «Выгоднее всего» — пакет с минимальной ценой за мок по обычной цене
-  const best = pkgs.reduce<Pkg | null>((b, p) => (!b || p.regular_amount_kzt / p.mocks < b.regular_amount_kzt / b.mocks ? p : b), null);
-  const hasIntro = pkgs.some((x) => x.amount_kzt < x.regular_amount_kzt);
+  // «Выгоднее всего» — пакет с минимальной ценой за мок (без учёта личных акций)
+  const best = pkgs.reduce<Pkg | null>((b, p) => (!b || p.discount_pct > b.discount_pct ? p : b), null);
+  // Выделяем пакет с личной акцией (зачёт первого мока, вступительная цена), иначе — самый выгодный
+  const featuredCode = (pkgs.find((x) => x.promo === "upgrade") ?? pkgs.find((x) => x.promo === "intro") ?? best)?.code;
   const features = [t("buy.f1"), t("buy.f2"), t("buy.f3"), t("buy.f4")];
 
   return (
@@ -57,8 +72,8 @@ function Buy() {
         <div className="grid gap-5 md:grid-cols-3">
           {pkgs.length === 0 && [0, 1, 2].map((i) => <div key={i} className="skeleton h-96" />)}
           {pkgs.map((p, i) => {
-            const intro = p.amount_kzt < p.regular_amount_kzt;
-            const featured = intro || (!hasIntro && best?.code === p.code);
+            const featured = p.code === featuredCode;
+            const discounted = p.amount_kzt < p.regular_amount_kzt;
             return (
               <div
                 key={p.code}
@@ -67,15 +82,19 @@ function Buy() {
                 }`}
                 style={{ animationDelay: `${i * 0.06}s` }}
               >
-                {intro && <span className="chip absolute -top-3 left-6 bg-sun text-ink shadow-sm">{t("buy.introBadge")}</span>}
-                {!intro && best?.code === p.code && (
-                  <span className="chip absolute -top-3 left-6 bg-mint text-white shadow-sm">{t("buy.bestBadge")}</span>
-                )}
+                <div className="absolute -top-3 left-6 flex gap-2">
+                  {p.promo === "intro" && <span className="chip bg-sun text-ink shadow-sm">{t("buy.introBadge")}</span>}
+                  {p.promo === "upgrade" && <span className="chip bg-sun text-ink shadow-sm">{t("buy.upgradeBadge")}</span>}
+                  {!p.promo && best?.code === p.code && (
+                    <span className="chip bg-mint text-white shadow-sm">{t("buy.bestBadge")}</span>
+                  )}
+                  {p.discount_pct > 0 && <span className="chip bg-coral text-white shadow-sm">−{p.discount_pct}%</span>}
+                </div>
                 <p className="font-display text-lg font-bold">{p.title}</p>
                 <p className="mt-4 flex items-baseline gap-2">
                   <span className="font-display text-5xl font-extrabold tabular-nums">{p.amount_kzt.toLocaleString("ru-RU")}</span>
                   <span className="font-display text-2xl font-extrabold">₸</span>
-                  {intro && (
+                  {discounted && (
                     <span className={`ml-1 text-sm line-through ${featured ? "text-white/60" : "text-ink-3"}`}>
                       {p.regular_amount_kzt.toLocaleString("ru-RU")} ₸
                     </span>
@@ -83,7 +102,20 @@ function Buy() {
                 </p>
                 <p className={`mt-1 text-sm ${featured ? "text-white/75" : "text-ink-3"}`}>
                   {t("buy.perMock", { price: Math.round(p.amount_kzt / p.mocks).toLocaleString("ru-RU") })}
+                  {discounted && (
+                    <>
+                      {" · "}
+                      <span className={`font-semibold ${featured ? "text-sun" : "text-mint"}`}>
+                        {t("buy.save", { amount: (p.regular_amount_kzt - p.amount_kzt).toLocaleString("ru-RU") })}
+                      </span>
+                    </>
+                  )}
                 </p>
+                {p.promo === "upgrade" && p.promo_until && (
+                  <p className={`mt-2 text-sm font-semibold ${featured ? "text-white" : "text-ink"}`}>
+                    {t("buy.upgradeUntil", { until: formatUntil(p.promo_until) })}
+                  </p>
+                )}
                 <ul className={`my-7 space-y-2.5 text-sm ${featured ? "text-white/90" : "text-ink-2"}`}>
                   {features.map((f) => (
                     <li key={f} className="flex gap-2.5">
@@ -147,7 +179,7 @@ function Buy() {
 
       <p className="flex items-center justify-center gap-2 text-center text-xs text-ink-3">
         <Icon name="shield" className="h-4 w-4" />
-        {t("buy.trust")}
+        {t("buy.trust")} {t("buy.validity", { days: validDays })}
       </p>
     </Container>
   );
