@@ -15,6 +15,7 @@
 import base64
 import json
 import logging
+import time
 
 import httpx
 
@@ -111,18 +112,27 @@ class AzurePronunciation(PronunciationProvider):
             "EnableMiscue": False,
             "EnableProsodyAssessment": True,
         }
-        r = httpx.post(
-            f"https://{self.region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1",
-            params={"language": "en-US", "format": "detailed"},
-            headers={
-                "Ocp-Apim-Subscription-Key": self.key,
-                "Content-Type": "audio/wav; codecs=audio/pcm; samplerate=16000",
-                "Pronunciation-Assessment": base64.b64encode(json.dumps(cfg).encode()).decode(),
-                "Accept": "application/json",
-            },
-            content=wav,
-            timeout=60,
-        )
+        for attempt in range(4):
+            r = httpx.post(
+                f"https://{self.region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1",
+                params={"language": "en-US", "format": "detailed"},
+                headers={
+                    "Ocp-Apim-Subscription-Key": self.key,
+                    "Content-Type": "audio/wav; codecs=audio/pcm; samplerate=16000",
+                    "Pronunciation-Assessment": base64.b64encode(json.dumps(cfg).encode()).decode(),
+                    "Accept": "application/json",
+                },
+                content=wav,
+                timeout=60,
+            )
+            if r.status_code != 429 or attempt == 3:
+                break
+            # Лимит Azure на параллельные запросы (особенно F0): ждём и повторяем, иначе ответ останется без произношения
+            try:
+                wait = float(r.headers.get("Retry-After", ""))
+            except ValueError:
+                wait = 2.0 * (attempt + 1)
+            time.sleep(min(wait, 10))
         r.raise_for_status()
         return r.json()
 

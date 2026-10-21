@@ -46,6 +46,9 @@ class Settings(BaseSettings):
     llm_effort: str = "medium"
     llm_fast_effort: str = "low"
     llm_fallbacks: str = "default"  # server-side fallback при отказе модели; пусто = выключено
+    # Потолок на один запрос к LLM. Обычно оценка/отчёт — 20–40 с; без потолка SDK ждёт до 10 мин,
+    # и зависший запрос держит мок в «оценивается» до таймаута RQ
+    llm_timeout_sec: float = 120
 
     azure_speech_key: str = ""
     azure_speech_region: str = "westeurope"

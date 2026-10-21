@@ -26,7 +26,7 @@ def enqueue_scoring(session: MockSession) -> None:
     from app.config import get_settings
 
     q = Queue(QUEUE, connection=Redis.from_url(get_settings().redis_url))
-    q.enqueue("app.worker.score_session", session.id, job_timeout=900, result_ttl=3600)
+    q.enqueue("app.worker.score_session", session.id, job_timeout=1200, result_ttl=3600)
 
 
 def _inputs(s: MockSession) -> list[AnswerInput]:

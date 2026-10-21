@@ -54,7 +54,9 @@ class AnthropicLlm(LlmProvider):
 
         s = get_settings()
         self.s = s
-        self.client = anthropic.Anthropic(api_key=s.anthropic_api_key, max_retries=2)
+        self.client = anthropic.Anthropic(
+            api_key=s.anthropic_api_key, max_retries=1, timeout=s.llm_timeout_sec
+        )
 
     def model_id(self, fast: bool = False) -> str:
         return self.s.llm_fast_model if fast else self.s.llm_model
@@ -123,7 +125,7 @@ class OpenAiLlm(LlmProvider):
 
         s = get_settings()
         self.s = s
-        self.client = openai.OpenAI(api_key=s.openai_api_key, max_retries=2)
+        self.client = openai.OpenAI(api_key=s.openai_api_key, max_retries=1, timeout=s.llm_timeout_sec)
 
     def model_id(self, fast: bool = False) -> str:
         return self.s.openai_llm_fast_model if fast else self.s.openai_llm_model
