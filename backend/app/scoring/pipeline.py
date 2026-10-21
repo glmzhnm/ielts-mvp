@@ -19,7 +19,7 @@ from dataclasses import dataclass, field
 
 from app.providers.llm import LlmProvider, get_llm
 from app.providers.pronunciation import PronunciationProvider, get_pronunciation
-from app.providers.stt import SttProvider, get_stt
+from app.providers.stt import SttProvider, SttRejected, get_stt
 from app.scoring import features as F
 from app.scoring.calibration import CRITERIA, Calibrator, load_calibrator
 from app.scoring.lexical import lexical_features
@@ -62,13 +62,24 @@ class ScoringResult:
 def _stt_all(answers: list[AnswerInput], stt: SttProvider, session_id: str | None) -> None:
     todo = [a for a in answers if a.words is None and a.audio]
 
+    rejected: list[SttRejected] = []
+
     def run(a: AnswerInput):
-        r = stt.transcribe(a.audio, a.filename, session_id=session_id)
+        try:
+            r = stt.transcribe(a.audio, a.filename, session_id=session_id)
+        except SttRejected as e:
+            # Один битый/слишком короткий ответ (нажали «далее» сразу) не должен валить весь мок —
+            # считаем его пустым, как если бы человек промолчал
+            log.warning("stt rejected answer %s-%s: %s", a.part, a.order, e)
+            rejected.append(e)
+            return
         a.transcript, a.words, a.stt_meta = r.text, r.words_json(), r.meta
         a.duration = a.duration or r.duration
 
     with ThreadPoolExecutor(max_workers=4) as ex:
         list(ex.map(run, todo))
+    if todo and len(rejected) == len(todo):
+        raise rejected[0]  # отклонено всё — это проблема запроса/формата, а не ответов; оценивать нечего
     for a in answers:  # пустые ответы (человек промолчал)
         if a.words is None:
             a.transcript, a.words, a.stt_meta = "", [], {}

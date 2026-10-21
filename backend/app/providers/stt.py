@@ -34,6 +34,10 @@ class SttResult:
         return [{"word": w.word, "start": round(w.start, 3), "end": round(w.end, 3)} for w in self.words]
 
 
+class SttRejected(ValueError):
+    """Провайдер отклонил конкретный файл (слишком короткий, битый, пустой) — это не сбой сервиса."""
+
+
 class SttProvider:
     name = "base"
 
@@ -68,6 +72,9 @@ class OpenAiWhisper(SttProvider):
             files={"file": (filename, audio)},
             timeout=120,
         )
+        if r.status_code == 400:
+            # Тело ответа — единственное место, где OpenAI пишет причину («Audio file is too short» и т.п.)
+            raise SttRejected(f"openai stt 400 for {filename} ({len(audio)} bytes): {r.text[:500]}")
         r.raise_for_status()
         data = r.json()
         words = [Word(w["word"].strip(), float(w["start"]), float(w["end"])) for w in data.get("words", [])]

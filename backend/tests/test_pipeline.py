@@ -1,5 +1,5 @@
 from app.providers.llm import MockLlm
-from app.providers.stt import MockStt
+from app.providers.stt import MockStt, SttRejected
 from app.scoring.pipeline import AnswerInput, score_answers
 from app.scoring.transcript import build_tokens
 
@@ -58,3 +58,31 @@ def test_build_tokens_marks_grammar_and_pauses():
     assert errs[0]["found"] and not errs[1]["found"]
     assert toks[4] == {"t": "pause", "sec": 1.2}
     assert "filler" in toks[5]["flags"]
+
+
+class _RejectShort(MockStt):
+    """Как OpenAI: слишком короткий файл → 400."""
+
+    def transcribe(self, audio, filename, session_id=None):
+        if len(audio) < 150:
+            raise SttRejected("Audio file is too short")
+        return super().transcribe(audio, filename, session_id)
+
+
+def test_rejected_answer_counts_as_silent():
+    res = score_answers(_answers(), stt=_RejectShort(), llm=MockLlm())
+    by_q = {a.question: a for a in res.answers}
+    assert by_q["Q1.1"].transcript == "" and by_q["Q1.1"].words == []  # 101 байт — отклонён
+    assert by_q["Q2.1"].transcript  # остальные расшифрованы
+    assert res.report["metrics"]["total_words"] > 0
+
+
+def test_all_rejected_fails():
+    import pytest
+
+    class _RejectAll(MockStt):
+        def transcribe(self, audio, filename, session_id=None):
+            raise SttRejected("bad request")
+
+    with pytest.raises(SttRejected):
+        score_answers(_answers(), stt=_RejectAll(), llm=MockLlm())
