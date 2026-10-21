@@ -7,6 +7,7 @@ import { t, type MessageKey } from "@/i18n";
 import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { RequireAuth } from "@/components/RequireAuth";
+import { Container } from "@/components/Container";
 import { Icon, type IconName } from "@/components/Icon";
 import { Trend, Wave, bandLabel, bandTone } from "@/components/ui";
 
@@ -82,7 +83,7 @@ function Dashboard() {
     );
 
   return (
-    <main className="mx-auto w-full max-w-7xl space-y-6 px-6 py-6 lg:px-10 lg:py-8">
+    <Container as="main" className="space-y-6 py-6 lg:py-8">
       <div className="rise flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow">{today}</p>
@@ -224,7 +225,7 @@ function Dashboard() {
         </aside>
       </div>
       {error && <p className="notice notice-error">{error}</p>}
-    </main>
+    </Container>
   );
 }
 

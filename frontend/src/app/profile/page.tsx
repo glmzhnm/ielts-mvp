@@ -5,6 +5,7 @@ import { t, type MessageKey } from "@/i18n";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { RequireAuth } from "@/components/RequireAuth";
+import { Container } from "@/components/Container";
 import { Icon } from "@/components/Icon";
 import { Initials, PageHeader, bandTone } from "@/components/ui";
 
@@ -49,7 +50,7 @@ function Profile() {
 
   const display = user?.name || user?.email || "Speakmo";
   return (
-    <main className="mx-auto w-full max-w-4xl space-y-8 px-4 py-8 sm:px-6 sm:py-12">
+    <Container as="main" className="space-y-8 py-8 sm:py-12">
       <PageHeader eyebrow={t("profile.eyebrow")} title={t("profile.title")} />
 
       <section className="card rise flex items-center gap-5 p-6" style={{ animationDelay: "0.05s" }}>
@@ -129,7 +130,7 @@ function Profile() {
           )}
         </section>
       </div>
-    </main>
+    </Container>
   );
 }
 

@@ -9,6 +9,7 @@ import { RequireAuth } from "@/components/RequireAuth";
 import { ShareButton } from "@/components/ShareButton";
 import { BandBar, Icon } from "@/components/Icon";
 import { Radar, Spinner, bandLabel } from "@/components/ui";
+import { Container } from "@/components/Container";
 
 type Token = { t: "word"; text: string; flags: string[]; err?: number; pron?: number } | { t: "pause"; sec: number };
 type GrammarErr = { id: number; fragment: string; correction: string; type: string; explanation_ru: string; found: boolean };
@@ -109,7 +110,7 @@ function ReportView({ id }: { id: string }) {
     ["transcripts", "report.navTranscripts"],
   ];
   return (
-    <main className="mx-auto w-full max-w-4xl space-y-10 px-4 py-8 sm:px-6">
+    <Container as="main" className="space-y-10 py-8">
       {/* Общий балл */}
       <section className="gradient-brand rise relative overflow-hidden rounded-[2rem] p-6 sm:p-10">
         <div className="pointer-events-none absolute -right-16 -top-16 h-56 w-56 rounded-full border-[28px] border-white/10" />
@@ -137,8 +138,8 @@ function ReportView({ id }: { id: string }) {
         </div>
       </nav>
 
-      <section id="scores" className="grid scroll-mt-32 items-center gap-5 md:grid-cols-[280px_1fr]">
-        <div className="card flex justify-center p-4">
+      <section id="scores" className="grid scroll-mt-32 items-stretch gap-5 md:grid-cols-[280px_1fr] xl:grid-cols-[320px_1fr]">
+        <div className="card flex items-center justify-center p-4">
           <Radar
             axes={CRITERIA.map((k) => ({ label: SHORT[k], value: r.criteria[k].band, color: CRIT_COLOR[k] }))}
           />
@@ -163,7 +164,7 @@ function ReportView({ id }: { id: string }) {
       </section>
 
       <Section id="priorities" title={t("report.priorities")} icon="target">
-        <ol className="space-y-4">
+        <ol className="grid gap-4 lg:grid-cols-3">
           {r.priorities.map((p, i) => (
             <li key={i} className="card p-5 sm:p-6">
               <div className="flex gap-4">
@@ -176,12 +177,12 @@ function ReportView({ id }: { id: string }) {
                 </div>
               </div>
               {p.examples.map((ex, j) => (
-                <div key={j} className="mt-4 grid items-stretch gap-2 text-sm sm:grid-cols-[1fr_auto_1fr]">
+                <div key={j} className="mt-4 grid items-stretch gap-2 text-sm sm:grid-cols-[1fr_auto_1fr] lg:grid-cols-1">
                   <div className="rounded-xl bg-coral-soft p-3.5">
                     <p className="eyebrow !text-coral">{t("report.youSaid")}</p>
                     <p className="mt-1 italic leading-relaxed">“{ex.quote}”</p>
                   </div>
-                  <span className="hidden items-center text-ink-3 sm:flex">
+                  <span className="hidden items-center text-ink-3 sm:flex lg:hidden">
                     <Icon name="arrow" className="h-5 w-5" />
                   </span>
                   <div className="rounded-xl bg-mint-soft p-3.5">
@@ -196,7 +197,7 @@ function ReportView({ id }: { id: string }) {
       </Section>
 
       <Section id="metrics" title={t("report.metrics")} icon="chart">
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 xl:grid-cols-7">
           <Metric value={r.metrics.wpm} label={t("report.m.wpm")} icon="bolt" />
           <Metric value={r.metrics.pauses_05} label={t("report.m.pauses")} icon="clock" />
           <Metric value={r.metrics.pauses_05_mean} label={t("report.m.pauseMean")} icon="clock" />
@@ -207,6 +208,7 @@ function ReportView({ id }: { id: string }) {
         </div>
       </Section>
 
+      <div className={`grid items-start gap-10 ${r.pronunciation ? "lg:grid-cols-2 lg:gap-6" : ""}`}>
       {r.pronunciation && (
         <Section id="pron" title={t("report.pron")} icon="message">
           <div className="card p-5 sm:p-6">
@@ -246,7 +248,7 @@ function ReportView({ id }: { id: string }) {
       <Section id="improved" title={t("report.improved")} icon="sparkles">
         <div className="card space-y-4 p-5 text-sm sm:p-6">
           {r.improved_answer.question && <p className="font-display text-lg font-bold">{r.improved_answer.question}</p>}
-          <div className="grid gap-3 md:grid-cols-2">
+          <div className={`grid gap-3 ${r.pronunciation ? "md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2" : "md:grid-cols-2"}`}>
             {r.improved_answer.original && (
               <div className="rounded-xl bg-paper p-4">
                 <p className="eyebrow">{t("report.original")}</p>
@@ -264,10 +266,11 @@ function ReportView({ id }: { id: string }) {
           </p>
         </div>
       </Section>
+      </div>
 
       <Section id="transcripts" title={t("report.transcripts")} icon="book">
         <Legend />
-        <div className="mt-4 space-y-4">
+        <div className="mt-4 grid items-start gap-4 lg:grid-cols-2">
           {r.answers.map((a) => (
             <AnswerBlock key={`${a.part}-${a.order}`} sessionId={id} a={a} />
           ))}
@@ -279,7 +282,7 @@ function ReportView({ id }: { id: string }) {
           {t("report.toDashboard")}
         </Link>
       </div>
-    </main>
+    </Container>
   );
 }
 
@@ -418,7 +421,11 @@ function Metric({ value, label, icon }: { value: number | string; label: string;
 }
 
 function Centered({ children }: { children: React.ReactNode }) {
-  return <main className="mx-auto w-full max-w-md px-4 py-16 text-center">{children}</main>;
+  return (
+    <Container as="main" className="py-16 text-center">
+      <div className="mx-auto max-w-md">{children}</div>
+    </Container>
+  );
 }
 
 export default function ReportPage() {

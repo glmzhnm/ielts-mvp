@@ -7,6 +7,7 @@ import { api } from "@/lib/api";
 import { useAuth, type User } from "@/lib/auth";
 import { safeNext } from "@/lib/nav";
 import { useQueryParam } from "@/lib/useQuery";
+import { Container } from "@/components/Container";
 
 /** Общая логика для /auth/magic и /auth/handoff: обменять одноразовый токен из ссылки на сессию. */
 export function TokenExchange({ endpoint }: { endpoint: string }) {
@@ -30,7 +31,7 @@ export function TokenExchange({ endpoint }: { endpoint: string }) {
 
   const failed = token === null || exchangeFailed;
   return (
-    <main className="mx-auto w-full max-w-sm px-6 py-16 text-center">
+    <Container as="main" className="py-16 text-center">
       {failed ? (
         <p className="notice notice-error">
           {t("auth.linkInvalid")}{" "}
@@ -44,6 +45,6 @@ export function TokenExchange({ endpoint }: { endpoint: string }) {
           <p className="text-ink-2">{t("auth.checking")}</p>
         </>
       )}
-    </main>
+    </Container>
   );
 }

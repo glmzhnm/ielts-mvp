@@ -14,3 +14,10 @@ export function adminApi<T>(path: string, init?: { method?: string; body?: unkno
 
 export const fmtDate = (s: string) =>
   new Date(s).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+
+/** Компактная дата для таблиц: «20.10 13:00». */
+export const fmtShort = (s: string) => {
+  const d = new Date(s);
+  const p2 = (n: number) => String(n).padStart(2, "0");
+  return `${p2(d.getDate())}.${p2(d.getMonth() + 1)} ${p2(d.getHours())}:${p2(d.getMinutes())}`;
+};

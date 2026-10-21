@@ -83,10 +83,10 @@ export default function AdminCosts() {
                       </td>
                       <td className="font-semibold">{r.operation}</td>
                       <td className="tabular-nums">{r.calls}</td>
-                      <td className="min-w-40">
+                      <td>
                         <div className="flex items-center gap-2">
-                          <span className="w-16 tabular-nums">${r.cost_usd}</span>
-                          <span className="h-1.5 flex-1 overflow-hidden rounded-full bg-paper">
+                          <span className="w-14 shrink-0 tabular-nums">${r.cost_usd}</span>
+                          <span className="h-1.5 w-20 overflow-hidden rounded-full bg-paper">
                             <span className="block h-full rounded-full bg-sun" style={{ width: `${(r.cost_usd / max) * 100}%` }} />
                           </span>
                         </div>

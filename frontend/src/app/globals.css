@@ -126,6 +126,14 @@ h3,
   .prose-page p {
     margin: 0.6rem 0;
   }
+  .table-clean th:first-child,
+  .table-clean td:first-child {
+    padding-left: 1.25rem;
+  }
+  .table-clean th:last-child,
+  .table-clean td:last-child {
+    padding-right: 1.25rem;
+  }
   .table-clean {
     width: 100%;
     font-size: 0.875rem;
@@ -137,13 +145,13 @@ h3,
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--ink-3);
-    padding: 0.75rem 1rem;
+    padding: 0.65rem 0.75rem;
     background: var(--surface-2);
     border-bottom: 1px solid var(--line);
     white-space: nowrap;
   }
   .table-clean td {
-    padding: 0.7rem 1rem;
+    padding: 0.6rem 0.75rem;
     border-bottom: 1px solid var(--line);
     vertical-align: middle;
   }

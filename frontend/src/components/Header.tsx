@@ -6,6 +6,7 @@ import { t } from "@/i18n";
 import { useAuth } from "@/lib/auth";
 import { isTelegram } from "@/lib/telegram";
 import { Icon, Logo } from "@/components/Icon";
+import { Container } from "@/components/Container";
 
 export function Header() {
   const { user, logout } = useAuth();
@@ -14,7 +15,7 @@ export function Header() {
   const inExam = path.startsWith("/mock/");
   return (
     <header className="sticky top-0 z-20 border-b border-line/70 bg-paper/85 backdrop-blur">
-      <div className="mx-auto flex h-14 w-full max-w-7xl items-center justify-between px-6 lg:px-10">
+      <Container className="flex h-14 items-center justify-between">
         <Link href={user ? "/dashboard" : "/"} className="flex items-center gap-2.5">
           <Logo className="h-8 w-8" />
           <span className="font-display text-lg font-extrabold tracking-tight">{t("app.name")}</span>
@@ -43,7 +44,7 @@ export function Header() {
               </Link>
             )
           ))}
-      </div>
+      </Container>
     </header>
   );
 }

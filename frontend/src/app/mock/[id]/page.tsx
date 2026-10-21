@@ -15,6 +15,7 @@ import { MicUnavailable } from "@/components/MicUnavailable";
 import { RequireAuth } from "@/components/RequireAuth";
 import { Icon } from "@/components/Icon";
 import { Wave } from "@/components/ui";
+import { Container } from "@/components/Container";
 
 type Rec = { max_sec: number; silence_sec: number; no_speech_sec: number; prep_sec?: number };
 type Progress = { index: number; total: number };
@@ -211,8 +212,11 @@ function Exam({ id }: { id: string }) {
     ["repeat", t("exam.rules4")],
   ];
 
+  // На lg карточка Part 2 слева, экзаменатор/запись справа; остальные шаги — по центру
+  const cueVisible = p?.type === "cue_card" && ["prep", "answer", "examiner"].includes(phase);
+
   return (
-    <main className="mx-auto flex w-full max-w-2xl flex-1 flex-col px-4 py-6 sm:px-6">
+    <Container as="main" className="flex flex-1 flex-col py-6">
       {/* Шаги экзамена: Part 1 · Part 2 · Part 3 */}
       {p && (
         <div className="rise">
@@ -248,6 +252,7 @@ function Exam({ id }: { id: string }) {
         </div>
       )}
 
+      <div className={cueVisible ? "grid flex-1 items-center gap-6 lg:grid-cols-2 lg:gap-10" : `mx-auto flex w-full flex-1 flex-col ${phase === "ready" ? "max-w-4xl" : "max-w-2xl"}`}>
       {phase === "ready" && (
         <section className="card rise mt-2 overflow-hidden p-0">
           <div className="gradient-brand relative px-6 pb-8 pt-7 sm:px-8">
@@ -265,7 +270,7 @@ function Exam({ id }: { id: string }) {
               <span className="chip glass">11–14 min</span>
             </div>
           </div>
-          <ul className="space-y-4 p-6 sm:p-8">
+          <ul className="grid gap-4 p-6 sm:p-8 md:grid-cols-2">
             {rules.map(([icon, r]) => (
               <li key={r} className="flex gap-4 text-sm leading-relaxed text-ink-2">
                 <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand-soft text-brand">
@@ -291,8 +296,8 @@ function Exam({ id }: { id: string }) {
       )}
 
       {/* Карточка Part 2 видна во время подготовки и ответа — как на реальном экзамене */}
-      {p?.type === "cue_card" && ["prep", "answer", "examiner"].includes(phase) && (
-        <div className="card rise mt-6 overflow-hidden p-0">
+      {p?.type === "cue_card" && cueVisible && (
+        <div className="card rise mt-6 overflow-hidden p-0 lg:mt-0">
           <div className="flex items-center gap-2 border-b border-line bg-sun-soft px-5 py-2.5">
             <Icon name="book" className="h-4 w-4 text-[#a26b00]" />
             <p className="eyebrow !text-[#a26b00]">{t("exam.cueTitle")}</p>
@@ -423,7 +428,8 @@ function Exam({ id }: { id: string }) {
           </div>
         )}
       </div>
-    </main>
+      </div>
+    </Container>
   );
 }
 

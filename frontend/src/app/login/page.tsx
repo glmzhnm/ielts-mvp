@@ -10,6 +10,7 @@ import { useQueryParam } from "@/lib/useQuery";
 import { GoogleButton } from "@/components/GoogleButton";
 import { Icon, Logo } from "@/components/Icon";
 import { Wave } from "@/components/ui";
+import { Container } from "@/components/Container";
 
 export default function LoginPage() {
   const { user, setSession } = useAuth();
@@ -52,7 +53,7 @@ export default function LoginPage() {
   const perks = [t("login.perk1"), t("login.perk2"), t("login.perk3")];
 
   return (
-    <main className="mx-auto grid w-full max-w-5xl flex-1 items-stretch gap-6 px-4 py-8 sm:px-6 md:grid-cols-2 md:py-14">
+    <Container as="main" className="grid flex-1 items-stretch gap-6 py-8 md:grid-cols-2 md:py-12">
       {/* Левая панель с ценностью — только на широких экранах */}
       <section className="gradient-brand rise relative hidden overflow-hidden rounded-[2rem] p-10 md:flex md:flex-col">
         <span className="glass flex h-14 w-14 items-center justify-center rounded-2xl">
@@ -124,6 +125,6 @@ export default function LoginPage() {
           {t("auth.telegramHint")}
         </p>
       </section>
-    </main>
+    </Container>
   );
 }

@@ -246,9 +246,9 @@ export default function Landing() {
       </section>
 
       {/* ---------- FAQ ---------- */}
-      <section className="mx-auto w-full max-w-3xl px-4 pb-24 sm:px-6">
-        <h2 className="text-center text-3xl font-extrabold">{t("landing.faqTitle")}</h2>
-        <div className="mt-8 space-y-3">
+      <section className="mx-auto grid w-full max-w-7xl gap-8 px-6 pb-24 lg:grid-cols-[1fr_2fr] lg:px-10">
+        <h2 className="text-3xl font-extrabold sm:text-4xl">{t("landing.faqTitle")}</h2>
+        <div className="space-y-3">
           {faq.map(([q, a]) => (
             <details key={q} className="card group p-0 [&_summary::-webkit-details-marker]:hidden">
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 font-semibold">

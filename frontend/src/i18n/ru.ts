@@ -206,7 +206,7 @@ export const ru = {
   "buy.failed": "Оплата не прошла. Попробуй ещё раз.",
   "admin.col.order": "Заказ",
   "admin.col.package": "Пакет",
-  "admin.col.amount": "Сумма, ₸",
+  "admin.col.amount": "Сумма",
   "admin.col.contact": "Контакт",
   "admin.confirm": "Подтвердить оплату",
   "admin.cancel": "Отменить",
@@ -387,6 +387,13 @@ export const ru = {
   "admin.statOrders": "Заказов",
   "admin.statOpen": "Ждут оплаты",
   "admin.statRevenue": "Оплачено",
+  "admin.confirmShort": "Оплачен",
+  "admin.cancelPaidShort": "Откатить",
+  "legal.toc": "Разделы",
+  "mic.checklistTitle": "Что проверяем",
+  "mic.check1": "Браузер даёт доступ к микрофону",
+  "mic.check2": "Голос слышен, запись останавливается сама после паузы",
+  "mic.check3": "Файл доходит до сервера — значит, экзамен сохранится",
 } as const;
 
 export type MessageKey = keyof typeof ru;

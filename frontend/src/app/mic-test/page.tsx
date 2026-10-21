@@ -9,6 +9,7 @@ import { LevelMeter } from "@/components/LevelMeter";
 import { MicUnavailable } from "@/components/MicUnavailable";
 import { Icon } from "@/components/Icon";
 import { PageHeader } from "@/components/ui";
+import { Container } from "@/components/Container";
 
 type UploadInfo = {
   size_bytes: number;
@@ -76,11 +77,12 @@ export default function MicTestPage() {
 
   const busy = state === "recording" || state === "uploading";
   return (
-    <main className="mx-auto w-full max-w-xl space-y-6 px-4 py-8 sm:px-6 sm:py-12">
+    <Container as="main" className="space-y-6 py-8 sm:py-12">
       <PageHeader eyebrow={t("mic.eyebrow")} title={t("mic.title")} subtitle={t("mic.intro")} />
 
       {support !== "ok" && <MicUnavailable reason={support} />}
 
+      <div className="grid items-start gap-6 lg:grid-cols-2">
       <section className="card rise flex flex-col items-center p-8 text-center sm:p-10" style={{ animationDelay: "0.05s" }}>
         {/* Большая кнопка-микрофон: кольцо пульсирует по громкости */}
         <div className="relative flex h-44 w-44 items-center justify-center">
@@ -118,7 +120,24 @@ export default function MicTestPage() {
         )}
       </section>
 
+      <div className="space-y-6">
       {error && <p className="notice notice-error">{error}</p>}
+
+      {!info && (
+        <section className="card rise p-6 sm:p-8" style={{ animationDelay: "0.1s" }}>
+          <p className="eyebrow">{t("mic.checklistTitle")}</p>
+          <ul className="mt-4 space-y-3 text-sm text-ink-2">
+            {[t("mic.check1"), t("mic.check2"), t("mic.check3")].map((x) => (
+              <li key={x} className="flex gap-3">
+                <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint-soft text-mint">
+                  <Icon name="check" className="h-3.5 w-3.5" strokeWidth={2.6} />
+                </span>
+                {x}
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {info && result && (
         <section className="card rise overflow-hidden p-0">
@@ -147,6 +166,8 @@ export default function MicTestPage() {
           </div>
         </section>
       )}
-    </main>
+      </div>
+      </div>
+    </Container>
   );
 }

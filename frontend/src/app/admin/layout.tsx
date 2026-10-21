@@ -67,8 +67,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   ];
   const active = (href: string) => (href === "/admin" ? path === "/admin" || path.startsWith("/admin/mocks") : path.startsWith(href));
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col gap-6 p-4 lg:flex-row lg:p-6">
-      <aside className="lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)] lg:w-60 lg:shrink-0">
+    <div className="flex w-full flex-1 flex-col gap-6 p-4 lg:flex-row lg:p-6">
+      <aside className="lg:sticky lg:top-6 lg:h-[calc(100vh-3rem)] lg:w-56 lg:shrink-0">
         <div className="card flex h-full flex-col p-3">
           <div className="flex items-center gap-2.5 px-2 py-2">
             <Logo className="h-8 w-8" />

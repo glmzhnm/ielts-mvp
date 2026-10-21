@@ -6,6 +6,7 @@ import { api } from "@/lib/api";
 import { openExternal } from "@/lib/telegram";
 import { useQueryParam } from "@/lib/useQuery";
 import { RequireAuth } from "@/components/RequireAuth";
+import { Container } from "@/components/Container";
 import { Icon } from "@/components/Icon";
 import { PageHeader } from "@/components/ui";
 
@@ -48,7 +49,7 @@ function Buy() {
   const features = [t("buy.f1"), t("buy.f2"), t("buy.f3"), t("buy.f4")];
 
   return (
-    <main className="mx-auto w-full max-w-7xl space-y-10 px-6 py-8 sm:py-12 lg:px-10">
+    <Container as="main" className="space-y-10 py-8 sm:py-12">
       <PageHeader eyebrow={t("buy.eyebrow")} title={t("buy.title")} subtitle={t("buy.subtitle")} />
       {failed && <p className="notice notice-error">{t("buy.failed")}</p>}
 
@@ -148,7 +149,7 @@ function Buy() {
         <Icon name="shield" className="h-4 w-4" />
         {t("buy.trust")}
       </p>
-    </main>
+    </Container>
   );
 }
 

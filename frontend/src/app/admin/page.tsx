@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { t, type MessageKey } from "@/i18n";
-import { adminApi, fmtDate } from "@/lib/admin";
+import { adminApi, fmtShort } from "@/lib/admin";
 import { Icon } from "@/components/Icon";
 import { PageTitle, Stat, StatusPill } from "@/components/AdminUi";
 import { bandTone } from "@/components/ui";
@@ -94,9 +94,11 @@ export default function AdminMocks() {
               )}
               {items.map((r) => (
                 <tr key={r.id}>
-                  <td className="whitespace-nowrap font-semibold">{fmtDate(r.started_at)}</td>
+                  <td className="whitespace-nowrap font-semibold">{fmtShort(r.started_at)}</td>
                   <td>
-                    <span className="block max-w-[14rem] truncate">{r.user}</span>
+                    <span className="block max-w-[14rem] truncate" title={r.user}>
+                      {r.user}
+                    </span>
                     {r.is_free && <span className="text-xs text-ink-3">{t("admin.free")}</span>}
                   </td>
                   <td>
