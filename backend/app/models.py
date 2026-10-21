@@ -37,7 +37,7 @@ class User(Base):
     name: Mapped[str | None] = mapped_column(String(200))
     telegram_username: Mapped[str | None] = mapped_column(String(100))  # ДОБАВЛЕНО: для админки
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
-    free_mocks_left: Mapped[int] = mapped_column(Integer, default=1)
+    free_mocks_left: Mapped[int] = mapped_column(Integer, default=0)
     paid_mocks_left: Mapped[int] = mapped_column(Integer, default=0)
     consent_recordings: Mapped[bool] = mapped_column(Boolean, default=False)
     consent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))

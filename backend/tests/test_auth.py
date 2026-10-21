@@ -11,9 +11,9 @@ def test_telegram_login_creates_user_once(client, settings):
     r1 = client.post("/api/auth/telegram", json={"init_data": init})
     assert r1.status_code == 200, r1.text
     u = r1.json()["user"]
-    assert u["telegram_id"] == 777 and u["free_mocks_left"] == 1 and u["name"] == "Aru"
+    assert u["telegram_id"] == 777 and u["free_mocks_left"] == 0 and u["name"] == "Aru"
     r2 = client.post("/api/auth/telegram", json={"init_data": init})
-    assert r2.json()["user"]["id"] == u["id"]  # тот же аккаунт => второго бесплатного мока нет
+    assert r2.json()["user"]["id"] == u["id"]  # тот же аккаунт, а не новый
 
 
 def test_telegram_bad_signature(client, settings):

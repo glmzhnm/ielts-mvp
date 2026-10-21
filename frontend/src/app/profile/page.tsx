@@ -63,7 +63,7 @@ function Profile() {
           </p>
         </div>
         <div className="ml-auto hidden gap-2 sm:flex">
-          <span className="chip bg-paper text-ink-2">{t("dash.freeLeft", { n: user?.free_mocks_left ?? 0 })}</span>
+          {!!user?.free_mocks_left && <span className="chip bg-paper text-ink-2">{t("dash.freeLeft", { n: user.free_mocks_left })}</span>}
           <span className="chip bg-paper text-ink-2">{t("dash.paidLeft", { n: user?.paid_mocks_left ?? 0 })}</span>
         </div>
       </section>

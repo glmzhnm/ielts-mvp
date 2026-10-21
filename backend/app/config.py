@@ -70,7 +70,7 @@ class Settings(BaseSettings):
     telegram_bot_username: str = ""
     telegram_webapp_url: str = "http://localhost:3000"
 
-    free_mocks: int = 1
+    free_mocks: int = 0
     payment_provider: str = "fake_door"
     freedompay_merchant_id: str = ""
     freedompay_secret_key: str = ""

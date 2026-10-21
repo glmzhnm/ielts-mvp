@@ -48,6 +48,7 @@ def settings(monkeypatch):
     s = get_settings()
     monkeypatch.setattr(s, "telegram_bot_token", BOT_TOKEN)
     monkeypatch.setattr(s, "app_base_url", "http://test")
+    monkeypatch.setattr(s, "free_mocks", 0)
     monkeypatch.setattr(s, "smtp_host", "")
     return s
 

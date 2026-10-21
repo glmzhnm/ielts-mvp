@@ -103,7 +103,7 @@ function Dashboard() {
               <p className="text-sm text-white/75">{t("dash.available")}</p>
               <p className="font-display mt-1 text-5xl font-extrabold tabular-nums">{total}</p>
               <div className="mt-3 flex flex-wrap gap-2 text-xs">
-                <span className="chip glass">{t("dash.freeLeft", { n: user.free_mocks_left })}</span>
+                {user.free_mocks_left > 0 && <span className="chip glass">{t("dash.freeLeft", { n: user.free_mocks_left })}</span>}
                 <span className="chip glass">{t("dash.paidLeft", { n: user.paid_mocks_left })}</span>
               </div>
             </div>
