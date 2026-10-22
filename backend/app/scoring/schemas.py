@@ -13,7 +13,9 @@ class GrammarError(BaseModel):
     type: str = Field(
         description="Error type, e.g. tense, article, agreement, preposition, word_order, plural"
     )
-    explanation_ru: str = Field(description="Short explanation of the rule in Russian")
+    explanation_ru: str = Field(
+        description="Short explanation of the rule in the requested feedback language"
+    )
 
 
 class AnswerLanguage(BaseModel):
@@ -36,7 +38,7 @@ class LanguageAnalysis(BaseModel):
 class CriterionScore(BaseModel):
     band: float = Field(description="Band 0-9 in steps of 0.5")
     justification_ru: str = Field(
-        description="Justification in Russian, 2-4 sentences, quoting the candidate"
+        description="Justification in the requested feedback language, 2-4 sentences, quoting the candidate"
     )
     evidence: list[str] = Field(description="Short quotes from the transcript that support the band")
 
@@ -54,8 +56,10 @@ class Example(BaseModel):
 
 
 class Priority(BaseModel):
-    title: str = Field(description="Short title in Russian")
-    explanation: str = Field(description="What to work on and how, in Russian, concrete")
+    title: str = Field(description="Short title in the requested feedback language")
+    explanation: str = Field(
+        description="What to work on and how, in the requested feedback language, concrete"
+    )
     examples: list[Example]
 
 
@@ -63,11 +67,11 @@ class ImprovedAnswer(BaseModel):
     answer_index: int
     improved: str = Field(description="Improved answer in English, one band higher than the candidate")
     target_band: float
-    why_ru: str = Field(description="What exactly was improved, in Russian")
+    why_ru: str = Field(description="What exactly was improved, in the requested feedback language")
 
 
 class Report(BaseModel):
-    summary_ru: str = Field(description="2-3 sentence overall summary in Russian")
+    summary_ru: str = Field(description="2-3 sentence overall summary in the requested feedback language")
     priorities: list[Priority] = Field(description="Exactly 3 priorities")
     improved_answer: ImprovedAnswer
 

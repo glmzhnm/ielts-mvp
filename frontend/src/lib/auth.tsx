@@ -5,6 +5,7 @@
 import { createContext, useCallback, useContext, useEffect, useState } from "react";
 import { api, getToken, setToken } from "./api";
 import { isTelegram, tgInitData, tgReady } from "./telegram";
+import { syncAccountLocale } from "./locale";
 
 export type User = {
   id: number;
@@ -16,6 +17,7 @@ export type User = {
   paid_mocks_expire_at: string | null;
   consent_recordings: boolean;
   consent_at: string | null;
+  locale: string;
 };
 
 type AuthState = {
@@ -37,7 +39,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const refresh = useCallback(async () => {
     if (!getToken()) return setUser(null);
     try {
-      setUser(await api<User>("/api/me"));
+      const u = await api<User>("/api/me");
+      setUser(u);
+      syncAccountLocale(u.locale);
     } catch {
       setToken(null);
       setUser(null);
@@ -55,6 +59,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
           });
           setToken(r.token);
           setUser(r.user);
+          syncAccountLocale(r.user.locale);
         } catch {
           setError("tg_failed");
         }
@@ -68,6 +73,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const setSession = useCallback((token: string, u: User) => {
     setToken(token);
     setUser(u);
+    syncAccountLocale(u.locale);
   }, []);
 
   const logout = useCallback(() => {

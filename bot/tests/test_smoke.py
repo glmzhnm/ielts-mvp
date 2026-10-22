@@ -14,5 +14,18 @@ def test_app_button_http_is_link(monkeypatch):
 
 
 def test_result_text_formats():
-    s = texts.RESULT.format(overall=6.5, fluency=6, lexical=6.5, grammar=6, pronunciation=7, mocks_left=0)
-    assert "6.5" in s and "Pronunciation: 7" in s
+    for loc in texts.LOCALES:
+        scores = {"overall": 6.5, "fluency": 6, "lexical": 6.5, "grammar": 6, "pronunciation": 7}
+        s = texts.get(loc, "RESULT").format(**scores, mocks_left=0)
+        assert "6.5" in s and "Pronunciation: 7" in s
+
+
+def test_all_locales_have_same_keys():
+    for loc in texts.LOCALES:
+        assert texts.TEXTS[loc].keys() == texts.TEXTS["ru"].keys()
+
+
+def test_locale_normalize_and_fallback():
+    assert texts.normalize("kk-KZ") == "kk" and texts.normalize("en") == "en"
+    assert texts.normalize("de") is None
+    assert texts.get("de", "SHARE") == texts.get("ru", "SHARE")

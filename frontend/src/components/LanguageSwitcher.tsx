@@ -1,6 +1,7 @@
 "use client";
 
-import { getLocale, LOCALE_COOKIE, LOCALE_NAMES, LOCALE_SHORT, LOCALES, t, type Locale } from "@/i18n";
+import { getLocale, LOCALE_NAMES, LOCALE_SHORT, LOCALES, t, type Locale } from "@/i18n";
+import { saveLocaleCookie } from "@/lib/locale";
 import { Icon } from "@/components/Icon";
 
 /** Выбор языка интерфейса. Сохраняем в cookie на год и перезагружаем страницу:
@@ -9,7 +10,7 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
   const current = getLocale();
   const change = (l: Locale) => {
     if (l === current) return;
-    document.cookie = `${LOCALE_COOKIE}=${l}; path=/; max-age=${60 * 60 * 24 * 365}; samesite=lax`;
+    saveLocaleCookie(l); // в аккаунт язык уйдёт после перезагрузки (AuthProvider → syncAccountLocale)
     window.location.reload();
   };
   return (

@@ -33,15 +33,23 @@ def app_button(text: str, path: str = "/dashboard") -> InlineKeyboardButton:
     return InlineKeyboardButton(text=text, url=url)
 
 
+def pick_locale(data: dict | None, message: Message) -> str:
+    """Язык, выбранный в приложении (бэкенд), иначе язык Telegram, иначе русский."""
+    tg_lang = message.from_user.language_code if message.from_user else None
+    return texts.normalize((data or {}).get("locale")) or texts.normalize(tg_lang) or "ru"
+
+
 @dp.message(CommandStart())
 async def start(message: Message) -> None:
-    kb = InlineKeyboardMarkup(inline_keyboard=[[app_button(texts.OPEN_APP)]])
-    await message.answer(texts.START, reply_markup=kb)
+    loc = pick_locale(await fetch_last_result(message.from_user.id), message)
+    kb = InlineKeyboardMarkup(inline_keyboard=[[app_button(texts.get(loc, "OPEN_APP"))]])
+    await message.answer(texts.get(loc, "START"), reply_markup=kb)
 
 
 @dp.message(Command("help"))
 async def help_cmd(message: Message) -> None:
-    await message.answer(texts.HELP)
+    loc = pick_locale(await fetch_last_result(message.from_user.id), message)
+    await message.answer(texts.get(loc, "HELP"))
 
 
 async def fetch_last_result(telegram_id: int) -> dict | None:
@@ -62,21 +70,23 @@ async def fetch_last_result(telegram_id: int) -> dict | None:
 @dp.message(Command("result"))
 async def result(message: Message) -> None:
     data = await fetch_last_result(message.from_user.id)
+    loc = pick_locale(data, message)
     if data is None:
-        await message.answer(texts.BACKEND_DOWN)
+        await message.answer(texts.get(loc, "BACKEND_DOWN"))
         return
     if not data.get("found"):
         await message.answer(
-            texts.NO_RESULT, reply_markup=InlineKeyboardMarkup(inline_keyboard=[[app_button(texts.OPEN_APP)]])
+            texts.get(loc, "NO_RESULT"),
+            reply_markup=InlineKeyboardMarkup(inline_keyboard=[[app_button(texts.get(loc, "OPEN_APP"))]]),
         )
         return
     kb = InlineKeyboardMarkup(
         inline_keyboard=[
-            [app_button(texts.OPEN_REPORT, f"/report/{data['session_id']}")],
-            [InlineKeyboardButton(text=texts.SHARE, url=data["share_url"])],
+            [app_button(texts.get(loc, "OPEN_REPORT"), f"/report/{data['session_id']}")],
+            [InlineKeyboardButton(text=texts.get(loc, "SHARE"), url=data["share_url"])],
         ]
     )
-    await message.answer(texts.RESULT.format(**data), reply_markup=kb)
+    await message.answer(texts.get(loc, "RESULT").format(**data), reply_markup=kb)
 
 
 async def main() -> None:
@@ -90,7 +100,7 @@ async def main() -> None:
     if WEBAPP_URL.startswith("https://"):
         # Кнопка меню рядом с полем ввода — открывает Mini App из любого места чата
         await bot.set_chat_menu_button(
-            menu_button=MenuButtonWebApp(text="Экзамен", web_app=WebAppInfo(url=f"{WEBAPP_URL}/dashboard"))
+            menu_button=MenuButtonWebApp(text="IELTS", web_app=WebAppInfo(url=f"{WEBAPP_URL}/dashboard"))
         )
     await dp.start_polling(bot)
 

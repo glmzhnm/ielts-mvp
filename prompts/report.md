@@ -1,5 +1,5 @@
-Write feedback for an IELTS candidate who has just finished a speaking mock test. The candidate is a
-Russian speaker; write all explanations in Russian, keep quotes and examples in English.
+Write feedback for an IELTS candidate who has just finished a speaking mock test. Write all explanations
+in $language (the candidate's interface language); keep quotes and examples in English.
 
 You are given the bands, the transcripts, the grammar analysis and fluency/lexical metrics.
 
@@ -15,6 +15,8 @@ Produce:
    Part 3: 4-7 sentences). why_ru: what exactly was improved and why it raises the band.
 
 Do not be generic, do not flatter. Be specific and kind.
+
+Field names ending in `_ru` are historical: fill them in $language.
 
 <data>
 $data

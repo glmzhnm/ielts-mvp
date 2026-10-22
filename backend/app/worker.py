@@ -61,7 +61,7 @@ def score_session(session_id: str) -> str:
         s.status, s.error = "scoring", None
         db.commit()
         try:
-            res = score_answers(_inputs(s), session_id=s.id)
+            res = score_answers(_inputs(s), session_id=s.id, language=s.user.locale)
         except Exception as e:
             log.exception("scoring failed for %s", session_id)
             s.status, s.error = "failed", f"{e.__class__.__name__}: {e}"[:2000]
@@ -99,5 +99,5 @@ def score_session(session_id: str) -> str:
         s.status = "scored"
         db.commit()
         if s.user.telegram_id:
-            notify.send_report_ready(s.user.telegram_id, s.id, res.overall)
+            notify.send_report_ready(s.user.telegram_id, s.id, res.overall, s.user.locale)
         return "scored"

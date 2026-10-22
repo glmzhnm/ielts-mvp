@@ -26,14 +26,18 @@ router = APIRouter(prefix="/api/internal/bot", tags=["internal"], dependencies=[
 def last_result(telegram_id: int, db: Session = Depends(get_db)) -> dict:
     user = db.scalar(select(User).where(User.telegram_id == telegram_id))
     if user is None:
-        return {"found": False}
+        return {"found": False, "locale": None}
     s = db.scalar(
         select(MockSession)
         .where(MockSession.user_id == user.id, MockSession.status == "scored")
         .order_by(MockSession.started_at.desc())
     )
     if s is None or s.score is None:
-        return {"found": False, "mocks_left": user.free_mocks_left + paid_mocks_available(user)}
+        return {
+            "found": False,
+            "locale": user.locale,
+            "mocks_left": user.free_mocks_left + paid_mocks_available(user),
+        }
     sc = s.score
     return {
         "found": True,
@@ -43,6 +47,7 @@ def last_result(telegram_id: int, db: Session = Depends(get_db)) -> dict:
         "lexical": sc.lexical,
         "grammar": sc.grammar,
         "pronunciation": sc.pronunciation,
-        "share_url": share_url(sc.overall),
+        "share_url": share_url(sc.overall, user.locale),
+        "locale": user.locale,
         "mocks_left": user.free_mocks_left + paid_mocks_available(user),
     }

@@ -18,8 +18,10 @@ Rules:
 - Bands are from 0 to 9 in steps of 0.5. Judge the WHOLE test, not a single answer.
 - Use features as evidence, but the descriptors decide the band. Very short answers limit what can be
   demonstrated: a candidate cannot get a high band for range if they produced little language.
-- justification_ru: 2-4 sentences in Russian, referring to concrete places in the candidate's speech
+- justification_ru: 2-4 sentences in $language, referring to concrete places in the candidate's speech
   (quote them in English). evidence: 1-4 short exact quotes from the transcripts.
+
+Field names ending in `_ru` are historical: fill them in $language.
 
 <data>
 $data

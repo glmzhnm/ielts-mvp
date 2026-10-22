@@ -43,6 +43,8 @@ class User(Base):
     paid_mocks_expire_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     consent_recordings: Mapped[bool] = mapped_column(Boolean, default=False)
     consent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # ДОБАВЛЕНО: язык интерфейса (ru/kk/en) — на нём пишется отчёт, письма и сообщения бота
+    locale: Mapped[str] = mapped_column(String(5), default="ru", server_default="ru")
 
 
 class Question(Base):

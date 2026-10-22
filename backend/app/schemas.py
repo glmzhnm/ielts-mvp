@@ -18,6 +18,7 @@ class UserOut(BaseModel):
     paid_mocks_expire_at: datetime | None
     consent_recordings: bool
     consent_at: datetime | None
+    locale: str
 
 
 def user_out(u: User) -> UserOut:
@@ -31,4 +32,5 @@ def user_out(u: User) -> UserOut:
         paid_mocks_expire_at=u.paid_mocks_expire_at if paid_mocks_available(u) else None,
         consent_recordings=u.consent_recordings,
         consent_at=u.consent_at,
+        locale=u.locale or "ru",
     )

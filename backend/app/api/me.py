@@ -9,6 +9,7 @@ from sqlalchemy.orm import Session
 
 from app.db import get_db
 from app.deps import current_user
+from app.i18n import normalize
 from app.models import RealExamResult, User, utcnow
 from app.schemas import UserOut, user_out
 
@@ -31,6 +32,22 @@ def consent(body: ConsentIn, user: User = Depends(current_user), db: Session = D
     user = db.merge(user)
     user.consent_recordings = True
     user.consent_at = utcnow()  # фиксируем момент согласия — это юридически важно
+    db.commit()
+    return user_out(user)
+
+
+class LocaleIn(BaseModel):
+    locale: str
+
+
+@router.post("/locale", response_model=UserOut)
+def set_locale(body: LocaleIn, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """Язык, выбранный в интерфейсе: на нём пишутся следующие отчёты, письма и сообщения бота."""
+    loc = normalize(body.locale)
+    if loc is None:
+        raise HTTPException(400, "unsupported_locale")
+    user = db.merge(user)
+    user.locale = loc
     db.commit()
     return user_out(user)
 

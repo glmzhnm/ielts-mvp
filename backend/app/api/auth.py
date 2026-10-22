@@ -13,6 +13,7 @@ from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.db import get_db
 from app.deps import current_user
+from app.i18n import request_locale, tr
 from app.models import User
 from app.schemas import UserOut, user_out
 from app.services import mailer, ratelimit, tokens
@@ -56,7 +57,7 @@ def auth_telegram(body: TelegramIn, request: Request, db: Session = Depends(get_
     user = db.scalar(select(User).where(User.telegram_id == tg["id"]))
     name = " ".join(x for x in [tg.get("first_name"), tg.get("last_name")] if x) or None
     if user is None:
-        user = _new_user(telegram_id=tg["id"])
+        user = _new_user(telegram_id=tg["id"], locale=request_locale(request, tg.get("language_code")))
         db.add(user)
     user.name = user.name or name
     user.telegram_username = tg.get("username") or user.telegram_username
@@ -84,12 +85,8 @@ def email_request(body: EmailIn, request: Request) -> dict:
     link = f"{s.app_base_url}/auth/magic?token={token}"
     if body.next and body.next.startswith("/"):
         link += f"&next={quote(body.next)}"
-    mailer.send_email(
-        email,
-        "Вход в IELTS Speaking Mock",
-        f"Чтобы войти, открой ссылку (действует 15 минут):\n\n{link}\n\nЕсли ты не запрашивал вход — "
-        "просто проигнорируй письмо.",
-    )
+    loc = request_locale(request)
+    mailer.send_email(email, tr("email.subject", loc), tr("email.body", loc, link=link))
     log.info("magic link for %s: %s", email, link)
     result: dict = {"sent": True}
     if not s.is_prod and not s.smtp_host:
@@ -102,7 +99,7 @@ class TokenIn(BaseModel):
 
 
 @router.post("/email/verify", response_model=AuthResult)
-def email_verify(body: TokenIn, db: Session = Depends(get_db)):
+def email_verify(body: TokenIn, request: Request, db: Session = Depends(get_db)):
     try:
         payload = tokens.verify(body.token, "magic")
     except tokens.TokenError as e:
@@ -110,7 +107,7 @@ def email_verify(body: TokenIn, db: Session = Depends(get_db)):
     email = payload["email"]
     user = db.scalar(select(User).where(User.email == email))
     if user is None:
-        user = _new_user(email=email)
+        user = _new_user(email=email, locale=request_locale(request))
         db.add(user)
         db.commit()
     return _session(user)
@@ -143,7 +140,7 @@ def auth_google(body: GoogleIn, request: Request, db: Session = Depends(get_db))
     email = info["email"].lower()
     user = db.scalar(select(User).where(User.email == email))
     if user is None:
-        user = _new_user(email=email, name=info.get("name"))
+        user = _new_user(email=email, name=info.get("name"), locale=request_locale(request))
         db.add(user)
         db.commit()
     return _session(user)

@@ -9,7 +9,7 @@
  5. LLM: баллы по 4 критериям по дескрипторам
  6. калибровка правилами / обученной моделью
  7. общий балл по правилам IELTS
- 8. LLM: отчёт с рекомендациями на русском
+ 8. LLM: отчёт с рекомендациями на языке пользователя (language: ru/kk/en)
 """
 
 import json
@@ -17,6 +17,7 @@ import logging
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 
+from app.i18n import LLM_LANGUAGE
 from app.providers.llm import LlmProvider, get_llm
 from app.providers.pronunciation import PronunciationProvider, get_pronunciation
 from app.providers.stt import SttProvider, SttRejected, get_stt
@@ -133,12 +134,15 @@ def score_answers(
     llm: LlmProvider | None = None,
     calibrator: Calibrator | None = None,
     pron: PronunciationProvider | None = None,
+    language: str | None = None,
 ) -> ScoringResult:
     stt = stt or get_stt()
     llm = llm or get_llm()
     calibrator = calibrator or load_calibrator()
     pron = pron or get_pronunciation()
     answers = sorted(answers, key=lambda a: (a.part, a.order))
+    # Язык пояснений в отчёте; цитаты и примеры остаются английскими
+    lang_name = LLM_LANGUAGE.get(language or "ru", "Russian")
 
     # 1. STT; произношение (этап 5) использует расшифровку как эталонный текст, поэтому после STT
     _stt_all(answers, stt, session_id)
@@ -169,7 +173,9 @@ def score_answers(
     lang: LanguageAnalysis = llm.complete(
         system=system,
         user=prompts.load(
-            "language_analysis", data=json.dumps({"answers": answers_data}, ensure_ascii=False)
+            "language_analysis",
+            language=lang_name,
+            data=json.dumps({"answers": answers_data}, ensure_ascii=False),
         ),
         schema=LanguageAnalysis,
         operation="llm_language",
@@ -213,6 +219,7 @@ def score_answers(
         system=system,
         user=prompts.load(
             "score_mock",
+            language=lang_name,
             descriptors=prompts.descriptors(),
             pronunciation_note=pron_note,
             data=json.dumps(score_data, ensure_ascii=False),
@@ -232,6 +239,7 @@ def score_answers(
         system=system,
         user=prompts.load(
             "report",
+            language=lang_name,
             data=json.dumps(
                 {
                     "bands": {**bands, "overall": overall},
