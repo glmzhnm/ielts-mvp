@@ -21,6 +21,12 @@ type Pkg = {
   promo_until: string | null;
   title: string;
 };
+/** Название пакета на языке интерфейса: «1 мок / 3 мока / 5 моков», «1 mock / 3 mocks». */
+function packTitle(n: number): string {
+  const cat = new Intl.PluralRules(intlLocale()).select(n);
+  return t(cat === "one" ? "buy.packOne" : cat === "few" ? "buy.packFew" : "buy.packMany", { n });
+}
+
 type OrderResp = { order_id: number; mode: "fake_door" | "manual" | "redirect"; redirect_url: string | null; instructions: string | null };
 
 function Buy() {
@@ -90,7 +96,7 @@ function Buy() {
                   )}
                   {p.discount_pct > 0 && <span className="chip bg-coral text-white shadow-sm">−{p.discount_pct}%</span>}
                 </div>
-                <p className="font-display text-lg font-bold">{p.title}</p>
+                <p className="font-display text-lg font-bold">{packTitle(p.mocks)}</p>
                 <p className="mt-4 flex items-baseline gap-2">
                   <span className="font-display text-5xl font-extrabold tabular-nums">{p.amount_kzt.toLocaleString(intlLocale())}</span>
                   <span className="font-display text-2xl font-extrabold">₸</span>
