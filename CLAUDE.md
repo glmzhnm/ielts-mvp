@@ -29,7 +29,7 @@ infra/     конфиги инфраструктуры (dev S3).
 - Backend локально: `cd backend && uv sync && uv run pytest`, `uv run ruff check . && uv run ruff format .`.
 - Оценить папку с аудио без фронта: `cd backend && uv run python scripts/score_folder.py <папка>`.
 - Воркер не перезагружается сам: после правок пайплайна `podman restart ielts_worker_1`.
-- Прод: `docker compose -f docker-compose.prod.yml up -d --build`, подробности в DEPLOY.md.
+- Прод (на этой машине): `scripts/deploy-prod.sh [сервисы]` — git pull в ~/ielts-prod + пересборка с --force-recreate. Подробности в DEPLOY.md.
 - Новая миграция: `cd backend && uv run alembic revision --autogenerate -m "..."` (нужен доступный Postgres в DATABASE_URL).
 - Frontend: `cd frontend && npm install && npm run dev`. Node в этой машине лежит в `.tools/node/bin` (не глобально):
   `export PATH=$PWD/.tools/node/bin:$PATH`.
