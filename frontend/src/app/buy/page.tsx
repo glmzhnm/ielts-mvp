@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { t } from "@/i18n";
+import { t, intlLocale } from "@/i18n";
 import { api } from "@/lib/api";
 import { formatUntil } from "@/lib/format";
 import { openExternal } from "@/lib/telegram";
@@ -92,21 +92,21 @@ function Buy() {
                 </div>
                 <p className="font-display text-lg font-bold">{p.title}</p>
                 <p className="mt-4 flex items-baseline gap-2">
-                  <span className="font-display text-5xl font-extrabold tabular-nums">{p.amount_kzt.toLocaleString("ru-RU")}</span>
+                  <span className="font-display text-5xl font-extrabold tabular-nums">{p.amount_kzt.toLocaleString(intlLocale())}</span>
                   <span className="font-display text-2xl font-extrabold">₸</span>
                   {discounted && (
                     <span className={`ml-1 text-sm line-through ${featured ? "text-white/60" : "text-ink-3"}`}>
-                      {p.regular_amount_kzt.toLocaleString("ru-RU")} ₸
+                      {p.regular_amount_kzt.toLocaleString(intlLocale())} ₸
                     </span>
                   )}
                 </p>
                 <p className={`mt-1 text-sm ${featured ? "text-white/75" : "text-ink-3"}`}>
-                  {t("buy.perMock", { price: Math.round(p.amount_kzt / p.mocks).toLocaleString("ru-RU") })}
+                  {t("buy.perMock", { price: Math.round(p.amount_kzt / p.mocks).toLocaleString(intlLocale()) })}
                   {discounted && (
                     <>
                       {" · "}
                       <span className={`font-semibold ${featured ? "text-sun" : "text-mint"}`}>
-                        {t("buy.save", { amount: (p.regular_amount_kzt - p.amount_kzt).toLocaleString("ru-RU") })}
+                        {t("buy.save", { amount: (p.regular_amount_kzt - p.amount_kzt).toLocaleString(intlLocale()) })}
                       </span>
                     </>
                   )}

@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { t, type MessageKey } from "@/i18n";
+import { t, type MessageKey, intlLocale } from "@/i18n";
 import { adminApi, fmtShort } from "@/lib/admin";
 import { Icon } from "@/components/Icon";
 import { PageTitle, Stat, StatusPill } from "@/components/AdminUi";
@@ -46,7 +46,7 @@ export default function AdminOrders() {
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
         <Stat icon="cart" label={t("admin.statOrders")} value={rows.length} />
         <Stat icon="clock" label={t("admin.statOpen")} value={open.length} tone="bg-sun-soft text-[#a26b00]" />
-        <Stat icon="wallet" label={t("admin.statRevenue")} value={`${revenue.toLocaleString("ru-RU")} ₸`} tone="bg-mint-soft text-mint" />
+        <Stat icon="wallet" label={t("admin.statRevenue")} value={`${revenue.toLocaleString(intlLocale())} ₸`} tone="bg-mint-soft text-mint" />
       </div>
       <div className="card overflow-hidden p-0">
         <div className="overflow-x-auto">
@@ -80,7 +80,7 @@ export default function AdminOrders() {
                     </span>
                   </td>
                   <td className="whitespace-nowrap">
-                    <span className="block font-semibold tabular-nums">{o.amount_kzt.toLocaleString("ru-RU")} ₸</span>
+                    <span className="block font-semibold tabular-nums">{o.amount_kzt.toLocaleString(intlLocale())} ₸</span>
                     <span className="block text-xs text-ink-3">{o.package_code}</span>
                   </td>
                   <td>

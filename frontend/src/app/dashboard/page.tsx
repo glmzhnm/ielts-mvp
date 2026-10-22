@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { t, type MessageKey } from "@/i18n";
+import { t, type MessageKey, intlLocale } from "@/i18n";
 import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { formatDate } from "@/lib/format";
@@ -57,7 +57,7 @@ function Dashboard() {
     ["/profile", "target", t("dash.tilesProfile"), t("dash.tilesProfileHint"), "bg-violet-soft text-violet"],
     ["/buy", "cart", t("dash.tilesBuy"), t("dash.tilesBuyHint"), "bg-sun-soft text-[#a26b00]"],
   ];
-  const today = new Date().toLocaleDateString("ru-RU", { weekday: "long", day: "numeric", month: "long" });
+  const today = new Date().toLocaleDateString(intlLocale(), { weekday: "long", day: "numeric", month: "long" });
 
   // Кнопки-ссылки: на lg — компактные «пилюли» справа от приветствия, на мобильных — карточки под главной карточкой
   const tileLinks = (compact: boolean) =>
@@ -199,7 +199,7 @@ function Dashboard() {
                     <BandBadge band={m.overall} />
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-semibold">
-                        {new Date(m.started_at).toLocaleDateString("ru-RU", { day: "numeric", month: "long" })}
+                        {new Date(m.started_at).toLocaleDateString(intlLocale(), { day: "numeric", month: "long" })}
                       </span>
                       <span className="block truncate text-xs text-ink-3">
                         {m.overall != null ? bandLabel(m.overall) : t(`dash.status.${m.status}` as MessageKey)}

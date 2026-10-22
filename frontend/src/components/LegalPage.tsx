@@ -1,10 +1,12 @@
-import { t } from "@/i18n";
+import { getRequestLocale, getT } from "@/i18n/server";
 import { Icon } from "@/components/Icon";
 import { Container } from "@/components/Container";
 
 /** Юридический текст: первая строка — заголовок, блоки через пустую строку; «1. Раздел» — подзаголовок.
  *  На широких экранах справа — оглавление по разделам. */
-export function LegalPage({ text }: { text: string }) {
+export async function LegalPage({ text }: { text: string }) {
+  const t = await getT();
+  const locale = await getRequestLocale();
   const [title, ...blocks] = text.trim().split(/\n\s*\n/);
   const parsed = blocks.map((b, i) => {
     const [first, ...lines] = b.split("\n");
@@ -17,6 +19,8 @@ export function LegalPage({ text }: { text: string }) {
         <Icon name="alert" className="h-5 w-5 shrink-0" />
         {t("legal.draft")}
       </p>
+      {/* Юридические тексты пока только на русском */}
+      {locale !== "ru" && <p className="notice notice-info rise mb-6">{t("legal.ruOnly")}</p>}
       <div className="grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_260px]">
         <article className="card rise prose-page min-w-0 p-6 text-[15px] leading-relaxed text-ink-2 sm:p-10">
           <h1 className="text-2xl font-extrabold text-ink sm:text-3xl">{title}</h1>

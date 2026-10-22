@@ -1,4 +1,5 @@
 // Запросы админки: отдельный токен (выдаётся по паролю), не смешивается с токеном пользователя.
+import { intlLocale } from "@/i18n";
 import { ApiError, api } from "./api";
 
 const KEY = "ielts_admin_token";
@@ -25,7 +26,7 @@ export async function adminApi<T>(path: string, init?: { method?: string; body?:
 }
 
 export const fmtDate = (s: string) =>
-  new Date(s).toLocaleString("ru-RU", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
+  new Date(s).toLocaleString(intlLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 
 /** Компактная дата для таблиц: «20.10 13:00». */
 export const fmtShort = (s: string) => {

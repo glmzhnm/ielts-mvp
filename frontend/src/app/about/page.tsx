@@ -1,9 +1,10 @@
-import { t } from "@/i18n";
+import { getT } from "@/i18n/server";
 import { Icon } from "@/components/Icon";
 import { Container } from "@/components/Container";
 import { PageHeader } from "@/components/ui";
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const t = await getT();
   return (
     <Container as="main" className="space-y-8 py-10 sm:py-14">
       <PageHeader eyebrow={t("about.eyebrow")} title={t("about.title")} />

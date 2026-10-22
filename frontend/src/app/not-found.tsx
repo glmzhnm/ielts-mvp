@@ -1,10 +1,11 @@
 import Link from "next/link";
-import { t } from "@/i18n";
+import { getT } from "@/i18n/server";
 import { Icon } from "@/components/Icon";
 import { Wave } from "@/components/ui";
 import { Container } from "@/components/Container";
 
-export default function NotFound() {
+export default async function NotFound() {
+  const t = await getT();
   return (
     <Container as="main" className="flex flex-1 flex-col items-center justify-center py-20 text-center">
       <p className="font-display gradient-brand bg-clip-text text-8xl font-extrabold !text-transparent">404</p>

@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/auth";
 import { isTelegram } from "@/lib/telegram";
 import { Icon, Logo } from "@/components/Icon";
 import { Container } from "@/components/Container";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export function Header() {
   const { user, logout } = useAuth();
@@ -21,8 +22,10 @@ export function Header() {
           <span className="font-display text-lg font-extrabold tracking-tight">{t("app.name")}</span>
         </Link>
         {/* На экране экзамена навигация не отвлекает */}
-        {!inExam &&
-          (user ? (
+        {!inExam && (
+          <div className="flex items-center gap-1">
+            <LanguageSwitcher />
+            {user ? (
             <div className="flex items-center gap-1 text-sm">
               {path !== "/dashboard" && (
                 <Link href="/dashboard" className="btn btn-sm text-ink-2 hover:bg-surface">
@@ -43,7 +46,9 @@ export function Header() {
                 {t("nav.login")}
               </Link>
             )
-          ))}
+          )}
+          </div>
+        )}
       </Container>
     </header>
   );
