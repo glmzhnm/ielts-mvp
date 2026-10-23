@@ -15,14 +15,13 @@ export async function launch({ wav } = {}) {
   return { browser, page };
 }
 
-/** Логин через magic link: в dev бэкенд отдаёт ссылку прямо в ответе. */
-export async function loginByEmail(page, email) {
-  await page.goto(`${BASE}/login`);
-  await page.fill('input[type="email"]', email);
-  await page.click("form button");
-  const link = await page.locator("a.break-all").getAttribute("href");
-  await page.goto(link);
-  // сравниваем pathname: в самой magic-ссылке есть "next=/dashboard"
+/** Регистрация нового пользователя через форму (email + пароль). Логин в е2е не нужен: новый email каждый раз. */
+export async function loginByEmail(page, email, password = "e2e-pass-123") {
+  await page.goto(`${BASE}/login?mode=register&next=/dashboard`);
+  await page.fill("#name", "E2E");
+  await page.fill("#email", email);
+  await page.fill("#password", password);
+  await page.click('form button[type="submit"], form button.btn-primary');
   await page.waitForURL((u) => /^\/(dashboard|consent)/.test(new URL(u).pathname), { timeout: 15000 });
 }
 

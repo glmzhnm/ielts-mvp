@@ -38,16 +38,16 @@ def request_locale(request: Request, fallback: str | None = None) -> str:
 
 MESSAGES: dict[str, dict[str, str]] = {
     "email.subject": {
-        "ru": "Вход в Speakmo",
-        "kk": "Speakmo-ға кіру",
-        "en": "Log in to Speakmo",
+        "ru": "Пароль для Speakmo",
+        "kk": "Speakmo құпиясөзі",
+        "en": "Your Speakmo password",
     },
     "email.body": {
-        "ru": "Чтобы войти, открой ссылку (действует 15 минут):\n\n{link}\n\n"
-        "Если ты не запрашивал вход — просто проигнорируй письмо.",
-        "kk": "Кіру үшін сілтемені аш (15 минут жарамды):\n\n{link}\n\n"
-        "Егер кіруді сен сұрамаған болсаң — хатты елеме.",
-        "en": "To log in, open this link (valid for 15 minutes):\n\n{link}\n\n"
+        "ru": "Чтобы задать новый пароль, открой ссылку (действует 30 минут):\n\n{link}\n\n"
+        "Если ты не запрашивал смену пароля — просто проигнорируй письмо.",
+        "kk": "Жаңа құпиясөз орнату үшін сілтемені аш (30 минут жарамды):\n\n{link}\n\n"
+        "Егер құпиясөзді өзгертуді сен сұрамаған болсаң — хатты елеме.",
+        "en": "To set a new password, open this link (valid for 30 minutes):\n\n{link}\n\n"
         "If you didn't request it, just ignore this email.",
     },
     "tg.ready": {

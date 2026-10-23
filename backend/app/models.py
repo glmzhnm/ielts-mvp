@@ -34,6 +34,8 @@ class User(Base):
     id: Mapped[int] = mapped_column(primary_key=True)
     telegram_id: Mapped[int | None] = mapped_column(BigInteger, unique=True)
     email: Mapped[str | None] = mapped_column(String(320), unique=True)
+    # ДОБАВЛЕНО: вход по email + паролю (scrypt, см. services/passwords.py); None — пароль не задан
+    password_hash: Mapped[str | None] = mapped_column(String(200))
     name: Mapped[str | None] = mapped_column(String(200))
     telegram_username: Mapped[str | None] = mapped_column(String(100))  # ДОБАВЛЕНО: для админки
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

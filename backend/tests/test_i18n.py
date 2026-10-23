@@ -46,10 +46,13 @@ def test_new_users_get_request_locale(client, settings, monkeypatch):
     sent = []
     monkeypatch.setattr("app.services.mailer.send_email", lambda to, subj, body: sent.append((subj, body)))
     client.cookies.set("lang", "en")
-    link = client.post("/api/auth/email/request", json={"email": "en@x.co"}).json()["dev_link"]
-    assert sent[0][0] == "Log in to Speakmo" and "valid for 15 minutes" in sent[0][1]
+    link = client.post("/api/auth/password/forgot", json={"email": "en@x.co"}).json()["dev_link"]
+    assert sent[0][0] == "Your Speakmo password" and "valid for 30 minutes" in sent[0][1]
     token = parse_qs(urlparse(link).query)["token"][0]
-    assert client.post("/api/auth/email/verify", json={"token": token}).json()["user"]["locale"] == "en"
+    r = client.post("/api/auth/password/reset", json={"token": token, "password": "secret123"})
+    assert r.json()["user"]["locale"] == "en"
+    r = client.post("/api/auth/register", json={"email": "en2@x.co", "password": "secret123", "name": "E"})
+    assert r.json()["user"]["locale"] == "en"
     client.cookies.clear()
     # Telegram без cookie: язык из language_code
     init = build_init_data({"id": 42, "first_name": "A", "language_code": "kk"}, BOT_TOKEN)

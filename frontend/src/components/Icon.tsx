@@ -31,6 +31,9 @@ const PATHS = {
   home: "M4 11l8-7 8 7v9H4z M10 20v-6h4v6",
   trash: "M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13",
   x: "M6 6l12 12 M18 6L6 18",
+  eye: "M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z",
+  eyeOff: "M3 3l18 18 M10.6 5.1A10 10 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-2.9 3.8 M6.6 6.6A17 17 0 0 0 2 12s3.6 7 10 7a9.7 9.7 0 0 0 5.4-1.6 M9.9 9.9a3 3 0 0 0 4.2 4.2",
+  mail: "M3 6h18v12H3z M3 7l9 6 9-6",
 } as const;
 
 export type IconName = keyof typeof PATHS;

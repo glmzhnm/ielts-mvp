@@ -1,10 +1,10 @@
-"""Авторизация: Telegram initData, email magic link, Google, перенос сессии во внешний браузер."""
+"""Авторизация: Telegram initData, email + пароль (со сбросом по ссылке), перенос сессии во внешний браузер."""
 
+import hashlib
 import logging
 import re
 from urllib.parse import quote
 
-import httpx
 from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel
 from sqlalchemy import select
@@ -16,7 +16,7 @@ from app.deps import current_user
 from app.i18n import request_locale, tr
 from app.models import User
 from app.schemas import UserOut, user_out
-from app.services import mailer, ratelimit, tokens
+from app.services import mailer, passwords, ratelimit, tokens
 from app.services.telegram_auth import InitDataError, validate_init_data
 
 router = APIRouter(prefix="/api/auth", tags=["auth"])
@@ -65,88 +65,125 @@ def auth_telegram(body: TelegramIn, request: Request, db: Session = Depends(get_
     return _session(user)
 
 
-# --- Email magic link -------------------------------------------------------------------------
+# --- Email + пароль ---------------------------------------------------------------------------
 
 
-class EmailIn(BaseModel):
-    email: str
-    next: str | None = None
-
-
-@router.post("/email/request")
-def email_request(body: EmailIn, request: Request) -> dict:
-    email = body.email.strip().lower()
+def _clean_email(raw: str) -> str:
+    email = raw.strip().lower()
     if not EMAIL_RE.match(email) or len(email) > 320:
         raise HTTPException(400, "invalid_email")
-    ratelimit.enforce(f"magic_ip:{ratelimit.client_ip(request)}", 10, 3600)
-    ratelimit.enforce(f"magic_email:{email}", 5, 3600)
+    return email
+
+
+def _check_password(password: str) -> None:
+    if not passwords.MIN_LEN <= len(password) <= passwords.MAX_LEN:
+        raise HTTPException(400, "weak_password")
+
+
+class RegisterIn(BaseModel):
+    email: str
+    password: str
+    name: str
+
+
+@router.post("/register", response_model=AuthResult)
+def register(body: RegisterIn, request: Request, db: Session = Depends(get_db)):
+    ratelimit.enforce(f"register_ip:{ratelimit.client_ip(request)}", 10, 3600)
+    email = _clean_email(body.email)
+    _check_password(body.password)
+    name = " ".join(body.name.split())[:100]
+    if not name:
+        raise HTTPException(400, "name_required")
+    if db.scalar(select(User).where(User.email == email)) is not None:
+        # в т.ч. старые аккаунты без пароля (вход по ссылке/Google) — им «Забыли пароль?»
+        raise HTTPException(409, "email_taken")
+    user = _new_user(
+        email=email,
+        name=name,
+        password_hash=passwords.hash_password(body.password),
+        locale=request_locale(request),
+    )
+    db.add(user)
+    db.commit()
+    return _session(user)
+
+
+class LoginIn(BaseModel):
+    email: str
+    password: str
+
+
+@router.post("/login", response_model=AuthResult)
+def login(body: LoginIn, request: Request, db: Session = Depends(get_db)):
+    email = _clean_email(body.email)
+    ratelimit.enforce(f"login_ip:{ratelimit.client_ip(request)}", 20, 300)
+    ratelimit.enforce(f"login_email:{email}", 10, 900)
+    user = db.scalar(select(User).where(User.email == email))
+    if user is None or not passwords.verify_password(body.password, user.password_hash):
+        raise HTTPException(401, "invalid_credentials")
+    return _session(user)
+
+
+class ForgotIn(BaseModel):
+    email: str
+
+
+def _password_stamp(user: User | None) -> str:
+    """Отпечаток текущего пароля: после смены пароля старые ссылки сброса перестают работать."""
+    return hashlib.sha256((user.password_hash if user and user.password_hash else "").encode()).hexdigest()[
+        :16
+    ]
+
+
+@router.post("/password/forgot")
+def password_forgot(body: ForgotIn, request: Request, db: Session = Depends(get_db)) -> dict:
+    """Ссылка для установки нового пароля. Отвечаем одинаково, есть такой email или нет."""
+    email = _clean_email(body.email)
+    ratelimit.enforce(f"reset_ip:{ratelimit.client_ip(request)}", 10, 3600)
+    ratelimit.enforce(f"reset_email:{email}", 5, 3600)
     s = get_settings()
-    token = tokens.sign("magic", {"email": email}, tokens.MAGIC_TTL)
-    link = f"{s.app_base_url}/auth/magic?token={token}"
-    if body.next and body.next.startswith("/"):
-        link += f"&next={quote(body.next)}"
+    user = db.scalar(select(User).where(User.email == email))
+    token = tokens.sign("reset", {"email": email, "ps": _password_stamp(user)}, tokens.RESET_TTL)
+    link = f"{s.app_base_url}/auth/reset?token={token}"
     loc = request_locale(request)
     mailer.send_email(email, tr("email.subject", loc), tr("email.body", loc, link=link))
-    log.info("magic link for %s: %s", email, link)
+    log.info("password reset link for %s: %s", email, link)
     result: dict = {"sent": True}
     if not s.is_prod and not s.smtp_host:
         result["dev_link"] = link  # для разработки: ссылка прямо в ответе, чтобы не лезть в логи
     return result
 
 
-class TokenIn(BaseModel):
+class ResetIn(BaseModel):
     token: str
+    password: str
 
 
-@router.post("/email/verify", response_model=AuthResult)
-def email_verify(body: TokenIn, request: Request, db: Session = Depends(get_db)):
+@router.post("/password/reset", response_model=AuthResult)
+def password_reset(body: ResetIn, request: Request, db: Session = Depends(get_db)):
+    """Новый пароль по ссылке из письма. Ссылка доказывает владение email, поэтому аккаунта может ещё не быть."""
     try:
-        payload = tokens.verify(body.token, "magic")
+        payload = tokens.verify(body.token, "reset")
     except tokens.TokenError as e:
         raise HTTPException(401, "invalid_or_expired_link") from e
+    _check_password(body.password)
     email = payload["email"]
     user = db.scalar(select(User).where(User.email == email))
+    if payload.get("ps") != _password_stamp(user):
+        raise HTTPException(401, "invalid_or_expired_link")  # ссылкой уже воспользовались
     if user is None:
         user = _new_user(email=email, locale=request_locale(request))
         db.add(user)
-        db.commit()
-    return _session(user)
-
-
-# --- Google -----------------------------------------------------------------------------------
-
-
-class GoogleIn(BaseModel):
-    credential: str  # ID token от Google Identity Services
-
-
-def verify_google_id_token(credential: str) -> dict:
-    """Проверка через tokeninfo-эндпоинт Google: без дополнительных библиотек, ценой одного запроса."""
-    r = httpx.get("https://oauth2.googleapis.com/tokeninfo", params={"id_token": credential}, timeout=10)
-    if r.status_code != 200:
-        raise HTTPException(401, "google_auth_failed")
-    return r.json()
-
-
-@router.post("/google", response_model=AuthResult)
-def auth_google(body: GoogleIn, request: Request, db: Session = Depends(get_db)):
-    s = get_settings()
-    if not s.google_client_id:
-        raise HTTPException(400, "google_not_configured")
-    ratelimit.enforce(f"auth_google:{ratelimit.client_ip(request)}", 30, 60)
-    info = verify_google_id_token(body.credential)
-    if info.get("aud") != s.google_client_id or str(info.get("email_verified")).lower() != "true":
-        raise HTTPException(401, "google_auth_failed")
-    email = info["email"].lower()
-    user = db.scalar(select(User).where(User.email == email))
-    if user is None:
-        user = _new_user(email=email, name=info.get("name"), locale=request_locale(request))
-        db.add(user)
-        db.commit()
+    user.password_hash = passwords.hash_password(body.password)
+    db.commit()
     return _session(user)
 
 
 # --- Перенос сессии во внешний браузер (если в WebView Telegram нет микрофона) ----------------
+
+
+class TokenIn(BaseModel):
+    token: str
 
 
 class HandoffIn(BaseModel):

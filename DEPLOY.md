@@ -34,9 +34,8 @@ cp .env.example .env && nano .env
 - `SECRET_KEY` — `openssl rand -hex 32`; `ADMIN_PASSWORD` — 12+ символов; `BOT_INTERNAL_TOKEN` — `openssl rand -hex 16`;
 - `POSTGRES_PASSWORD` — свой, длинный;
 - ключи `OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `AZURE_SPEECH_KEY`/`AZURE_SPEECH_REGION`, `TELEGRAM_BOT_TOKEN`/`TELEGRAM_BOT_USERNAME`,
-  `NEXT_PUBLIC_TELEGRAM_BOT_USERNAME`, Google (`GOOGLE_CLIENT_ID` и `NEXT_PUBLIC_GOOGLE_CLIENT_ID`, в Google Console
-  добавь `https://ielts.example.kz` в Authorized JavaScript origins);
-- SMTP для magic link (`SMTP_*`), иначе вход по email в проде не работает (ссылка только в логах);
+  `NEXT_PUBLIC_TELEGRAM_BOT_USERNAME`;
+- SMTP (`SMTP_*`) для писем «Забыли пароль?», иначе восстановление пароля в проде не работает (ссылка только в логах);
 - `SENTRY_DSN` — по желанию (ошибки backend и воркера).
 
 ## 4. Запуск

@@ -26,7 +26,7 @@ export default function Landing() {
     if (isTelegram()) router.replace("/dashboard");
   }, [router]);
 
-  const cta = user ? "/dashboard" : "/login?next=/dashboard";
+  const cta = user ? "/dashboard" : "/login?mode=register&next=/dashboard";
   const ctaText = user ? t("landing.ctaLogged") : t("landing.cta");
   const facts: [IconName, MessageKey][] = [
     ["clock", "landing.fact1"],

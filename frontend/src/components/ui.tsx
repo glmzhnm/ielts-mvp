@@ -11,7 +11,7 @@ export function Wave({ bars = 18, className = "h-10", color = "currentColor", ac
         <span
           key={i}
           className={`w-[3px] rounded-full ${active ? "wave-bar" : ""}`}
-          style={{ height: `${h * 100}%`, background: color, animationDelay: `${(i % 7) * 0.12}s`, opacity: active ? 1 : 0.4 }}
+          style={{ height: `${(h * 100).toFixed(2)}%`, background: color, animationDelay: `${(i % 7) * 0.12}s`, opacity: active ? 1 : 0.4 }}
         />
       ))}
     </div>

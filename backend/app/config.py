@@ -62,7 +62,6 @@ class Settings(BaseSettings):
     smtp_password: str = ""
     smtp_from: str = "IELTS Mock <no-reply@example.com>"
 
-    google_client_id: str = ""
     admin_password: str = ""
     bot_internal_token: str = ""
 

@@ -1,10 +1,10 @@
-// Сценарий: вход по email -> кабинет -> согласие на запись.
+// Сценарий: регистрация по email и паролю -> кабинет -> согласие на запись.
 import { BASE, assert, launch, loginByEmail } from "./lib.mjs";
 
 const { browser, page } = await launch();
 const email = `e2e-${Date.now()}@test.kz`;
 await loginByEmail(page, email);
-assert(page.url().includes("/dashboard"), "после magic link попадаем в кабинет");
+assert(page.url().includes("/dashboard"), "после регистрации попадаем в кабинет");
 await page.getByText("Доступно моков: 1").waitFor({ timeout: 10000 });
 assert(true, "у нового юзера 1 бесплатный мок");
 

@@ -9,7 +9,7 @@ import { safeNext } from "@/lib/nav";
 import { useQueryParam } from "@/lib/useQuery";
 import { Container } from "@/components/Container";
 
-/** Общая логика для /auth/magic и /auth/handoff: обменять одноразовый токен из ссылки на сессию. */
+/** Логика /auth/handoff: обменять одноразовый токен из ссылки на сессию. */
 export function TokenExchange({ endpoint }: { endpoint: string }) {
   const { setSession } = useAuth();
   const router = useRouter();

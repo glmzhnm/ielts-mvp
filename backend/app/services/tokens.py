@@ -1,6 +1,6 @@
 """Подписанные токены без внешних библиотек: base64url(json) + "." + base64url(HMAC-SHA256).
 
-purpose разделяет назначения: токен magic-ссылки нельзя использовать как сессионный и наоборот.
+purpose разделяет назначения: токен ссылки сброса пароля нельзя использовать как сессионный и наоборот.
 """
 
 import base64
@@ -12,7 +12,7 @@ import time
 from app.config import get_settings
 
 SESSION_TTL = 60 * 60 * 24 * 30  # 30 дней
-MAGIC_TTL = 60 * 15
+RESET_TTL = 60 * 30
 HANDOFF_TTL = 60 * 3
 ADMIN_TTL = 60 * 60 * 12
 
