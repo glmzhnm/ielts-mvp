@@ -65,6 +65,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     ["/admin/metrics", t("admin.nav.metrics"), "target"],
     ["/admin/costs", t("admin.nav.costs"), "wallet"],
     ["/admin/orders", t("admin.nav.orders"), "cart"],
+    ["/admin/users", t("admin.nav.users"), "users"],
   ];
   const active = (href: string) => (href === "/admin" ? path === "/admin" || path.startsWith("/admin/mocks") : path.startsWith(href));
   return (

@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useCallback, useEffect, useState } from "react";
 import { t, type MessageKey } from "@/i18n";
-import { adminApi, fmtDate } from "@/lib/admin";
+import { adminApi, fmtDate, loginAsUser } from "@/lib/admin";
 import { BandBar, Icon } from "@/components/Icon";
 import { StatusPill } from "@/components/AdminUi";
 import { Spinner, bandTone } from "@/components/ui";
@@ -14,6 +14,7 @@ type Bands = Record<(typeof CRIT)[number] | "overall", number>;
 type Detail = {
   id: string;
   user: string;
+  user_id: number;
   status: string;
   error: string | null;
   started_at: string;
@@ -75,6 +76,10 @@ export default function AdminMockDetail() {
         <StatusPill status={d.status} kind="dash.status" />
         <div className="ml-auto flex items-center gap-3">
           {msg && <span className="text-sm font-semibold text-mint">{msg}</span>}
+          <button onClick={() => loginAsUser(d.user_id)} className="btn btn-secondary btn-sm">
+            <Icon name="user" className="h-4 w-4" />
+            {t("admin.loginAs")}
+          </button>
           {d.status !== "in_progress" && (
             <button onClick={rescore} className="btn btn-secondary btn-sm">
               <Icon name="repeat" className="h-4 w-4" />

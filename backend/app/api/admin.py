@@ -66,6 +66,7 @@ def list_mocks(
             {
                 "id": s.id,
                 "user": _user_label(s.user),
+                "user_id": s.user_id,
                 "status": s.status,
                 "started_at": s.started_at,
                 "finished_at": s.finished_at,
@@ -91,6 +92,7 @@ def mock_detail(session_id: str, db: Session = Depends(get_db)) -> dict:
     return {
         "id": s.id,
         "user": _user_label(s.user),
+        "user_id": s.user_id,
         "status": s.status,
         "error": s.error,
         "started_at": s.started_at,
@@ -260,7 +262,7 @@ def list_orders(db: Session = Depends(get_db)) -> list[dict]:
     rows = db.scalars(select(Order).order_by(Order.created_at.desc()).limit(300))
     return [
         {
-            "id": o.id, "user": _user_label(o.user), "package_code": o.package_code, "mocks_count": o.mocks_count,
+            "id": o.id, "user": _user_label(o.user), "user_id": o.user_id, "package_code": o.package_code, "mocks_count": o.mocks_count,
             "amount_kzt": o.amount_kzt, "status": o.status, "provider": o.provider, "contact": o.contact,
             "created_at": o.created_at, "paid_at": o.paid_at,
         }
@@ -302,3 +304,38 @@ def delete_order(order_id: int, db: Session = Depends(get_db)) -> dict:
     db.delete(o)
     db.commit()
     return {"deleted": True, "revoked_mocks": revoked}
+
+
+# --- Пользователи и вход под пользователем ------------------------------------------------------
+
+
+@router.get("/users", dependencies=admin_only)
+def list_users(q: str | None = None, limit: int = 100, db: Session = Depends(get_db)) -> list[dict]:
+    query = select(User).order_by(User.created_at.desc())
+    if q and q.strip():
+        like = f"%{q.strip().lstrip('@')}%"
+        cond = User.email.ilike(like) | User.name.ilike(like) | User.telegram_username.ilike(like)
+        if q.strip().isdigit():
+            cond = cond | (User.id == int(q.strip())) | (User.telegram_id == int(q.strip()))
+        query = query.where(cond)
+    users = list(db.scalars(query.limit(min(limit, 500))))
+    ids = [u.id for u in users]
+    mocks = dict(
+        db.execute(select(MockSession.user_id, func.count()).where(MockSession.user_id.in_(ids)).group_by(MockSession.user_id)).all()
+    )  # fmt: skip
+    return [
+        {
+            "id": u.id, "label": _user_label(u), "name": u.name, "created_at": u.created_at,
+            "mocks": mocks.get(u.id, 0), "free_mocks_left": u.free_mocks_left, "paid_mocks_left": u.paid_mocks_left,
+        }
+        for u in users
+    ]  # fmt: skip
+
+
+@router.post("/users/{user_id}/impersonate", dependencies=admin_only)
+def impersonate(user_id: int, db: Session = Depends(get_db)) -> dict:
+    """Одноразовая ссылка входа в аккаунт пользователя (как handoff, но сессия живёт IMPERSONATE_TTL)."""
+    if db.get(User, user_id) is None:
+        raise HTTPException(404, "not_found")
+    token = tokens.sign("handoff", {"uid": user_id, "sess_ttl": tokens.IMPERSONATE_TTL}, tokens.HANDOFF_TTL)
+    return {"url": f"/auth/handoff?token={token}&next=/dashboard"}

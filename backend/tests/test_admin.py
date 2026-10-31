@@ -91,3 +91,29 @@ def test_bot_internal(client, settings, monkeypatch, db, make_user):
     _scored(db, u)
     r = client.get("/api/internal/bot/last-result?telegram_id=555", headers=h).json()
     assert r["found"] and r["overall"] == 6.5 and "t.me/share" in r["share_url"]
+
+
+def test_users_and_impersonate(client, settings, monkeypatch, make_user, auth_header):
+    import time
+    from urllib.parse import parse_qs, urlparse
+
+    from app.services import tokens
+
+    u = make_user(email="pupil@x.co")
+    make_user(email="other@x.co")
+    assert client.post(f"/api/admin/users/{u.id}/impersonate").status_code == 401
+    assert client.post(f"/api/admin/users/{u.id}/impersonate", headers=auth_header(u)).status_code == 401
+    h = _admin(client, settings, monkeypatch)
+    found = client.get("/api/admin/users", params={"q": "pupil"}, headers=h).json()
+    assert [r["label"] for r in found] == ["pupil@x.co"]
+    assert client.post("/api/admin/users/99999/impersonate", headers=h).status_code == 404
+    url = client.post(f"/api/admin/users/{u.id}/impersonate", headers=h).json()["url"]
+    token = parse_qs(urlparse(url).query)["token"][0]
+    r = client.post("/api/auth/handoff/redeem", json={"token": token}).json()
+    assert r["user"]["email"] == "pupil@x.co"
+    sess = tokens.verify(r["token"], "session")
+    assert sess["uid"] == u.id and sess["exp"] - time.time() <= tokens.IMPERSONATE_TTL
+    assert (
+        client.get("/api/me", headers={"Authorization": f"Bearer {r['token']}"}).json()["email"]
+        == "pupil@x.co"
+    )

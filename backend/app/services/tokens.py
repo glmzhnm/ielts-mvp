@@ -15,6 +15,7 @@ SESSION_TTL = 60 * 60 * 24 * 30  # 30 дней
 RESET_TTL = 60 * 30
 HANDOFF_TTL = 60 * 3
 ADMIN_TTL = 60 * 60 * 12
+IMPERSONATE_TTL = 60 * 60 * 2  # сессия админа «под пользователем»
 
 
 class TokenError(Exception):

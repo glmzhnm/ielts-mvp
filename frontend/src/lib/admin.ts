@@ -25,6 +25,19 @@ export async function adminApi<T>(path: string, init?: { method?: string; body?:
   }
 }
 
+/** Войти в аккаунт пользователя в новой вкладке. Вкладку открываем сразу в клике — иначе её заблокирует браузер.
+ *  Сессия пользователя (2 ч) заменит вашу собственную пользовательскую сессию в этом браузере; токен админки не трогается. */
+export async function loginAsUser(userId: number) {
+  const tab = window.open("about:blank", "_blank");
+  try {
+    const r = await adminApi<{ url: string }>(`/api/admin/users/${userId}/impersonate`, { method: "POST" });
+    if (tab) tab.location.href = r.url;
+    else window.location.href = r.url;
+  } catch {
+    tab?.close();
+  }
+}
+
 export const fmtDate = (s: string) =>
   new Date(s).toLocaleString(intlLocale(), { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit" });
 

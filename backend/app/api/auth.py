@@ -30,8 +30,8 @@ class AuthResult(BaseModel):
     user: UserOut
 
 
-def _session(user: User) -> AuthResult:
-    return AuthResult(token=tokens.sign("session", {"uid": user.id}, tokens.SESSION_TTL), user=user_out(user))
+def _session(user: User, ttl: int = tokens.SESSION_TTL) -> AuthResult:
+    return AuthResult(token=tokens.sign("session", {"uid": user.id}, ttl), user=user_out(user))
 
 
 def _new_user(**fields) -> User:
@@ -206,4 +206,5 @@ def handoff_redeem(body: TokenIn, db: Session = Depends(get_db)):
     user = db.get(User, payload["uid"])
     if user is None:
         raise HTTPException(401, "user_not_found")
-    return _session(user)
+    # Ссылку «войти как пользователь» из админки выдаём с короткой сессией (sess_ttl)
+    return _session(user, min(int(payload.get("sess_ttl", tokens.SESSION_TTL)), tokens.SESSION_TTL))

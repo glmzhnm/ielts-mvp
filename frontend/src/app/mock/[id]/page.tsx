@@ -313,6 +313,16 @@ function Exam({ id }: { id: string }) {
                 </li>
               ))}
             </ul>
+            {/* Заметки остаются на экране и во время ответа — по ним рассказывают, как на реальном экзамене */}
+            <textarea
+              value={notes}
+              onChange={(e) => {
+                setNotes(e.target.value);
+                notesRef.current = e.target.value;
+              }}
+              placeholder={t("exam.notes")}
+              className="input mt-4 h-40 resize-none bg-[repeating-linear-gradient(transparent,transparent_27px,var(--line)_28px)] leading-7"
+            />
           </div>
         </div>
       )}
@@ -332,15 +342,6 @@ function Exam({ id }: { id: string }) {
                 <p className="text-sm text-ink-3">{t("exam.prepHint")}</p>
               </div>
             </div>
-            <textarea
-              value={notes}
-              onChange={(e) => {
-                setNotes(e.target.value);
-                notesRef.current = e.target.value;
-              }}
-              placeholder={t("exam.notes")}
-              className="input h-40 resize-none bg-[repeating-linear-gradient(transparent,transparent_27px,var(--line)_28px)] leading-7"
-            />
             <button onClick={() => prepSkip.current?.()} className="btn btn-secondary w-full">
               <Icon name="mic" className="h-4 w-4" />
               {t("exam.startSpeakingNow")}
