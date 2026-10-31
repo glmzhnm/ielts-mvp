@@ -5,8 +5,9 @@ from datetime import datetime, timedelta
 PACKAGES: dict[str, dict] = {
     "mock1": {"mocks": 1, "amount_kzt": 990, "title": "1 мок"},
     "mock3": {"mocks": 3, "amount_kzt": 2490, "title": "3 мока"},
-    "mock5": {"mocks": 5, "amount_kzt": 3490, "title": "5 моков"},
+    "mock5": {"mocks": 5, "amount_kzt": 3490, "title": "5 моков", "bonus_mocks": 1},
 }
+# bonus_mocks — акция «5+1»: столько моков начисляется сверху бесплатно (цена пакета не меняется)
 
 # Обычная цена одного мока: от неё считается зачёркнутая цена пакета (моки × 990) и скидка
 BASE_PRICE_KZT = PACKAGES["mock1"]["amount_kzt"]
@@ -26,8 +27,13 @@ UPGRADE_WINDOW = timedelta(hours=48)
 MOCKS_VALID_DAYS = 90
 
 
+def total_mocks(code: str) -> int:
+    """Сколько моков начисляется за пакет вместе с бонусом."""
+    return PACKAGES[code]["mocks"] + PACKAGES[code].get("bonus_mocks", 0)
+
+
 def regular_price(code: str) -> int:
-    return PACKAGES[code]["mocks"] * BASE_PRICE_KZT
+    return total_mocks(code) * BASE_PRICE_KZT
 
 
 def price_for(

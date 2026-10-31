@@ -175,7 +175,21 @@ def test_packages_show_anchor_and_discount(client):
     p = client.get("/api/payments/packages").json()
     assert p["valid_days"] == 90
     m5 = {x["code"]: x for x in p["packages"]}["mock5"]
-    assert m5["regular_amount_kzt"] == 5 * 990 and m5["amount_kzt"] == 3490 and m5["discount_pct"] == 29
+    # акция 5+1: шестой мок в подарок, зачёркнутая цена — 6 × 990
+    assert m5["mocks"] == 5 and m5["bonus_mocks"] == 1
+    assert m5["regular_amount_kzt"] == 6 * 990 and m5["amount_kzt"] == 3490 and m5["discount_pct"] == 41
+    assert {x["code"]: x for x in p["packages"]}["mock3"]["bonus_mocks"] == 0
+
+
+def test_mock5_grants_bonus_mock(client, settings, monkeypatch, make_user, auth_header, admin_h, db):
+    monkeypatch.setattr(settings, "payment_provider", "manual")
+    u = make_user()
+    h = auth_header(u)
+    oid = _pay(client, h, admin_h, "mock5")
+    db.expire_all()
+    assert db.get(Order, oid).mocks_count == 6
+    db.refresh(u)
+    assert u.paid_mocks_left == 6
 
 
 def test_upgrade_credit_after_first_mock(client, settings, monkeypatch, make_user, auth_header, admin_h, db):

@@ -14,7 +14,7 @@ from app.db import get_db
 from app.deps import current_user, optional_user
 from app.models import Order, User
 from app.payments.base import InvalidSignature
-from app.payments.packages import MOCKS_VALID_DAYS, PACKAGES, price_for, regular_price
+from app.payments.packages import MOCKS_VALID_DAYS, PACKAGES, price_for, regular_price, total_mocks
 from app.payments.providers import get_provider
 from app.payments.service import PaymentError, grant_paid, has_paid_orders, upgrade_until
 from app.services import ratelimit
@@ -35,6 +35,7 @@ def _package_out(db: Session, user: User | None, code: str) -> dict:
     regular = regular_price(code)
     return {
         "code": code,
+        "bonus_mocks": 0,
         **PACKAGES[code],
         "amount_kzt": amount,
         # regular_amount_kzt — моки × обычная цена мока: фронт зачёркивает её и показывает скидку
@@ -65,7 +66,7 @@ def create_order(body: OrderIn, user: User = Depends(current_user), db: Session 
         raise HTTPException(400, "unknown_package")
     ratelimit.enforce(f"order:{user.id}", 10, 3600)
     provider = get_provider()
-    order = Order(user_id=user.id, package_code=body.package_code, mocks_count=pkg["mocks"],
+    order = Order(user_id=user.id, package_code=body.package_code, mocks_count=total_mocks(body.package_code),
                   amount_kzt=_price(db, user, body.package_code)[0], provider=provider.name, status="created")  # fmt: skip
     db.add(order)
     db.commit()

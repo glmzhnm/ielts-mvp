@@ -14,6 +14,7 @@ import { PageHeader } from "@/components/ui";
 type Pkg = {
   code: string;
   mocks: number;
+  bonus_mocks: number;
   amount_kzt: number;
   regular_amount_kzt: number;
   discount_pct: number;
@@ -91,12 +92,20 @@ function Buy() {
                 <div className="absolute -top-3 left-6 flex gap-2">
                   {p.promo === "intro" && <span className="chip bg-sun text-ink shadow-sm">{t("buy.introBadge")}</span>}
                   {p.promo === "upgrade" && <span className="chip bg-sun text-ink shadow-sm">{t("buy.upgradeBadge")}</span>}
-                  {!p.promo && best?.code === p.code && (
+                  {!p.promo && !p.bonus_mocks && best?.code === p.code && (
                     <span className="chip bg-mint text-white shadow-sm">{t("buy.bestBadge")}</span>
+                  )}
+                  {p.bonus_mocks > 0 && (
+                    <span className="chip bg-sun text-ink shadow-sm">{t("buy.bonusBadge", { n: p.mocks, b: p.bonus_mocks })}</span>
                   )}
                   {p.discount_pct > 0 && <span className="chip bg-coral text-white shadow-sm">−{p.discount_pct}%</span>}
                 </div>
-                <p className="font-display text-lg font-bold">{packTitle(p.mocks)}</p>
+                <p className="font-display text-lg font-bold">
+                  {packTitle(p.mocks)}
+                  {p.bonus_mocks > 0 && (
+                    <span className={featured ? "text-sun" : "text-mint"}> {t("buy.bonusGift", { b: p.bonus_mocks })}</span>
+                  )}
+                </p>
                 <p className="mt-4 flex items-baseline gap-2">
                   <span className="font-display text-5xl font-extrabold tabular-nums">{p.amount_kzt.toLocaleString(intlLocale())}</span>
                   <span className="font-display text-2xl font-extrabold">₸</span>
@@ -107,7 +116,7 @@ function Buy() {
                   )}
                 </p>
                 <p className={`mt-1 text-sm ${featured ? "text-white/75" : "text-ink-3"}`}>
-                  {t("buy.perMock", { price: Math.round(p.amount_kzt / p.mocks).toLocaleString(intlLocale()) })}
+                  {t("buy.perMock", { price: Math.round(p.amount_kzt / (p.mocks + p.bonus_mocks)).toLocaleString(intlLocale()) })}
                   {discounted && (
                     <>
                       {" · "}
