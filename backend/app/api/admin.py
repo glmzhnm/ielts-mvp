@@ -13,7 +13,8 @@ from app.config import get_settings
 from app.db import get_db
 from app.deps import require_admin
 from app.models import HumanRating, MockSession, Order, RealExamResult, Score, UsageEvent, User
-from app.payments.service import PaymentError, grant_paid, revoke_paid
+from app.payments.packages import MOCKS_VALID_DAYS
+from app.payments.service import PaymentError, grant_paid, paid_mocks_available, revoke_paid
 from app.scoring.calibration import CRITERIA
 from app.scoring.rounding import ielts_overall
 from app.services import ratelimit, storage, tokens
@@ -326,10 +327,39 @@ def list_users(q: str | None = None, limit: int = 100, db: Session = Depends(get
     return [
         {
             "id": u.id, "label": _user_label(u), "name": u.name, "created_at": u.created_at,
-            "mocks": mocks.get(u.id, 0), "free_mocks_left": u.free_mocks_left, "paid_mocks_left": u.paid_mocks_left,
+            "mocks": mocks.get(u.id, 0), **_balance(u),
         }
         for u in users
     ]  # fmt: skip
+
+
+def _balance(u: User) -> dict:
+    # Сгоревшие платные моки не показываем — их всё равно нельзя потратить
+    return {"free_mocks_left": u.free_mocks_left, "paid_mocks_left": paid_mocks_available(u)}
+
+
+class BalanceIn(BaseModel):
+    kind: str = Field(pattern="^(free|paid)$")
+    delta: int = Field(ge=-100, le=100)
+
+
+@router.post("/users/{user_id}/balance", dependencies=admin_only)
+def change_balance(user_id: int, body: BalanceIn, db: Session = Depends(get_db)) -> dict:
+    """Ручное начисление/снятие моков (попыток). Баланс не уходит ниже нуля.
+    Платные: если остатка не было (или он сгорел), начисление открывает новый срок MOCKS_VALID_DAYS."""
+    u = db.scalar(select(User).where(User.id == user_id).with_for_update())
+    if u is None:
+        raise HTTPException(404, "not_found")
+    if body.kind == "free":
+        u.free_mocks_left = max(0, u.free_mocks_left + body.delta)
+    else:
+        now = datetime.now(UTC)
+        left = paid_mocks_available(u, now)
+        if body.delta > 0 and left == 0:
+            u.paid_mocks_expire_at = now + timedelta(days=MOCKS_VALID_DAYS)
+        u.paid_mocks_left = max(0, left + body.delta)
+    db.commit()
+    return _balance(u)
 
 
 @router.post("/users/{user_id}/impersonate", dependencies=admin_only)

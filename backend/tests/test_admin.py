@@ -117,3 +117,38 @@ def test_users_and_impersonate(client, settings, monkeypatch, make_user, auth_he
         client.get("/api/me", headers={"Authorization": f"Bearer {r['token']}"}).json()["email"]
         == "pupil@x.co"
     )
+
+
+def test_change_balance(client, settings, monkeypatch, make_user, db):
+    from datetime import UTC, datetime, timedelta
+
+    u = make_user(email="bal@x.co")
+    url = f"/api/admin/users/{u.id}/balance"
+    assert client.post(url, json={"kind": "free", "delta": 1}).status_code == 401
+    h = _admin(client, settings, monkeypatch)
+    assert (
+        client.post(
+            "/api/admin/users/99999/balance", json={"kind": "free", "delta": 1}, headers=h
+        ).status_code
+        == 404
+    )
+    assert client.post(url, json={"kind": "bogus", "delta": 1}, headers=h).status_code == 422
+
+    start_free = u.free_mocks_left
+    r = client.post(url, json={"kind": "free", "delta": 2}, headers=h).json()
+    assert r["free_mocks_left"] == start_free + 2
+    r = client.post(url, json={"kind": "free", "delta": -50}, headers=h).json()
+    assert r["free_mocks_left"] == 0  # не уходит в минус
+
+    # Сгоревший платный остаток не воскрешается, начисление открывает новый срок
+    u.paid_mocks_left = 3
+    u.paid_mocks_expire_at = datetime.now(UTC) - timedelta(days=1)
+    db.commit()
+    r = client.post(url, json={"kind": "paid", "delta": 1}, headers=h).json()
+    assert r["paid_mocks_left"] == 1
+    db.refresh(u)
+    assert u.paid_mocks_expire_at.replace(tzinfo=UTC) > datetime.now(UTC) + timedelta(days=89)
+    r = client.post(url, json={"kind": "paid", "delta": -1}, headers=h).json()
+    assert r["paid_mocks_left"] == 0
+    listed = client.get("/api/admin/users", params={"q": "bal@"}, headers=h).json()[0]
+    assert (listed["free_mocks_left"], listed["paid_mocks_left"]) == (0, 0)

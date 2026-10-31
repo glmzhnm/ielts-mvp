@@ -30,6 +30,21 @@ export default function AdminUsers() {
     return () => clearTimeout(tm);
   }, [q]);
 
+  const [busy, setBusy] = useState<number | null>(null);
+  async function changeBalance(u: U, kind: "free" | "paid", delta: number) {
+    if (delta < 0 && !window.confirm(t("admin.balanceRemoveConfirm", { user: u.label }))) return;
+    setBusy(u.id);
+    try {
+      const b = await adminApi<Pick<U, "free_mocks_left" | "paid_mocks_left">>(`/api/admin/users/${u.id}/balance`, {
+        method: "POST",
+        body: { kind, delta },
+      });
+      setRows((rs) => rs?.map((r) => (r.id === u.id ? { ...r, ...b } : r)) ?? rs);
+    } finally {
+      setBusy(null);
+    }
+  }
+
   return (
     <div className="rise">
       <PageTitle title={t("admin.nav.users")}>
@@ -75,8 +90,33 @@ export default function AdminUsers() {
                   </td>
                   <td className="whitespace-nowrap text-ink-2">{fmtShort(u.created_at)}</td>
                   <td className="tabular-nums">{u.mocks}</td>
-                  <td className="tabular-nums">
-                    {u.free_mocks_left} / {u.paid_mocks_left}
+                  <td>
+                    <div className="flex items-center gap-3 whitespace-nowrap">
+                      {(["free", "paid"] as const).map((kind) => {
+                        const n = kind === "free" ? u.free_mocks_left : u.paid_mocks_left;
+                        return (
+                          <span key={kind} className="inline-flex items-center gap-1" title={t(`admin.balance.${kind}`)}>
+                            <button
+                              onClick={() => changeBalance(u, kind, -1)}
+                              disabled={busy === u.id || n === 0}
+                              className="btn btn-secondary btn-sm px-2"
+                              aria-label={t("admin.balanceRemove")}
+                            >
+                              −
+                            </button>
+                            <span className="min-w-6 text-center tabular-nums">{n}</span>
+                            <button
+                              onClick={() => changeBalance(u, kind, 1)}
+                              disabled={busy === u.id}
+                              className="btn btn-secondary btn-sm px-2"
+                              aria-label={t("admin.balanceAdd")}
+                            >
+                              +
+                            </button>
+                          </span>
+                        );
+                      })}
+                    </div>
                   </td>
                   <td>
                     <div className="flex justify-end">
