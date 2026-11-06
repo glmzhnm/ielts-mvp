@@ -10,6 +10,7 @@ import { RequireAuth } from "@/components/RequireAuth";
 import { Container } from "@/components/Container";
 import { Icon } from "@/components/Icon";
 import { PageHeader } from "@/components/ui";
+import { SellerContact } from "@/components/SellerContact";
 
 type Pkg = {
   code: string;
@@ -188,6 +189,8 @@ function Buy() {
           <p className="mt-2 whitespace-pre-line leading-relaxed text-ink-2">{order.instructions}</p>
         </div>
       )}
+
+      {order?.mode !== "redirect" && <SellerContact />}
 
       {order?.mode === "redirect" && <p className="text-center text-ink-2">{t("buy.redirecting")}</p>}
       {error && <p className="notice notice-error">{error}</p>}
