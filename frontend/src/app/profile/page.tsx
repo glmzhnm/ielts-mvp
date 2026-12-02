@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { t, type MessageKey, intlLocale } from "@/i18n";
+import { t, type MessageKey } from "@/i18n";
+import { formatDayMonth } from "@/lib/format";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { RequireAuth } from "@/components/RequireAuth";
@@ -119,7 +120,7 @@ function Profile() {
                     {Number(r.overall).toFixed(1)}
                   </span>
                   <div className="min-w-0">
-                    <p className="text-sm font-semibold">{new Date(r.exam_date).toLocaleDateString(intlLocale(), { day: "numeric", month: "long", year: "numeric" })}</p>
+                    <p className="text-sm font-semibold">{formatDayMonth(r.exam_date, { year: true })}</p>
                     {CRIT.some((k) => r[k] != null) && (
                       <p className="text-xs text-ink-3">{CRIT.map((k) => r[k] ?? "—").join(" · ")}</p>
                     )}

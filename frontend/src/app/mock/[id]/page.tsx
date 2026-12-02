@@ -4,17 +4,17 @@
 // (VAD или «Закончил») -> загрузка -> следующий шаг. Текст вопросов не показываем — как на реальном экзамене.
 
 import Link from "next/link";
-import { useParams } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { t } from "@/i18n";
-import { api, apiUpload } from "@/lib/api";
+import { api, apiUpload, ApiError } from "@/lib/api";
 import { Mic, Recording, type MicSupport, type RecordingResult } from "@/lib/recorder";
 import { Speaker, type SpeechItem } from "@/lib/speaker";
 import { LevelMeter } from "@/components/LevelMeter";
 import { MicUnavailable } from "@/components/MicUnavailable";
 import { RequireAuth } from "@/components/RequireAuth";
 import { Icon } from "@/components/Icon";
-import { Wave } from "@/components/ui";
+import { StateCard, Wave } from "@/components/ui";
 import { Container } from "@/components/Container";
 
 type Rec = { max_sec: number; silence_sec: number; no_speech_sec: number; prep_sec?: number };
@@ -40,6 +40,9 @@ type Phase = "ready" | "examiner" | "prep" | "answer" | "thinking" | "upload_err
 const fmt = (s: number) => `${Math.floor(s / 60)}:${String(Math.floor(s % 60)).padStart(2, "0")}`;
 
 function Exam({ id }: { id: string }) {
+  const router = useRouter();
+  // Мок проверяем заранее: неверная/чужая ссылка — «не нашлось», законченный — сразу к отчёту
+  const [access, setAccess] = useState<"loading" | "ok" | "missing" | "error">("loading");
   const [phase, setPhase] = useState<Phase>("ready");
   const [step, setStep] = useState<Step | null>(null);
   const [micState, setMicState] = useState<MicSupport>("ok");
@@ -84,6 +87,12 @@ function Exam({ id }: { id: string }) {
     };
   }, []);
 
+  useEffect(() => {
+    api<{ status: string }>(`/api/mocks/${id}/report`)
+      .then((r) => (r.status === "in_progress" ? setAccess("ok") : router.replace(`/report/${id}`)))
+      .catch((e) => setAccess(e instanceof ApiError && e.status === 404 ? "missing" : "error"));
+  }, [id, router]);
+
   // Таймер ответа
   useEffect(() => {
     if (phase !== "answer") return;
@@ -103,8 +112,13 @@ function Exam({ id }: { id: string }) {
         .catch(() => {});
       return;
     }
-    const s = await api<StateResp>(`/api/mocks/${id}/state`);
-    void runStep(s.step);
+    try {
+      const s = await api<StateResp>(`/api/mocks/${id}/state`);
+      void runStep(s.step);
+    } catch {
+      mic.current.close();
+      setAccess("error");
+    }
   }
 
   async function runStep(st: Step) {
@@ -215,6 +229,13 @@ function Exam({ id }: { id: string }) {
   // На lg карточка Part 2 слева, экзаменатор/запись справа; остальные шаги — по центру
   const cueVisible = p?.type === "cue_card" && ["prep", "answer", "examiner"].includes(phase);
 
+  if (access === "missing" || access === "error")
+    return (
+      <StateCard kind={access} onRetry={access === "error" ? () => window.location.reload() : undefined}>
+        <Link href="/dashboard" className="btn btn-secondary">{t("exam.toDashboard")}</Link>
+      </StateCard>
+    );
+
   return (
     <Container as="main" className="flex flex-1 flex-col py-6">
       {/* Шаги экзамена: Part 1 · Part 2 · Part 3 */}
@@ -281,7 +302,7 @@ function Exam({ id }: { id: string }) {
             ))}
           </ul>
           <div className="px-6 pb-6 sm:px-8 sm:pb-8">
-            <button onClick={start} className="btn btn-primary btn-lg w-full">
+            <button onClick={start} disabled={access !== "ok"} className="btn btn-primary btn-lg w-full">
               <Icon name="mic" />
               {t("exam.start")}
             </button>

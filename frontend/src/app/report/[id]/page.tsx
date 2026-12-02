@@ -4,11 +4,11 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { t, type MessageKey } from "@/i18n";
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import { RequireAuth } from "@/components/RequireAuth";
 import { ShareButton } from "@/components/ShareButton";
 import { BandBar, Icon } from "@/components/Icon";
-import { Radar, Spinner, bandLabel } from "@/components/ui";
+import { Radar, Spinner, StateCard, bandLabel } from "@/components/ui";
 import { Container } from "@/components/Container";
 import { formatUntil } from "@/lib/format";
 import { topicTitle } from "@/components/VocabUi";
@@ -104,6 +104,9 @@ function UpgradeOffer() {
 
 function ReportView({ id }: { id: string }) {
   const [data, setData] = useState<Resp | null>(null);
+  // missing — такого мока нет или он чужой; failures — сколько раз подряд не ответил бэкенд
+  const [missing, setMissing] = useState(false);
+  const [failures, setFailures] = useState(0);
 
   // Пока идёт оценка — опрашиваем бэкенд каждые 3 секунды
   useEffect(() => {
@@ -114,9 +117,13 @@ function ReportView({ id }: { id: string }) {
         const r = await api<Resp>(`/api/mocks/${id}/report`);
         if (stop) return;
         setData(r);
+        setFailures(0);
         if (r.status === "submitted" || r.status === "scoring") timer = setTimeout(load, 3000);
-      } catch {
-        if (!stop) timer = setTimeout(load, 5000);
+      } catch (e) {
+        if (stop) return;
+        if (e instanceof ApiError && e.status === 404) return setMissing(true);
+        setFailures((n) => n + 1);
+        timer = setTimeout(load, 5000);
       }
     };
     void load();
@@ -126,7 +133,19 @@ function ReportView({ id }: { id: string }) {
     };
   }, [id]);
 
-  if (!data) return <Centered>{t("common.loading")}</Centered>;
+  if (missing)
+    return (
+      <StateCard kind="missing">
+        <Link href="/dashboard" className="btn btn-secondary">{t("report.toDashboard")}</Link>
+      </StateCard>
+    );
+  if (!data && failures >= 2) return <StateCard kind="error" onRetry={() => window.location.reload()} />;
+  if (!data)
+    return (
+      <Centered>
+        <Spinner className="mx-auto h-10 w-10" />
+      </Centered>
+    );
   if (data.status === "in_progress")
     return (
       <Centered>

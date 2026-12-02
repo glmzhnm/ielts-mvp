@@ -113,7 +113,7 @@ function Page() {
       </Container>
     );
   }
-  if (test === "locked" || test === "missing") return <TestUnavailable locked={test === "locked"} />;
+  if (test === "locked" || test === "missing" || test === "error") return <TestUnavailable reason={test} />;
   const n = Number(partParam);
   const part = n >= 1 && n <= test.parts.length ? n : null;
   return <ReadingTest key={part ?? "full"} test={test} part={part} />;

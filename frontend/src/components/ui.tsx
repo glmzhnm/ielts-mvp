@@ -1,5 +1,7 @@
 /** Общие визуальные элементы: волна голоса, радар критериев, график прогресса, спиннер, подписи бэндов. */
 import { t } from "@/i18n";
+import { Icon } from "@/components/Icon";
+import { Container } from "@/components/Container";
 
 /** Анимированная волна голоса (столбики). */
 export function Wave({ bars = 18, className = "h-10", color = "currentColor", active = true }: { bars?: number; className?: string; color?: string; active?: boolean }) {
@@ -124,3 +126,33 @@ export function Initials({ name, className = "h-14 w-14 text-lg" }: { name: stri
 }
 
 export const loadingLabel = () => t("common.loading");
+
+/** Состояние страницы вместо контента: «не нашлось» или «не загрузилось» — с иконкой, текстом и кнопками. */
+export function StateCard({ kind, onRetry, children }: { kind: "missing" | "error"; onRetry?: () => void; children?: React.ReactNode }) {
+  return (
+    <Container as="main" className="max-w-xl py-12 sm:py-16">
+      <div className="card rise flex flex-col items-center gap-3 p-8 text-center">
+        <span className={`flex h-14 w-14 items-center justify-center rounded-2xl ${kind === "missing" ? "bg-paper text-ink-3" : "bg-coral-soft text-coral"}`}>
+          <Icon name={kind === "missing" ? "eyeOff" : "alert"} className="h-7 w-7" />
+        </span>
+        {kind === "missing" ? (
+          <>
+            <h1 className="mt-2 text-xl font-extrabold">{t("state.notFoundTitle")}</h1>
+            <p className="text-sm leading-relaxed text-ink-2">{t("state.notFoundText")}</p>
+          </>
+        ) : (
+          <p className="mt-2 leading-relaxed text-ink-2">{t("state.loadError")}</p>
+        )}
+        <div className="mt-3 flex flex-wrap justify-center gap-2">
+          {onRetry && (
+            <button onClick={onRetry} className="btn btn-primary">
+              <Icon name="repeat" className="h-4 w-4" />
+              {t("common.retry")}
+            </button>
+          )}
+          {children}
+        </div>
+      </div>
+    </Container>
+  );
+}

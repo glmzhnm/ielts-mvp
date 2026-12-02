@@ -9,6 +9,7 @@ import { api, ApiError } from "@/lib/api";
 import { clock, isAnswered, loadDraft, saveDraft, type Answers, type Part } from "@/lib/practice";
 import { Container } from "@/components/Container";
 import { Icon } from "@/components/Icon";
+import { StateCard } from "@/components/ui";
 
 /** Шапка теста: части, таймер, «Сдать». Общая для Reading и Listening. */
 export function TestBar({
@@ -105,32 +106,43 @@ export function useAttempt(kind: "reading" | "listening", code: string, part: nu
   return { answers, setAnswer, unanswered, submit, submitting };
 }
 
-/** Загрузка теста: null — грузится, "locked" — нужен платный доступ, "missing" — нет такого. */
+/** Загрузка теста: null — грузится, "locked" — нужен платный доступ, "missing" — нет такого, "error" — не загрузился. */
 export function useTest<T>(kind: string, code: string) {
-  const [test, setTest] = useState<T | null | "locked" | "missing">(null);
+  const [test, setTest] = useState<T | null | "locked" | "missing" | "error">(null);
   useEffect(() => {
     api<T>(`/api/practice/${kind}/${code}`)
       .then(setTest)
-      .catch((e) => setTest(e instanceof ApiError && e.status === 402 ? "locked" : "missing"));
+      .catch((e) =>
+        setTest(e instanceof ApiError && e.status === 402 ? "locked" : e instanceof ApiError && e.status === 404 ? "missing" : "error"),
+      );
   }, [kind, code]);
   return test;
 }
 
-export function TestUnavailable({ locked }: { locked: boolean }) {
+export function TestUnavailable({ reason }: { reason: "locked" | "missing" | "error" }) {
+  const toList = (
+    <Link href="/practice" className="btn btn-secondary">
+      {t("practice.toList")}
+    </Link>
+  );
+  if (reason !== "locked")
+    return (
+      <StateCard kind={reason} onRetry={reason === "error" ? () => window.location.reload() : undefined}>
+        {toList}
+      </StateCard>
+    );
   return (
-    <Container as="main" className="max-w-xl py-12">
-      <div className="card flex flex-col items-center gap-4 p-8 text-center">
-        <Icon name={locked ? "lock" : "alert"} className="h-8 w-8 text-ink-3" />
-        {locked && <p className="text-ink-2">{t("practice.locked")}</p>}
-        <div className="flex gap-2">
-          {locked && (
-            <Link href="/buy" className="btn btn-primary">
-              {t("dash.tilesBuy")}
-            </Link>
-          )}
-          <Link href="/practice" className="btn btn-secondary">
-            {t("practice.toList")}
+    <Container as="main" className="max-w-xl py-12 sm:py-16">
+      <div className="card rise flex flex-col items-center gap-3 p-8 text-center">
+        <span className="flex h-14 w-14 items-center justify-center rounded-2xl bg-sun-soft text-[#a26b00]">
+          <Icon name="lock" className="h-7 w-7" />
+        </span>
+        <p className="mt-2 leading-relaxed text-ink-2">{t("practice.locked")}</p>
+        <div className="mt-3 flex flex-wrap justify-center gap-2">
+          <Link href="/buy" className="btn btn-primary">
+            {t("dash.tilesBuy")}
           </Link>
+          {toList}
         </div>
       </div>
     </Container>

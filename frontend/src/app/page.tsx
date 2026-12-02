@@ -44,6 +44,12 @@ export default function Landing() {
     [2, "landing.part2", "landing.part2time"],
     [3, "landing.part3", "landing.part3time"],
   ];
+  const practiceHref = user ? "/practice" : "/login?mode=register&next=/practice";
+  const more: [IconName, string, string, string][] = [
+    ["book", "Reading", t("landing.moreReading"), "bg-violet-soft text-violet"],
+    ["headphones", "Listening", t("landing.moreListening"), "bg-mint-soft text-mint"],
+    ["message", t("nav.vocab"), t("landing.moreVocab"), "bg-brand-soft text-brand"],
+  ];
   const faq: [MessageKey, MessageKey][] = [
     ["landing.q1", "landing.a1"],
     ["landing.q2", "landing.a2"],
@@ -243,6 +249,37 @@ export default function Landing() {
             </li>
           ))}
         </ol>
+      </section>
+
+      {/* ---------- Бесплатная практика: Reading, Listening, словарь ---------- */}
+      <section className="border-y border-line/70 bg-surface/60 py-24">
+        <div className="mx-auto w-full max-w-7xl px-6 lg:px-10">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <p className="eyebrow">{t("landing.moreEyebrow")}</p>
+              <h2 className="mt-2 text-3xl font-extrabold sm:text-4xl">{t("landing.moreTitle")}</h2>
+              <p className="mt-3 text-ink-2">{t("landing.moreText")}</p>
+            </div>
+            <Link href={practiceHref} className="btn btn-secondary">
+              {t("landing.moreCta")}
+              <Icon name="arrow" className="h-4 w-4" />
+            </Link>
+          </div>
+          <div className="mt-10 grid gap-5 md:grid-cols-3">
+            {more.map(([icon, title, text, tone]) => (
+              <Link key={title} href={practiceHref} className="card card-hover flex flex-col p-6">
+                <div className="flex items-center justify-between">
+                  <span className={`flex h-12 w-12 items-center justify-center rounded-2xl ${tone}`}>
+                    <Icon name={icon} />
+                  </span>
+                  <span className="chip bg-mint-soft text-mint">{t("landing.freeBadge")}</span>
+                </div>
+                <p className="font-display mt-5 text-lg font-bold">{title}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink-2">{text}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
       </section>
 
       {/* ---------- FAQ ---------- */}

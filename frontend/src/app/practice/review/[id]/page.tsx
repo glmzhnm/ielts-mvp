@@ -4,12 +4,12 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { t } from "@/i18n";
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import { firstNumber, localTitle, type Kind, type Part } from "@/lib/practice";
 import { RequireAuth } from "@/components/RequireAuth";
 import { Container } from "@/components/Container";
 import { Icon } from "@/components/Icon";
-import { Spinner } from "@/components/ui";
+import { Spinner, StateCard } from "@/components/ui";
 import { PracticeQuestions } from "@/components/PracticeQuestions";
 
 type Review = {
@@ -112,18 +112,20 @@ function SourceText({ r, part }: { r: Review; part: Part }) {
 
 function ReviewView({ id }: { id: string }) {
   const [r, setR] = useState<Review | null>(null);
-  const [failed, setFailed] = useState(false);
+  const [failed, setFailed] = useState<"missing" | "error" | null>(null);
   useEffect(() => {
-    api<Review>(`/api/practice/attempts/${id}`).then(setR).catch(() => setFailed(true));
+    api<Review>(`/api/practice/attempts/${id}`)
+      .then(setR)
+      .catch((e) => setFailed(e instanceof ApiError && e.status === 404 ? "missing" : "error"));
   }, [id]);
 
   if (failed) {
     return (
-      <Container as="main" className="py-12 text-center">
+      <StateCard kind={failed} onRetry={failed === "error" ? () => window.location.reload() : undefined}>
         <Link href="/practice" className="btn btn-secondary">
           {t("practice.toList")}
         </Link>
-      </Container>
+      </StateCard>
     );
   }
   if (!r) {

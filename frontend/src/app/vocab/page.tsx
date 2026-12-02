@@ -6,7 +6,30 @@ import { t } from "@/i18n";
 import { api } from "@/lib/api";
 import { RequireAuth } from "@/components/RequireAuth";
 import { Container } from "@/components/Container";
-import { Icon } from "@/components/Icon";
+import { Icon, type IconName } from "@/components/Icon";
+
+/** Иконка и цвет у каждой темы — чтобы сетка тем читалась с первого взгляда. */
+const TOPIC_ICONS: Record<string, IconName> = {
+  education: "cap",
+  work: "briefcase",
+  technology: "monitor",
+  environment: "leaf",
+  travel: "plane",
+  home_city: "home",
+  health: "heart",
+  people: "users",
+  culture: "film",
+  shopping: "wallet",
+  experiences: "smile",
+  phrases: "message",
+};
+const TOPIC_TONES = [
+  "bg-brand-soft text-brand",
+  "bg-sun-soft text-[#a26b00]",
+  "bg-mint-soft text-mint",
+  "bg-violet-soft text-violet",
+  "bg-coral-soft text-coral",
+];
 import { PageHeader } from "@/components/ui";
 import { topicTitle, type VocabTopic } from "@/components/VocabUi";
 
@@ -65,8 +88,8 @@ function Vocab() {
               style={{ animationDelay: `${Math.min(i, 8) * 0.04}s` }}
             >
               <div className="flex items-start justify-between gap-3">
-                <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand">
-                  <Icon name={tp.code === "phrases" ? "message" : "book"} />
+                <span className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl ${TOPIC_TONES[i % TOPIC_TONES.length]}`}>
+                  <Icon name={TOPIC_ICONS[tp.code] ?? "book"} />
                 </span>
                 <span className="text-xs text-ink-3">{t("vocab.wordsCount", { n: tp.words })}</span>
               </div>

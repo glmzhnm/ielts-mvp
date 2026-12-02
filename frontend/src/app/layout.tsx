@@ -4,7 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import { getRequestLocale, getT } from "@/i18n/server";
 import { AuthProvider } from "@/lib/auth";
-import { Header } from "@/components/Header";
+import { BottomNav, Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LocaleProvider } from "@/components/LocaleProvider";
 
@@ -32,6 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
             <Header />
             {children}
             <Footer />
+            <BottomNav />
           </AuthProvider>
         </LocaleProvider>
       </body>

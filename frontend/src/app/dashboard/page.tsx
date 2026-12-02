@@ -3,22 +3,34 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { t, type MessageKey, intlLocale } from "@/i18n";
+import { t, type MessageKey } from "@/i18n";
 import { api, ApiError } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { formatDate } from "@/lib/format";
+import { formatDate, formatDayMonth } from "@/lib/format";
 import { RequireAuth } from "@/components/RequireAuth";
 import { Container } from "@/components/Container";
 import { Icon, type IconName } from "@/components/Icon";
 import { Trend, Wave, bandLabel, bandTone } from "@/components/ui";
 
 type MockRow = { id: string; status: string; started_at: string; overall: number | null };
+type Best = { correct: number; total: number; band: number | null } | null;
+type PracticeTest = { best: Best; parts: { best: Best }[] };
+type PracticeOverview = Record<"reading" | "listening", PracticeTest[]>;
+type VocabStats = { due: number; added: number; learned: number };
+
+/** Лучший балл за полный тест вида; partsOnly — проходил только отдельные части. */
+function bestOf(tests: PracticeTest[] | undefined): { band: number | null; partsOnly: boolean } {
+  const bands = (tests ?? []).map((x) => x.best?.band).filter((b): b is number => b != null);
+  const anyPart = (tests ?? []).some((x) => x.parts.some((pt) => pt.best));
+  return { band: bands.length ? Math.max(...bands) : null, partsOnly: !bands.length && anyPart };
+}
 
 function Dashboard() {
   const { user } = useAuth();
   const router = useRouter();
   const [mocks, setMocks] = useState<MockRow[] | null>(null);
-  const [vocabDue, setVocabDue] = useState(0);
+  const [vocab, setVocab] = useState<VocabStats | null>(null);
+  const [practice, setPractice] = useState<PracticeOverview | null>(null);
   const [error, setError] = useState("");
   const [starting, setStarting] = useState(false);
   // Номер дня — для «Совета дня» (ленивая инициализация: читаем время один раз)
@@ -26,7 +38,8 @@ function Dashboard() {
 
   useEffect(() => {
     api<MockRow[]>("/api/mocks").then(setMocks).catch(() => setMocks([]));
-    api<{ due: number }>("/api/vocab").then((r) => setVocabDue(r.due)).catch(() => {});
+    api<VocabStats>("/api/vocab").then(setVocab).catch(() => {});
+    api<PracticeOverview>("/api/practice").then(setPractice).catch(() => {});
   }, []);
 
   if (!user) return null;
@@ -54,44 +67,7 @@ function Dashboard() {
   // «Совет дня» меняется раз в сутки
   const tips: MessageKey[] = ["dash.tip1", "dash.tip2", "dash.tip3", "dash.tip4", "dash.tip5", "dash.tip6"];
   const tip = tips[day % tips.length];
-  const tiles: [string, IconName, string, string, string][] = [
-    ["/practice", "headphones", t("dash.tilesPractice"), t("dash.tilesPracticeHint"), "bg-violet-soft text-violet"],
-    [
-      vocabDue > 0 ? "/vocab/review" : "/vocab",
-      "book",
-      t("dash.tilesVocab"),
-      vocabDue > 0 ? t("dash.tilesVocabDue", { n: vocabDue }) : t("dash.tilesVocabHint"),
-      "bg-brand-soft text-brand",
-    ],
-    ["/mic-test", "mic", t("dash.tilesMic"), t("dash.tilesMicHint"), "bg-mint-soft text-mint"],
-    ["/profile", "target", t("dash.tilesProfile"), t("dash.tilesProfileHint"), "bg-coral-soft text-coral"],
-    ["/buy", "cart", t("dash.tilesBuy"), t("dash.tilesBuyHint"), "bg-sun-soft text-[#a26b00]"],
-  ];
-  const today = new Date().toLocaleDateString(intlLocale(), { weekday: "long", day: "numeric", month: "long" });
-
-  // Кнопки-ссылки: на lg — компактные «пилюли» справа от приветствия, на мобильных — карточки под главной карточкой
-  const tileLinks = (compact: boolean) =>
-    tiles.map(([href, icon, title, hint, tone]) =>
-      compact ? (
-        <Link key={href} href={href} title={hint} className="card card-hover flex items-center gap-2.5 py-2 pl-2 pr-4 text-sm font-semibold">
-          <span className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-xl ${tone}`}>
-            <Icon name={icon} className="h-4 w-4" />
-          </span>
-          {title}
-        </Link>
-      ) : (
-        <Link key={href} href={href} className="card card-hover flex items-center gap-4 p-4">
-          <span className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${tone}`}>
-            <Icon name={icon} />
-          </span>
-          <span className="min-w-0 flex-1">
-            <span className="block text-sm font-bold">{title}</span>
-            <span className="block text-xs leading-snug text-ink-3">{hint}</span>
-          </span>
-          <Icon name="chevron" className="h-4 w-4 text-ink-3" />
-        </Link>
-      ),
-    );
+  const today = formatDayMonth(new Date(), { weekday: true });
 
   return (
     <Container as="main" className="space-y-6 py-6 lg:py-8">
@@ -101,11 +77,10 @@ function Dashboard() {
           <h1 className="mt-1.5 text-3xl font-extrabold">{user.name ? t("dash.hello", { name: user.name }) : t("dash.helloAnon")}</h1>
           <p className="mt-1 text-ink-2">{t("dash.subtitle")}</p>
         </div>
-        <nav className="hidden gap-2 lg:flex">{tileLinks(true)}</nav>
       </div>
 
       {/* lg: [синяя карточка | прогресс | мои экзамены (2 ряда)] / [совет дня на 2 колонки] */}
-      <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr_1.2fr] lg:grid-rows-[auto_1fr]">
+      <div className="grid gap-5 lg:grid-cols-[1.15fr_1fr_1.2fr] lg:grid-rows-[auto_auto_1fr]">
         {/* Главная карточка: сколько моков и кнопка старта */}
         <section className="gradient-brand rise relative overflow-hidden rounded-[1.75rem] p-6" style={{ animationDelay: "0.05s" }}>
           <Wave className="pointer-events-none absolute -bottom-2 right-0 h-20 opacity-20" bars={26} color="#fff" />
@@ -140,6 +115,11 @@ function Dashboard() {
                 </Link>
               </div>
             )}
+            {error && <p className="mt-3 rounded-xl bg-white/15 px-3 py-2 text-sm">{error}</p>}
+            <Link href="/mic-test" className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-white/80 hover:text-white">
+              <Icon name="mic" className="h-4 w-4" />
+              {t("dash.tilesMic")}
+            </Link>
           </div>
         </section>
 
@@ -177,11 +157,12 @@ function Dashboard() {
           </div>
         </section>
 
-        {/* Кнопки на мобильных и планшетах */}
-        <section className="grid gap-3 sm:grid-cols-2 lg:hidden">{tileLinks(false)}</section>
+
+        <PracticeCard data={practice} />
+        <VocabCard data={vocab} />
 
         {/* Мои экзамены: на lg — правая колонка на оба ряда, длинный список прокручивается внутри */}
-        <section className="rise flex min-h-0 flex-col lg:row-span-2" style={{ animationDelay: "0.15s" }}>
+        <section className="rise flex min-h-0 flex-col lg:col-start-3 lg:row-span-2 lg:row-start-1" style={{ animationDelay: "0.15s" }}>
           <h2 className="mb-3 text-lg font-bold">{t("dash.history")}</h2>
           {mocks === null && (
             <div className="card space-y-3 p-4">
@@ -196,10 +177,15 @@ function Dashboard() {
                 <Icon name="calendar" className="h-6 w-6" />
               </span>
               <p className="text-sm text-ink-2">{t("dash.historyEmpty")}</p>
+              <p className="max-w-xs text-xs leading-relaxed text-ink-3">{t("dash.historyEmptyHint")}</p>
+              <Link href="/mic-test" className="btn btn-secondary btn-sm mt-1">
+                <Icon name="mic" className="h-4 w-4" />
+                {t("dash.tilesMic")}
+              </Link>
             </div>
           )}
           {!!mocks?.length && (
-            <ul className="card divide-y divide-line overflow-hidden lg:max-h-[22rem] lg:overflow-y-auto">
+            <ul className="card divide-y divide-line overflow-hidden lg:max-h-[30rem] lg:overflow-y-auto">
               {mocks.map((m) => (
                 <li key={m.id}>
                   <Link
@@ -209,7 +195,7 @@ function Dashboard() {
                     <BandBadge band={m.overall} />
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm font-semibold">
-                        {new Date(m.started_at).toLocaleDateString(intlLocale(), { day: "numeric", month: "long" })}
+                        {formatDayMonth(m.started_at)}
                       </span>
                       <span className="block truncate text-xs text-ink-3">
                         {m.overall != null ? bandLabel(m.overall) : t(`dash.status.${m.status}` as MessageKey)}
@@ -226,8 +212,8 @@ function Dashboard() {
           )}
         </section>
 
-        {/* Совет дня: на lg — под синей карточкой и прогрессом, в одну строку */}
-        <aside className="card rise relative flex items-start gap-4 overflow-hidden p-5 lg:col-span-2" style={{ animationDelay: "0.2s" }}>
+        {/* Совет дня: на lg — нижняя строка на всю ширину */}
+        <aside className="card rise relative flex items-start gap-4 overflow-hidden p-5 lg:col-span-3" style={{ animationDelay: "0.2s" }}>
           <span className="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-sun-soft" />
           <span className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-sun text-ink">
             <Icon name="sparkles" className="h-5 w-5" />
@@ -238,8 +224,84 @@ function Dashboard() {
           </div>
         </aside>
       </div>
-      {error && <p className="notice notice-error">{error}</p>}
     </Container>
+  );
+}
+
+/** Лучший результат Reading и Listening и ссылка в практику. */
+function PracticeCard({ data }: { data: PracticeOverview | null }) {
+  const rows: [string, IconName, string, ReturnType<typeof bestOf>][] = [
+    ["Reading", "book", "bg-violet-soft text-violet", bestOf(data?.reading)],
+    ["Listening", "headphones", "bg-mint-soft text-mint", bestOf(data?.listening)],
+  ];
+  const empty = rows.every(([, , , r]) => r.band == null && !r.partsOnly);
+  return (
+    <section className="card rise flex flex-col p-6" style={{ animationDelay: "0.12s" }}>
+      <p className="eyebrow">{t("nav.practice")}</p>
+      {data === null ? (
+        <div className="mt-3 space-y-2">
+          <div className="skeleton h-12" />
+          <div className="skeleton h-12" />
+        </div>
+      ) : (
+        <ul className="mt-3 space-y-2">
+          {rows.map(([label, icon, tone, r]) => (
+            <li key={label} className="flex items-center gap-3 rounded-2xl bg-surface-2 p-2.5 ring-1 ring-line/70">
+              <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${tone}`}>
+                <Icon name={icon} className="h-4.5 w-4.5" />
+              </span>
+              <span className="flex-1 text-sm font-semibold">{label}</span>
+              {r.band != null ? (
+                <span className={`chip tabular-nums ${bandTone(r.band)}`}>{r.band.toFixed(1)}</span>
+              ) : (
+                <span className="text-xs text-ink-3">{r.partsOnly ? t("dash.practicePartOnly") : "—"}</span>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+      {empty && data !== null && <p className="mt-3 text-sm leading-relaxed text-ink-2">{t("dash.practiceEmpty")}</p>}
+      <div className="min-h-4 flex-1" />
+      <Link href="/practice" className="btn btn-secondary w-full">
+        {t("dash.practiceOpen")}
+        <Icon name="arrow" className="h-4 w-4" />
+      </Link>
+    </section>
+  );
+}
+
+/** Словарь: сколько слов ждёт повторения, сколько в колоде и выучено. */
+function VocabCard({ data }: { data: VocabStats | null }) {
+  const stats: [number, string][] = [
+    [data?.due ?? 0, t("vocab.statDue")],
+    [data?.added ?? 0, t("vocab.statAdded")],
+    [data?.learned ?? 0, t("vocab.statLearned")],
+  ];
+  return (
+    <section className="card rise flex flex-col p-6" style={{ animationDelay: "0.14s" }}>
+      <p className="eyebrow">{t("dash.tilesVocab")}</p>
+      <div className="mt-3 grid grid-cols-3 gap-2">
+        {stats.map(([n, label], i) => (
+          <div key={label} className={`rounded-2xl p-3 text-center ${i === 0 && n > 0 ? "bg-sun-soft" : "bg-surface-2 ring-1 ring-line/70"}`}>
+            <p className="font-display text-2xl font-extrabold tabular-nums">{data ? n : "·"}</p>
+            <p className="mt-0.5 text-[11px] leading-tight text-ink-3">{label}</p>
+          </div>
+        ))}
+      </div>
+      <p className="mt-3 text-sm leading-relaxed text-ink-2">{t("dash.tilesVocabHint")}</p>
+      <div className="min-h-4 flex-1" />
+      {data && data.due > 0 ? (
+        <Link href="/vocab/review" className="btn btn-primary w-full">
+          <Icon name="repeat" className="h-4 w-4" />
+          {t("vocab.reviewCta", { n: data.due })}
+        </Link>
+      ) : (
+        <Link href="/vocab" className="btn btn-secondary w-full">
+          {t("vocab.allTopics")}
+          <Icon name="arrow" className="h-4 w-4" />
+        </Link>
+      )}
+    </section>
   );
 }
 

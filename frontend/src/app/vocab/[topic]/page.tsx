@@ -4,21 +4,22 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { useEffect, useState } from "react";
 import { t } from "@/i18n";
-import { api } from "@/lib/api";
+import { api, ApiError } from "@/lib/api";
 import { RequireAuth } from "@/components/RequireAuth";
 import { Container } from "@/components/Container";
 import { Icon } from "@/components/Icon";
+import { StateCard } from "@/components/ui";
 import { LevelChip, ListenButton, topicTitle, translation, type VocabWord } from "@/components/VocabUi";
 
 type TopicResp = { code: string; title: Record<string, string>; words: VocabWord[] };
 
 function Topic({ code }: { code: string }) {
   const [data, setData] = useState<TopicResp | null>(null);
-  const [notFound, setNotFound] = useState(false);
+  const [failed, setFailed] = useState<"missing" | "error" | null>(null);
   const [due, setDue] = useState<number | null>(null);
 
   useEffect(() => {
-    api<TopicResp>(`/api/vocab/topics/${code}`).then(setData).catch(() => setNotFound(true));
+    api<TopicResp>(`/api/vocab/topics/${code}`).then(setData).catch((e) => setFailed(e instanceof ApiError && e.status === 404 ? "missing" : "error"));
   }, [code]);
 
   function mark(ids: number[], added: boolean) {
@@ -40,13 +41,13 @@ function Topic({ code }: { code: string }) {
     await api(`/api/vocab/deck/${id}`, { method: "DELETE" }).catch(() => mark([id], true));
   }
 
-  if (notFound) {
+  if (failed) {
     return (
-      <Container as="main" className="py-12 text-center">
+      <StateCard kind={failed} onRetry={failed === "error" ? () => window.location.reload() : undefined}>
         <Link href="/vocab" className="btn btn-secondary">
           {t("vocab.allTopics")}
         </Link>
-      </Container>
+      </StateCard>
     );
   }
 
