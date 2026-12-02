@@ -219,6 +219,24 @@ class UserWord(Base):
     word: Mapped[VocabWord] = relationship()
 
 
+class PracticeAttempt(Base):
+    """ДОБАВЛЕНО: сданная попытка Reading/Listening (тест целиком или одна часть). Разбор пересчитывается по ключу."""
+
+    __tablename__ = "practice_attempts"
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_uuid)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    kind: Mapped[str] = mapped_column(String(20))  # reading | listening
+    test_code: Mapped[str] = mapped_column(String(50))
+    part: Mapped[int | None] = mapped_column(Integer)  # номер части с 1; None — весь тест
+    answers: Mapped[dict] = mapped_column(JSON, default=dict)  # {"1": "TRUE", "7": "honey", "24": ["B", "D"]}
+    correct: Mapped[int] = mapped_column(Integer)
+    total: Mapped[int] = mapped_column(Integer)
+    band: Mapped[float | None] = mapped_column(Float)  # только для полного теста
+    duration_sec: Mapped[int | None] = mapped_column(Integer)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
 class UsageEvent(Base):
     """ДОБАВЛЕНО: себестоимость. Одна строка на вызов платного API (токены, секунды аудио, символы)."""
 

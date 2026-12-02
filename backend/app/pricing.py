@@ -15,6 +15,7 @@ LLM_PRICES = {
 STT_PER_MIN = {"whisper-1": 0.006}
 TTS_PER_1M_CHARS = {"tts-1": 15.0, "tts-1-hd": 30.0}
 AZURE_PRON_PER_HOUR = 1.30  # распознавание + pronunciation assessment, стандартный тариф
+AZURE_TTS_PER_1M_CHARS = 16.0  # нейронные голоса, стандартный тариф
 
 
 def llm_cost(model: str, input_tokens: int, output_tokens: int) -> float:
@@ -32,3 +33,7 @@ def tts_cost(model: str, chars: int) -> float:
 
 def azure_pron_cost(seconds: float) -> float:
     return AZURE_PRON_PER_HOUR * seconds / 3600
+
+
+def azure_tts_cost(chars: int) -> float:
+    return AZURE_TTS_PER_1M_CHARS * chars / 1_000_000

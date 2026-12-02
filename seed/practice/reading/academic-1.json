@@ -1,0 +1,672 @@
+{
+ "code": "academic-1",
+ "title": {
+  "ru": "Academic Reading — тест 1",
+  "kk": "Academic Reading — 1-тест",
+  "en": "Academic Reading — Test 1"
+ },
+ "free": true,
+ "minutes": 60,
+ "parts": [
+  {
+   "title": "Passage 1",
+   "minutes": 20,
+   "passage": {
+    "title": "Bees on the rooftops",
+    "paragraphs": [
+     {
+      "label": null,
+      "text": "In the past two decades, beehives have appeared in some unexpected places: on the roofs of hotels, office towers, museums and railway stations in cities from London to Tokyo. What began as a hobby for a handful of enthusiasts has become something of a fashion, with companies installing hives to demonstrate their green credentials and restaurants serving honey produced only a few floors above the kitchen. Supporters argue that urban beekeeping helps to reverse the decline of pollinating insects; critics are less sure."
+     },
+     {
+      "label": null,
+      "text": "The idea that cities might be good for bees is not as strange as it sounds. Modern farmland is often planted with a single crop over huge areas, which means that bees have plenty of food for a few weeks and then almost none for the rest of the season. Farms are also treated with pesticides, some of which are known to harm insects. Cities, by contrast, contain an enormous variety of plants in parks, gardens, cemeteries and along roadsides, and these flower at different times of the year. As a result, honey bees kept in cities frequently produce more honey than those kept in the countryside, and urban honey often has a more complex flavour because it is made from the nectar of so many different species."
+     },
+     {
+      "label": null,
+      "text": "However, the honey bee is only one of many pollinators. In Britain alone there are around 270 species of bee, and the great majority of them are wild bees that live alone rather than in colonies. These solitary bees are often more efficient pollinators of particular plants than honey bees, but they are smaller, they travel shorter distances and they depend on flowers close to their nests. Some ecologists now worry that large numbers of hives in a small area could leave too little nectar and pollen for these wild species. A single strong colony of honey bees may contain 50,000 workers in summer, and together they can collect a remarkable quantity of food from the surrounding area."
+     },
+     {
+      "label": null,
+      "text": "There is also a risk of disease. Honey bees can carry viruses and parasites, and when hives are densely packed these can spread between colonies and possibly to wild bees that visit the same flowers. Surveys in several European cities have recorded a sharp rise in the number of hives over the last ten years, and in some central districts the density of colonies is now considerably higher than in typical farmland."
+     },
+     {
+      "label": null,
+      "text": "For these reasons, many conservation groups now suggest that anyone who wants to help bees in the city should think first about flowers rather than hives. Planting a variety of species that bloom from early spring to late autumn, leaving areas of grass uncut and avoiding chemical sprays all provide food and shelter for many kinds of insect. Simple 'bee hotels', made from bundles of hollow stems or blocks of wood with small holes drilled into them, offer nesting places for solitary bees, which in nature would use dead wood or bare ground."
+     },
+     {
+      "label": null,
+      "text": "None of this means that city beekeeping should be abandoned. Well-managed hives can be valuable for education, allowing children and adults to see the inside of a colony and learn how food is produced. Several beekeepers' associations now run training courses that cover not only how to look after bees but also how to judge whether an area already has enough hives. The message, as one experienced beekeeper puts it, is that 'the best thing you can do for bees is not always to keep them.'"
+     }
+    ]
+   },
+   "groups": [
+    {
+     "type": "tfng",
+     "instructions": "Do the following statements agree with the information given in the passage? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this.",
+     "questions": [
+      {
+       "n": 1,
+       "text": "Urban beekeeping started as an activity for a small number of people.",
+       "answer": "TRUE",
+       "explanation": "The passage says it 'began as a hobby for a handful of enthusiasts' — a handful means a small number.",
+       "evidence": "What began as a hobby for a handful of enthusiasts"
+      },
+      {
+       "n": 2,
+       "text": "Some restaurants use honey that is produced in the same building.",
+       "answer": "TRUE",
+       "explanation": "Restaurants serve honey 'produced only a few floors above the kitchen', i.e. in the same building.",
+       "evidence": "restaurants serving honey produced only a few floors above the kitchen"
+      },
+      {
+       "n": 3,
+       "text": "Bees on farmland usually have a steady supply of food throughout the season.",
+       "answer": "FALSE",
+       "explanation": "On farmland bees have food 'for a few weeks and then almost none', which is the opposite of a steady supply.",
+       "evidence": "bees have plenty of food for a few weeks and then almost none for the rest of the season"
+      },
+      {
+       "n": 4,
+       "text": "Honey from cities is generally more expensive than honey from the countryside.",
+       "answer": "NOT GIVEN",
+       "explanation": "The passage compares the amount and the flavour of city honey, but says nothing about its price.",
+       "evidence": "urban honey often has a more complex flavour"
+      },
+      {
+       "n": 5,
+       "text": "Most bee species in Britain live in large groups.",
+       "answer": "FALSE",
+       "explanation": "The great majority of British bees 'live alone rather than in colonies'.",
+       "evidence": "the great majority of them are wild bees that live alone rather than in colonies"
+      },
+      {
+       "n": 6,
+       "text": "Solitary bees can fly further from their nests than honey bees.",
+       "answer": "FALSE",
+       "explanation": "Solitary bees 'travel shorter distances' and depend on flowers close to their nests.",
+       "evidence": "they travel shorter distances and they depend on flowers close to their nests"
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "max_words": 1,
+     "instructions": "Complete the notes below. Choose ONE WORD ONLY from the passage for each answer.",
+     "title": "Urban beekeeping",
+     "lines": [
+      "## Why cities can suit honey bees",
+      "City plants flower at different times, so city bees often produce more {7}",
+      "City honey has a more complex {8}",
+      "## Concerns",
+      "Many hives may leave too little nectar and {9} for wild bees",
+      "{10} and parasites can spread between crowded colonies",
+      "## Ways to help bees",
+      "Leave some areas of {11} uncut",
+      "Avoid chemical {12}",
+      "Make 'bee hotels' from hollow stems or blocks of {13}"
+     ],
+     "questions": [
+      {
+       "n": 7,
+       "answer": [
+        "honey"
+       ],
+       "explanation": "City bees 'frequently produce more honey than those kept in the countryside'.",
+       "evidence": "honey bees kept in cities frequently produce more honey than those kept in the countryside"
+      },
+      {
+       "n": 8,
+       "answer": [
+        "flavour",
+        "flavor"
+       ],
+       "explanation": "Urban honey 'often has a more complex flavour'.",
+       "evidence": "urban honey often has a more complex flavour"
+      },
+      {
+       "n": 9,
+       "answer": [
+        "pollen"
+       ],
+       "explanation": "Ecologists worry hives 'could leave too little nectar and pollen' for wild species.",
+       "evidence": "could leave too little nectar and pollen for these wild species"
+      },
+      {
+       "n": 10,
+       "answer": [
+        "viruses"
+       ],
+       "explanation": "Honey bees 'can carry viruses and parasites' which spread between colonies.",
+       "evidence": "Honey bees can carry viruses and parasites"
+      },
+      {
+       "n": 11,
+       "answer": [
+        "grass"
+       ],
+       "explanation": "Conservation groups suggest 'leaving areas of grass uncut'.",
+       "evidence": "leaving areas of grass uncut"
+      },
+      {
+       "n": 12,
+       "answer": [
+        "sprays"
+       ],
+       "explanation": "They also suggest 'avoiding chemical sprays'.",
+       "evidence": "avoiding chemical sprays"
+      },
+      {
+       "n": 13,
+       "answer": [
+        "wood"
+       ],
+       "explanation": "Bee hotels are made from 'bundles of hollow stems or blocks of wood'.",
+       "evidence": "bundles of hollow stems or blocks of wood"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Passage 2",
+   "minutes": 20,
+   "passage": {
+    "title": "Why teenagers sleep late",
+    "paragraphs": [
+     {
+      "label": "A",
+      "text": "Parents have long complained that teenagers stay up late and are impossible to wake in the morning. For most of the twentieth century, this behaviour was blamed on laziness, poor discipline or the distractions of radio, television and, later, the internet. Over the past thirty years, however, sleep researchers have built up a very different picture. Their work suggests that the late nights of adolescence are driven, at least in part, by biology."
+     },
+     {
+      "label": "B",
+      "text": "Every human being has an internal clock, known as the circadian rhythm, which runs on a cycle of roughly twenty-four hours and controls when we feel alert and when we feel sleepy. One of the key signals in this system is melatonin, a hormone that the brain releases in the evening as light fades. During puberty, the timing of melatonin release shifts later, sometimes by as much as two hours. A teenager who could fall asleep easily at nine o'clock as a child may now lie awake until eleven or later, not because they are choosing to, but because their body is not yet ready for sleep."
+     },
+     {
+      "label": "C",
+      "text": "At the same time, the pressure to sleep builds up more slowly during the day in adolescents than in younger children. In adults and children, a chemical called adenosine gradually accumulates in the brain while we are awake, making us feel increasingly tired. Studies in sleep laboratories suggest that in teenagers this build-up takes longer, so that they can stay awake comfortably for longer in the evening. The two changes together push the whole sleep period later."
+     },
+     {
+      "label": "D",
+      "text": "The problem is that school timetables have not moved. In many countries, secondary schools begin at around eight o'clock, and pupils who live far away may need to leave home well before seven. Since most teenagers need between eight and ten hours of sleep a night, a student who cannot fall asleep before eleven is very likely to be short of sleep on school days. Many then try to catch up at weekends by sleeping until midday, which shifts their internal clock even later and makes Monday morning harder still, a pattern sometimes described as 'social jet lag'."
+     },
+     {
+      "label": "E",
+      "text": "The effects of this regular loss of sleep go well beyond tiredness. Teenagers who sleep too little tend to find it harder to concentrate, to remember what they have learned and to control their emotions. Lack of sleep has also been linked to a higher risk of accidents among young drivers, and to poorer physical health. Some researchers argue that the first lessons of the day are among the least productive of the timetable, because many pupils are present in body but not fully awake."
+     },
+     {
+      "label": "F",
+      "text": "In response, a number of schools and school districts have experimented with later start times. Where schools have moved the start of the day by forty-five minutes to an hour, studies have generally found that students sleep longer, attend more regularly and are less sleepy in class, and some have reported improvements in grades. Changing a timetable is not simple, however. Later starts can cause problems for families' work schedules, for school transport and for after-school sports and jobs. Critics also point out that if teenagers simply go to bed later, little will be gained. For this reason, experts usually recommend combining later starts with advice on evening habits, such as reducing screen use in the hour before bed, since bright light from phones and computers can delay the release of melatonin still further."
+     }
+    ]
+   },
+   "groups": [
+    {
+     "type": "matching",
+     "instructions": "The passage has six paragraphs, A–F. Choose the correct heading for each paragraph from the list of headings below.",
+     "options": [
+      {
+       "key": "i",
+       "text": "A new explanation for an old complaint"
+      },
+      {
+       "key": "ii",
+       "text": "How technology keeps teenagers awake"
+      },
+      {
+       "key": "iii",
+       "text": "A hormone that arrives later"
+      },
+      {
+       "key": "iv",
+       "text": "Consequences that go beyond feeling tired"
+      },
+      {
+       "key": "v",
+       "text": "Why adults need less sleep than teenagers"
+      },
+      {
+       "key": "vi",
+       "text": "Why evening tiredness builds up slowly"
+      },
+      {
+       "key": "vii",
+       "text": "A clash between body clocks and the school day"
+      },
+      {
+       "key": "viii",
+       "text": "The role of parents in setting bedtimes"
+      },
+      {
+       "key": "ix",
+       "text": "Experimenting with the school day"
+      }
+     ],
+     "questions": [
+      {
+       "n": 14,
+       "text": "Paragraph A",
+       "answer": "i",
+       "explanation": "Paragraph A contrasts the old view (laziness, distractions) with researchers' new, biological explanation.",
+       "evidence": "Their work suggests that the late nights of adolescence are driven, at least in part, by biology"
+      },
+      {
+       "n": 15,
+       "text": "Paragraph B",
+       "answer": "iii",
+       "explanation": "Paragraph B explains that the release of melatonin shifts later during puberty.",
+       "evidence": "During puberty, the timing of melatonin release shifts later"
+      },
+      {
+       "n": 16,
+       "text": "Paragraph C",
+       "answer": "vi",
+       "explanation": "Paragraph C is about adenosine: the pressure to sleep builds up more slowly in teenagers.",
+       "evidence": "the pressure to sleep builds up more slowly during the day in adolescents"
+      },
+      {
+       "n": 17,
+       "text": "Paragraph D",
+       "answer": "vii",
+       "explanation": "Paragraph D describes the mismatch between teenagers' late sleep and early school start times.",
+       "evidence": "The problem is that school timetables have not moved"
+      },
+      {
+       "n": 18,
+       "text": "Paragraph E",
+       "answer": "iv",
+       "explanation": "Paragraph E lists effects of sleep loss beyond tiredness: concentration, memory, accidents, health.",
+       "evidence": "The effects of this regular loss of sleep go well beyond tiredness"
+      },
+      {
+       "n": 19,
+       "text": "Paragraph F",
+       "answer": "ix",
+       "explanation": "Paragraph F describes schools trying later start times.",
+       "evidence": "a number of schools and school districts have experimented with later start times"
+      }
+     ]
+    },
+    {
+     "type": "mcq",
+     "instructions": "Choose the correct letter, A, B, C or D.",
+     "questions": [
+      {
+       "n": 20,
+       "text": "According to paragraph A, for most of the twentieth century teenagers' late nights were explained as",
+       "answer": "B",
+       "explanation": "They were 'blamed on laziness, poor discipline or the distractions' of radio and TV — character and distractions.",
+       "evidence": "this behaviour was blamed on laziness, poor discipline or the distractions of radio, television",
+       "options": [
+        {
+         "key": "A",
+         "text": "a medical condition."
+        },
+        {
+         "key": "B",
+         "text": "a result of character and distractions."
+        },
+        {
+         "key": "C",
+         "text": "an effect of pressure at school."
+        },
+        {
+         "key": "D",
+         "text": "a natural part of growing up."
+        }
+       ]
+      },
+      {
+       "n": 21,
+       "text": "What does the writer say about adenosine?",
+       "answer": "C",
+       "explanation": "Studies suggest that 'in teenagers this build-up takes longer'.",
+       "evidence": "in teenagers this build-up takes longer",
+       "options": [
+        {
+         "key": "A",
+         "text": "It is released only in the evening."
+        },
+        {
+         "key": "B",
+         "text": "It makes teenagers wake up early."
+        },
+        {
+         "key": "C",
+         "text": "It builds up more slowly in teenagers."
+        },
+        {
+         "key": "D",
+         "text": "It is produced by the circadian rhythm."
+        }
+       ]
+      },
+      {
+       "n": 22,
+       "text": "The term 'social jet lag' refers to",
+       "answer": "B",
+       "explanation": "Sleeping until midday at weekends 'shifts their internal clock even later' — that pattern is called social jet lag.",
+       "evidence": "Many then try to catch up at weekends by sleeping until midday, which shifts their internal clock even later",
+       "options": [
+        {
+         "key": "A",
+         "text": "tiredness caused by long journeys to school."
+        },
+        {
+         "key": "B",
+         "text": "the effect of sleeping late at weekends on the body clock."
+        },
+        {
+         "key": "C",
+         "text": "the difference between teenagers' and parents' bedtimes."
+        },
+        {
+         "key": "D",
+         "text": "the difficulty of leaving home before seven."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "max_words": 2,
+     "instructions": "Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer.",
+     "lines": [
+      "Students who do not get enough sleep may find it difficult to concentrate, remember things and control their {23}",
+      "Lack of sleep has been linked to more {24} among young drivers.",
+      "In schools with later start times, students tended to attend more {25}",
+      "Experts advise reducing {26} in the hour before going to bed."
+     ],
+     "questions": [
+      {
+       "n": 23,
+       "answer": [
+        "emotions"
+       ],
+       "explanation": "Teenagers who sleep too little find it harder 'to control their emotions'.",
+       "evidence": "to control their emotions"
+      },
+      {
+       "n": 24,
+       "answer": [
+        "accidents"
+       ],
+       "explanation": "Lack of sleep is linked to 'a higher risk of accidents among young drivers'.",
+       "evidence": "a higher risk of accidents among young drivers"
+      },
+      {
+       "n": 25,
+       "answer": [
+        "regularly"
+       ],
+       "explanation": "With later starts students 'attend more regularly'.",
+       "evidence": "attend more regularly"
+      },
+      {
+       "n": 26,
+       "answer": [
+        "screen use"
+       ],
+       "explanation": "Experts recommend 'reducing screen use in the hour before bed'.",
+       "evidence": "reducing screen use in the hour before bed"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Passage 3",
+   "minutes": 20,
+   "passage": {
+    "title": "Can machines be creative?",
+    "paragraphs": [
+     {
+      "label": null,
+      "text": "When a portrait created by a computer program sold at a major auction house for several hundred thousand dollars in 2018, newspapers around the world asked whether machines had finally become artists. Since then, software that writes poems, composes music and generates images from a few words of description has become available to anyone with a phone. The question of whether such systems are truly creative is no longer a matter for philosophers alone; it affects how we pay artists, how we teach children and how we think about our own abilities."
+     },
+     {
+      "label": null,
+      "text": "Much depends on what we mean by creativity. A widely used definition among psychologists holds that a creative product must be both new and valuable: an idea that is original but useless does not count, and neither does one that is useful but merely copies what already exists. By this standard, it is hard to deny that some machine-made work qualifies. Programs trained on millions of examples can combine elements in ways that no human has tried, and some of the results are genuinely useful, from new designs for engineering parts to melodies that people enjoy listening to."
+     },
+     {
+      "label": null,
+      "text": "Yet many people feel that something important is missing. A human painter chooses a subject because it matters to her; a poet writes about loss because she has experienced it. The machine, critics argue, has no experiences and no intentions. It does not know that it has made anything at all. In my view, this objection is stronger than it first appears. When we admire a work of art, we are not only responding to the object itself but also to the sense that another mind is communicating with us. A poem produced by chance, however beautiful, would leave many readers feeling cheated once they discovered its origin."
+     },
+     {
+      "label": null,
+      "text": "Defenders of machine creativity reply that we already accept creative work whose author's intentions we cannot know. We enjoy folk songs whose composers are forgotten and we are moved by ancient carvings made for purposes we can only guess at. They also point out that human creativity itself depends heavily on borrowing: every writer has learned from other writers, and every musical style grows out of earlier ones. If combining and transforming existing material is creative when a person does it, why should it not be when a machine does?"
+     },
+     {
+      "label": null,
+      "text": "This argument has some force, but I do not find it entirely convincing. The difference lies in scale and in selection. A human artist absorbs a limited number of influences over a lifetime and must decide, again and again, what to keep and what to reject; those decisions are themselves a large part of what makes the work original. Current systems, by contrast, are built from enormous collections of existing work, often gathered without the permission of the people who made it, and the choices about which results to keep are usually made by the human user. It may be more accurate to say that creativity in these cases belongs to a partnership between person and program than to the program alone."
+     },
+     {
+      "label": null,
+      "text": "Whatever the answer to the philosophical question, the practical consequences are already being felt. Some illustrators and translators report losing work to automated tools, while others say the same tools have made them faster and freed them to concentrate on the most interesting parts of a project. Schools are uncertain whether to ban such programs or to teach students how to use them well. It seems unlikely that the technology will disappear, so the more useful question may not be whether machines can be creative, but how we can make sure that human creativity continues to be valued, and paid for, in a world where imitation has become cheap."
+     }
+    ]
+   },
+   "groups": [
+    {
+     "type": "mcq",
+     "instructions": "Choose the correct letter, A, B, C or D.",
+     "questions": [
+      {
+       "n": 27,
+       "text": "The writer mentions the portrait sold at auction in order to",
+       "answer": "B",
+       "explanation": "The sale made 'newspapers around the world' ask whether machines had become artists — it introduces the debate.",
+       "evidence": "newspapers around the world asked whether machines had finally become artists",
+       "options": [
+        {
+         "key": "A",
+         "text": "show how valuable computer art has become."
+        },
+        {
+         "key": "B",
+         "text": "introduce a debate that attracted wide attention."
+        },
+        {
+         "key": "C",
+         "text": "criticise the people who bought it."
+        },
+        {
+         "key": "D",
+         "text": "explain how the program worked."
+        }
+       ]
+      },
+      {
+       "n": 28,
+       "text": "According to the definition in the second paragraph, a creative product must",
+       "answer": "C",
+       "explanation": "The definition says a creative product 'must be both new and valuable', i.e. original and useful.",
+       "evidence": "a creative product must be both new and valuable",
+       "options": [
+        {
+         "key": "A",
+         "text": "be made by a person."
+        },
+        {
+         "key": "B",
+         "text": "be completely different from all earlier work."
+        },
+        {
+         "key": "C",
+         "text": "be both original and useful."
+        },
+        {
+         "key": "D",
+         "text": "be admired by experts."
+        }
+       ]
+      },
+      {
+       "n": 29,
+       "text": "Why does the writer refer to folk songs and ancient carvings?",
+       "answer": "B",
+       "explanation": "These examples are what 'defenders of machine creativity reply' — an argument used by its supporters.",
+       "evidence": "Defenders of machine creativity reply that we already accept creative work whose author's intentions we cannot know",
+       "options": [
+        {
+         "key": "A",
+         "text": "to give examples of art made by machines"
+        },
+        {
+         "key": "B",
+         "text": "to present an argument used by supporters of machine creativity"
+        },
+        {
+         "key": "C",
+         "text": "to show that old art is more valuable than modern art"
+        },
+        {
+         "key": "D",
+         "text": "to prove that intentions are unimportant"
+        }
+       ]
+      },
+      {
+       "n": 30,
+       "text": "In the fifth paragraph, the writer suggests that with machine-made work",
+       "answer": "A",
+       "explanation": "The writer notes that the choices about which results to keep 'are usually made by the human user'.",
+       "evidence": "the choices about which results to keep are usually made by the human user",
+       "options": [
+        {
+         "key": "A",
+         "text": "the user often makes the important choices."
+        },
+        {
+         "key": "B",
+         "text": "the program understands its influences."
+        },
+        {
+         "key": "C",
+         "text": "there is no originality at all."
+        },
+        {
+         "key": "D",
+         "text": "the results are always of low quality."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "ynng",
+     "instructions": "Do the following statements agree with the views of the writer? Choose YES if the statement agrees with the views of the writer, NO if the statement contradicts the views of the writer, or NOT GIVEN if it is impossible to say what the writer thinks about this.",
+     "questions": [
+      {
+       "n": 31,
+       "text": "Whether machines can be creative is now a question of practical importance.",
+       "answer": "YES",
+       "explanation": "The writer says it is 'no longer a matter for philosophers alone' — it affects pay, teaching and how we see ourselves.",
+       "evidence": "is no longer a matter for philosophers alone"
+      },
+      {
+       "n": 32,
+       "text": "The objection that machines lack intentions is weaker than it seems.",
+       "answer": "NO",
+       "explanation": "The writer says the opposite: 'this objection is stronger than it first appears'.",
+       "evidence": "In my view, this objection is stronger than it first appears"
+      },
+      {
+       "n": 33,
+       "text": "Readers may feel disappointed to learn that a poem was not written by a person.",
+       "answer": "YES",
+       "explanation": "A poem produced by chance 'would leave many readers feeling cheated once they discovered its origin'.",
+       "evidence": "would leave many readers feeling cheated once they discovered its origin"
+      },
+      {
+       "n": 34,
+       "text": "Music made by machines is more popular with young people than music made by humans.",
+       "answer": "NOT GIVEN",
+       "explanation": "The writer mentions melodies people enjoy, but never compares their popularity with human music.",
+       "evidence": "melodies that people enjoy listening to"
+      },
+      {
+       "n": 35,
+       "text": "Schools should ban programs that produce creative work.",
+       "answer": "NOT GIVEN",
+       "explanation": "The writer only reports that schools 'are uncertain' and gives no personal opinion on a ban.",
+       "evidence": "Schools are uncertain whether to ban such programs"
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instructions": "Complete each sentence with the correct ending, A–G, below.",
+     "options": [
+      {
+       "key": "A",
+       "text": "have lost work because of automated tools."
+      },
+      {
+       "key": "B",
+       "text": "should always be named as the author."
+      },
+      {
+       "key": "C",
+       "text": "would not be considered creative by many psychologists."
+      },
+      {
+       "key": "D",
+       "text": "how human creativity can continue to be valued."
+      },
+      {
+       "key": "E",
+       "text": "can combine elements in ways no person has attempted."
+      },
+      {
+       "key": "F",
+       "text": "must repeatedly decide what to keep and what to reject."
+      },
+      {
+       "key": "G",
+       "text": "are unable to learn from other artists."
+      }
+     ],
+     "questions": [
+      {
+       "n": 36,
+       "text": "A product that is useful but simply copies existing work",
+       "answer": "C",
+       "explanation": "Under the psychologists' definition, a useful copy 'does not count' either.",
+       "evidence": "neither does one that is useful but merely copies what already exists"
+      },
+      {
+       "n": 37,
+       "text": "Programs trained on huge numbers of examples",
+       "answer": "E",
+       "explanation": "They 'can combine elements in ways that no human has tried'.",
+       "evidence": "can combine elements in ways that no human has tried"
+      },
+      {
+       "n": 38,
+       "text": "Over a lifetime, a human artist",
+       "answer": "F",
+       "explanation": "A human artist 'must decide, again and again, what to keep and what to reject'.",
+       "evidence": "must decide, again and again, what to keep and what to reject"
+      },
+      {
+       "n": 39,
+       "text": "Some illustrators and translators",
+       "answer": "A",
+       "explanation": "They 'report losing work to automated tools'.",
+       "evidence": "Some illustrators and translators report losing work to automated tools"
+      },
+      {
+       "n": 40,
+       "text": "The writer believes the more useful question is",
+       "answer": "D",
+       "explanation": "The writer suggests asking 'how we can make sure that human creativity continues to be valued'.",
+       "evidence": "how we can make sure that human creativity continues to be valued"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

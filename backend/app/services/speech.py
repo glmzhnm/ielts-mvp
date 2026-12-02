@@ -42,6 +42,33 @@ def ensure_audio(text: str, session_id: str | None = None) -> str | None:
     return key
 
 
+def voice_item(text: str, voices: dict[str, str]) -> dict:
+    """Реплика Listening голосом конкретного говорящего. voices — {"azure": "en-GB-RyanNeural", "openai": "onyx"}.
+    Azure не ответил — пробуем OpenAI, чтобы тест не ломался; без ключей — текст (озвучит браузер в dev)."""
+    from app.providers.tts import get_tts, get_voice_tts
+
+    providers = [get_voice_tts()]
+    if providers[0].name == "azure":
+        providers.append(get_tts())
+    for tts in providers:
+        if tts.name == "mock":
+            break
+        voice = voices.get(tts.name)
+        key = _cache_key(f"{tts.cache_tag}-{voice}", text)
+        try:
+            if not storage.exists(key):
+                audio = tts.synthesize(text, voice=voice)
+                if audio is None:
+                    break
+                storage.put_bytes(key, audio.data, audio.mime)
+            return {"url": storage.presigned_url(key)}
+        except Exception:  # noqa: BLE001
+            log.exception("voice TTS failed (%s)", tts.name)
+    if get_settings().is_prod:
+        raise RuntimeError("listening audio unavailable")
+    return {"url": None, "text": text}
+
+
 def speech_item(text: str, session_id: str | None = None) -> dict:
     """Элемент для фронта: ссылка на аудио, а текст — только если аудио нет (мок в dev).
 

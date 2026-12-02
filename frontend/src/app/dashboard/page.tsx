@@ -55,6 +55,7 @@ function Dashboard() {
   const tips: MessageKey[] = ["dash.tip1", "dash.tip2", "dash.tip3", "dash.tip4", "dash.tip5", "dash.tip6"];
   const tip = tips[day % tips.length];
   const tiles: [string, IconName, string, string, string][] = [
+    ["/practice", "headphones", t("dash.tilesPractice"), t("dash.tilesPracticeHint"), "bg-violet-soft text-violet"],
     [
       vocabDue > 0 ? "/vocab/review" : "/vocab",
       "book",
@@ -63,7 +64,7 @@ function Dashboard() {
       "bg-brand-soft text-brand",
     ],
     ["/mic-test", "mic", t("dash.tilesMic"), t("dash.tilesMicHint"), "bg-mint-soft text-mint"],
-    ["/profile", "target", t("dash.tilesProfile"), t("dash.tilesProfileHint"), "bg-violet-soft text-violet"],
+    ["/profile", "target", t("dash.tilesProfile"), t("dash.tilesProfileHint"), "bg-coral-soft text-coral"],
     ["/buy", "cart", t("dash.tilesBuy"), t("dash.tilesBuyHint"), "bg-sun-soft text-[#a26b00]"],
   ];
   const today = new Date().toLocaleDateString(intlLocale(), { weekday: "long", day: "numeric", month: "long" });

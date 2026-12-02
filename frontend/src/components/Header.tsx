@@ -19,7 +19,8 @@ export function Header() {
       <Container className="flex h-14 items-center justify-between">
         <Link href={user ? "/dashboard" : "/"} className="flex items-center gap-2.5">
           <Logo className="h-8 w-8" />
-          <span className="font-display text-lg font-extrabold tracking-tight">{t("app.name")}</span>
+          {/* На телефоне у вошедшего пользователя место нужно ссылкам — остаётся только значок */}
+          <span className={`font-display text-lg font-extrabold tracking-tight ${user ? "hidden sm:inline" : ""}`}>{t("app.name")}</span>
         </Link>
         {/* На экране экзамена навигация не отвлекает */}
         {!inExam && (
@@ -27,9 +28,9 @@ export function Header() {
             <LanguageSwitcher />
             {user ? (
             <div className="flex items-center gap-1 text-sm">
-              {!path.startsWith("/vocab") && (
-                <Link href="/vocab" className="btn btn-sm text-ink-2 hover:bg-surface">
-                  {t("nav.vocab")}
+              {path !== "/practice" && (
+                <Link href="/practice" className="btn btn-sm text-ink-2 hover:bg-surface">
+                  {t("nav.practice")}
                 </Link>
               )}
               {path !== "/dashboard" && (

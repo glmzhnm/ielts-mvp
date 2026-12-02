@@ -1,0 +1,973 @@
+{
+ "code": "test-1",
+ "title": {
+  "ru": "Listening — тест 1",
+  "kk": "Listening — 1-тест",
+  "en": "Listening — Test 1"
+ },
+ "free": true,
+ "minutes": 30,
+ "voices": {
+  "rec": {
+   "azure": "en-GB-SoniaNeural",
+   "openai": "nova",
+   "name": "Receptionist"
+  },
+  "man": {
+   "azure": "en-GB-RyanNeural",
+   "openai": "onyx",
+   "name": "Daniel"
+  },
+  "guide": {
+   "azure": "en-AU-WilliamNeural",
+   "openai": "echo",
+   "name": "Guide"
+  },
+  "emma": {
+   "azure": "en-GB-LibbyNeural",
+   "openai": "shimmer",
+   "name": "Emma"
+  },
+  "jack": {
+   "azure": "en-GB-ElliotNeural",
+   "openai": "fable",
+   "name": "Jack"
+  },
+  "lect": {
+   "azure": "en-AU-NatashaNeural",
+   "openai": "alloy",
+   "name": "Lecturer"
+  }
+ },
+ "parts": [
+  {
+   "title": "Part 1",
+   "context": "You will hear a man phoning a leisure centre to become a member.",
+   "script": [
+    {
+     "v": "rec",
+     "t": "Good morning, Riverside Leisure Centre, Sarah speaking. How can I help you?"
+    },
+    {
+     "v": "man",
+     "t": "Oh, hello. I'd like to join the centre, please. I've just moved to the area and a friend recommended you."
+    },
+    {
+     "v": "rec",
+     "t": "Lovely. I can fill in the membership form with you now over the phone, if that's easier."
+    },
+    {
+     "v": "man",
+     "t": "Yes, that would be great."
+    },
+    {
+     "v": "rec",
+     "t": "Right. Could I have your full name, please?"
+    },
+    {
+     "v": "man",
+     "t": "It's Daniel Kowalski."
+    },
+    {
+     "v": "rec",
+     "t": "Could you spell your surname for me?"
+    },
+    {
+     "v": "man",
+     "t": "Sure. K, O, W, A, L, S, K, I."
+    },
+    {
+     "v": "rec",
+     "t": "Thank you. And your address?"
+    },
+    {
+     "v": "man",
+     "t": "It's 42 Harbour Road. That's Harbour, H, A, R, B, O, U, R."
+    },
+    {
+     "v": "rec",
+     "t": "And the postcode?"
+    },
+    {
+     "v": "man",
+     "t": "B, S, 7, 4, Q, T."
+    },
+    {
+     "v": "rec",
+     "t": "B S 7, 4 Q T. Got it. And a contact phone number?"
+    },
+    {
+     "v": "man",
+     "t": "My mobile is 07700 900 418."
+    },
+    {
+     "v": "rec",
+     "t": "Let me read that back: 07700 900 418."
+    },
+    {
+     "v": "man",
+     "t": "That's right."
+    },
+    {
+     "v": "rec",
+     "t": "We also ask for your occupation. It helps us plan our timetable around people's working hours."
+    },
+    {
+     "v": "man",
+     "t": "Well, I trained as a teacher, but I've been working as a nurse for the last five years, so put nurse."
+    },
+    {
+     "v": "rec",
+     "t": "Nurse. Thanks. Now, we have three types of membership. Gold gives you access at any time, plus free classes, and that's forty-five pounds a month."
+    },
+    {
+     "v": "man",
+     "t": "Hmm, that's a bit more than I wanted to pay."
+    },
+    {
+     "v": "rec",
+     "t": "Standard is thirty-eight pounds a month and covers everything except classes. And then there's off-peak, which means you can come in before four in the afternoon on weekdays and any time at the weekend."
+    },
+    {
+     "v": "man",
+     "t": "I work night shifts, so I'm usually free during the day. Off-peak sounds perfect."
+    },
+    {
+     "v": "rec",
+     "t": "Great. Off-peak is normally thirty-five pounds, but this month there's a discount for new members, so you'd pay thirty-two pounds a month."
+    },
+    {
+     "v": "man",
+     "t": "Thirty-two. That's fine."
+    },
+    {
+     "v": "rec",
+     "t": "And what are you mainly interested in? We have the gym, the pool, tennis courts..."
+    },
+    {
+     "v": "man",
+     "t": "I'll probably use the gym now and then, but what I really want to do is swimming. I used to swim every day."
+    },
+    {
+     "v": "rec",
+     "t": "So swimming as your main interest. Are you thinking of joining any classes? They cost a little extra on off-peak membership."
+    },
+    {
+     "v": "man",
+     "t": "I saw there's a yoga class on Tuesdays, but I'm working that evening. Is there anything on Thursdays?"
+    },
+    {
+     "v": "rec",
+     "t": "On Thursday mornings we have Pilates at ten. That's P, I, L, A, T, E, S."
+    },
+    {
+     "v": "man",
+     "t": "Oh, I've always wanted to try Pilates. Yes, please put me down for that."
+    },
+    {
+     "v": "rec",
+     "t": "Finally, every new member has an induction session with a trainer, to show you how to use the equipment safely. They're on Saturday mornings. The eight o'clock session is already full, I'm afraid. Would half past nine suit you?"
+    },
+    {
+     "v": "man",
+     "t": "Nine thirty is fine."
+    },
+    {
+     "v": "rec",
+     "t": "Lovely. So that's Saturday at nine thirty. Please bring some photo ID with you, and we'll take your picture for your membership card."
+    },
+    {
+     "v": "man",
+     "t": "Great, thanks very much for your help."
+    }
+   ],
+   "groups": [
+    {
+     "type": "gap",
+     "max_words": 1,
+     "allow_number": true,
+     "instructions": "Complete the form below. Write ONE WORD AND/OR A NUMBER for each answer.",
+     "title": "Riverside Leisure Centre — new member form",
+     "lines": [
+      "Name: Daniel {1}",
+      "Address: 42 {2} Road",
+      "Postcode: {3}",
+      "Mobile: {4}",
+      "Occupation: {5}",
+      "Type of membership: {6}",
+      "Cost per month: £{7}",
+      "Main interest: {8}",
+      "Class on Thursday mornings: {9}",
+      "Induction session: Saturday at {10}"
+     ],
+     "questions": [
+      {
+       "n": 1,
+       "answer": [
+        "Kowalski"
+       ],
+       "explanation": "He spells his surname: K, O, W, A, L, S, K, I.",
+       "evidence": "K, O, W, A, L, S, K, I."
+      },
+      {
+       "n": 2,
+       "answer": [
+        "Harbour",
+        "Harbor"
+       ],
+       "explanation": "He spells it: Harbour, H, A, R, B, O, U, R.",
+       "evidence": "It's 42 Harbour Road."
+      },
+      {
+       "n": 3,
+       "answer": [
+        "BS7 4QT",
+        "BS74QT"
+       ],
+       "explanation": "The postcode is read out letter by letter: B, S, 7, 4, Q, T.",
+       "evidence": "B, S, 7, 4, Q, T."
+      },
+      {
+       "n": 4,
+       "answer": [
+        "07700 900 418",
+        "07700900418",
+        "07700 900418"
+       ],
+       "explanation": "The receptionist reads the number back to confirm it.",
+       "evidence": "My mobile is 07700 900 418."
+      },
+      {
+       "n": 5,
+       "answer": [
+        "nurse"
+       ],
+       "explanation": "He trained as a teacher, but works as a nurse — 'so put nurse'.",
+       "evidence": "I've been working as a nurse for the last five years, so put nurse."
+      },
+      {
+       "n": 6,
+       "answer": [
+        "off-peak",
+        "off peak",
+        "offpeak"
+       ],
+       "explanation": "Gold is too expensive; he works nights, so off-peak 'sounds perfect'.",
+       "evidence": "Off-peak sounds perfect."
+      },
+      {
+       "n": 7,
+       "answer": [
+        "32",
+        "thirty-two"
+       ],
+       "explanation": "Off-peak is normally £35, but with the new-member discount it is £32.",
+       "evidence": "you'd pay thirty-two pounds a month"
+      },
+      {
+       "n": 8,
+       "answer": [
+        "swimming"
+       ],
+       "explanation": "He'll use the gym 'now and then', but what he really wants to do is swimming.",
+       "evidence": "what I really want to do is swimming"
+      },
+      {
+       "n": 9,
+       "answer": [
+        "Pilates"
+       ],
+       "explanation": "Yoga is on Tuesdays; on Thursday mornings there is Pilates.",
+       "evidence": "On Thursday mornings we have Pilates at ten."
+      },
+      {
+       "n": 10,
+       "answer": [
+        "9.30",
+        "9:30",
+        "nine thirty",
+        "9.30 am",
+        "9:30 am",
+        "half past nine"
+       ],
+       "explanation": "The eight o'clock session is full, so he takes half past nine.",
+       "evidence": "So that's Saturday at nine thirty."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Part 2",
+   "context": "You will hear a volunteer guide talking to visitors at a botanical garden.",
+   "script": [
+    {
+     "v": "guide",
+     "t": "Good afternoon, everyone, and welcome to Westbrook Botanical Gardens. My name's Tom, and I'm one of the volunteer guides here. Before you set off to explore, I'd like to tell you a little about the gardens and what you can see today."
+    },
+    {
+     "v": "guide",
+     "t": "Many visitors assume that the gardens were once the private grounds of a big house, because of the old building near the entrance. In fact, that building was only added later. The gardens were first laid out over two hundred years ago by the town's doctors, who needed a place to grow plants for making medicines. Later on, the local university used part of the site for research, but that was much more recent."
+    },
+    {
+     "v": "guide",
+     "t": "Now, I know a lot of you have visited before, so let me tell you what's new this year. We had hoped to open a café overlooking the lake, but unfortunately the building work has been delayed until next spring. The children's play area was refurbished a couple of years ago. What we have opened this year is a new glasshouse for desert plants, including some very rare cacti, and it's already proving very popular."
+    },
+    {
+     "v": "guide",
+     "t": "A few requests. You're very welcome to walk on the grass anywhere in the gardens, and if you see fruit that has fallen from the trees in the orchard, feel free to pick it up and take it home. However, please don't feed the birds. Bread is very bad for the ducks on the lake, and the food attracts rats."
+    },
+    {
+     "v": "guide",
+     "t": "We run free guided walks every day at eleven and at two. People sometimes wait at the main gate, but the walks actually start from the visitor centre, where you can also pick up a map."
+    },
+    {
+     "v": "guide",
+     "t": "And if you're planning to see the Japanese garden, a lot of people go first thing in the morning, but it tends to be crowded with photographers then. I'd suggest going in the late afternoon, when it's quieter and the light on the water is beautiful. It's at its best after rain, too, but we can't promise you that!"
+    },
+    {
+     "v": "guide",
+     "t": "Right, let me run through the main areas on your map. Starting with the Lake Walk: this path goes all the way round the lake, and halfway along you'll find a wooden hut where you can sit quietly and watch the birds. Herons are often seen there in the early evening."
+    },
+    {
+     "v": "guide",
+     "t": "Next, the Woodland. This is the oldest part of the gardens, and along the paths you'll come across a series of sculptures made by local artists. You can follow them as a trail. We did run guided night walks in the woodland a few years ago, but we stopped them for safety reasons."
+    },
+    {
+     "v": "guide",
+     "t": "In the Herb Garden, the plants have been chosen so that you can touch and smell them. Just rub a leaf gently between your fingers. It's particularly popular with visitors who have difficulty seeing."
+    },
+    {
+     "v": "guide",
+     "t": "The Old Orchard has over sixty varieties of apple. In the autumn we hold apple-tasting events there, where you can try some of the rarer varieties that you'll never find in a supermarket."
+    },
+    {
+     "v": "guide",
+     "t": "And finally, the Main Lawn, in front of the old building. That's where you'll find tables and benches, so it's the best place to have a picnic. There used to be a reading room inside the old building, but it's now used for offices. Right, enjoy your visit."
+    }
+   ],
+   "groups": [
+    {
+     "type": "mcq",
+     "instructions": "Choose the correct letter, A, B or C.",
+     "questions": [
+      {
+       "n": 11,
+       "text": "The gardens were originally created",
+       "answer": "B",
+       "explanation": "They were laid out by the town's doctors 'to grow plants for making medicines'. The university came much later.",
+       "evidence": "who needed a place to grow plants for making medicines",
+       "options": [
+        {
+         "key": "A",
+         "text": "as the private garden of a wealthy family."
+        },
+        {
+         "key": "B",
+         "text": "as a place to grow plants for medicines."
+        },
+        {
+         "key": "C",
+         "text": "as a research centre for a university."
+        }
+       ]
+      },
+      {
+       "n": 12,
+       "text": "What is new at the gardens this year?",
+       "answer": "C",
+       "explanation": "The café is delayed and the play area was refurbished earlier; the desert glasshouse opened this year.",
+       "evidence": "What we have opened this year is a new glasshouse for desert plants",
+       "options": [
+        {
+         "key": "A",
+         "text": "a children's play area"
+        },
+        {
+         "key": "B",
+         "text": "a café with a view of the lake"
+        },
+        {
+         "key": "C",
+         "text": "a glasshouse for desert plants"
+        }
+       ]
+      },
+      {
+       "n": 13,
+       "text": "Visitors are asked not to",
+       "answer": "A",
+       "explanation": "Walking on the grass and picking up fallen fruit are allowed, but 'please don't feed the birds'.",
+       "evidence": "please don't feed the birds",
+       "options": [
+        {
+         "key": "A",
+         "text": "feed the birds."
+        },
+        {
+         "key": "B",
+         "text": "walk on the grass."
+        },
+        {
+         "key": "C",
+         "text": "pick up fallen fruit."
+        }
+       ]
+      },
+      {
+       "n": 14,
+       "text": "The free guided walks start from",
+       "answer": "B",
+       "explanation": "People wait at the main gate, but the walks 'actually start from the visitor centre'.",
+       "evidence": "the walks actually start from the visitor centre",
+       "options": [
+        {
+         "key": "A",
+         "text": "the main gate."
+        },
+        {
+         "key": "B",
+         "text": "the visitor centre."
+        },
+        {
+         "key": "C",
+         "text": "the rose garden."
+        }
+       ]
+      },
+      {
+       "n": 15,
+       "text": "The guide recommends visiting the Japanese garden",
+       "answer": "B",
+       "explanation": "Mornings are crowded; the guide suggests the late afternoon. Rain is mentioned, but can't be promised.",
+       "evidence": "I'd suggest going in the late afternoon",
+       "options": [
+        {
+         "key": "A",
+         "text": "early in the morning."
+        },
+        {
+         "key": "B",
+         "text": "in the late afternoon."
+        },
+        {
+         "key": "C",
+         "text": "after it has rained."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instructions": "What can visitors find in each area of the gardens? Choose FIVE answers from the list and write the correct letter, A–G, next to each area.",
+     "options": [
+      {
+       "key": "A",
+       "text": "a place for a picnic"
+      },
+      {
+       "key": "B",
+       "text": "a hut for watching birds"
+      },
+      {
+       "key": "C",
+       "text": "plants that visitors can touch and smell"
+      },
+      {
+       "key": "D",
+       "text": "a sculpture trail"
+      },
+      {
+       "key": "E",
+       "text": "apple-tasting events"
+      },
+      {
+       "key": "F",
+       "text": "a quiet reading room"
+      },
+      {
+       "key": "G",
+       "text": "guided night walks"
+      }
+     ],
+     "questions": [
+      {
+       "n": 16,
+       "text": "The Lake Walk",
+       "answer": "B",
+       "explanation": "Halfway round the lake there is 'a wooden hut where you can sit quietly and watch the birds'.",
+       "evidence": "a wooden hut where you can sit quietly and watch the birds"
+      },
+      {
+       "n": 17,
+       "text": "The Woodland",
+       "answer": "D",
+       "explanation": "There are sculptures by local artists that 'you can follow as a trail'. Night walks were stopped.",
+       "evidence": "You can follow them as a trail."
+      },
+      {
+       "n": 18,
+       "text": "The Herb Garden",
+       "answer": "C",
+       "explanation": "The plants 'have been chosen so that you can touch and smell them'.",
+       "evidence": "the plants have been chosen so that you can touch and smell them"
+      },
+      {
+       "n": 19,
+       "text": "The Old Orchard",
+       "answer": "E",
+       "explanation": "'In the autumn we hold apple-tasting events there.'",
+       "evidence": "In the autumn we hold apple-tasting events there"
+      },
+      {
+       "n": 20,
+       "text": "The Main Lawn",
+       "answer": "A",
+       "explanation": "It has tables and benches — 'the best place to have a picnic'. The reading room is now offices.",
+       "evidence": "it's the best place to have a picnic"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Part 3",
+   "context": "You will hear two students, Emma and Jack, discussing their presentation on food waste.",
+   "script": [
+    {
+     "v": "emma",
+     "t": "Hi, Jack. Shall we go through our presentation on food waste before we see our tutor on Friday?"
+    },
+    {
+     "v": "jack",
+     "t": "Good idea. I was just thinking, people are bound to ask why we chose this topic."
+    },
+    {
+     "v": "emma",
+     "t": "Well, our tutor did suggest a few topics, but this wasn't one of them. And I know food waste has been in the news a lot. But really it was because of my part-time job in the canteen last year. I couldn't believe how much food went in the bins at the end of every day."
+    },
+    {
+     "v": "jack",
+     "t": "Right. And then there's the method. Should we explain why we didn't do the online survey?"
+    },
+    {
+     "v": "emma",
+     "t": "Yes, briefly. We sent it out, but so few people replied that the results were useless. So in the end we weighed the waste ourselves, every day for two weeks, with the canteen's permission."
+    },
+    {
+     "v": "jack",
+     "t": "And we did talk to some of the kitchen staff, but only informally, so that's not really part of the method."
+    },
+    {
+     "v": "emma",
+     "t": "Agreed. What about the findings? What surprised you most?"
+    },
+    {
+     "v": "jack",
+     "t": "I expected the vegetarian dishes to be wasted more, but they weren't. And the busiest days didn't produce more waste either. For me the biggest surprise was the bread. Nearly a third of everything thrown away was bread."
+    },
+    {
+     "v": "emma",
+     "t": "Same for me. Now, how should we start the presentation? I thought we could open with a statistic, like the total weight of food wasted."
+    },
+    {
+     "v": "jack",
+     "t": "Everyone starts with a statistic, though. What about asking the audience a question, like 'How much food do you think this canteen throws away each week?'"
+    },
+    {
+     "v": "emma",
+     "t": "Our tutor said questions to the audience often fall flat. What about the photo I took of the bins on the last day? It's quite shocking."
+    },
+    {
+     "v": "jack",
+     "t": "Yes, let's start with the photo. People will remember that."
+    },
+    {
+     "v": "emma",
+     "t": "And in terms of weaknesses, I think the sample is fine. Two weeks of daily measurements is plenty."
+    },
+    {
+     "v": "jack",
+     "t": "I agree. And we had enough time. The real problem is that we've got nothing to compare our results with. We don't know if other universities waste more or less."
+    },
+    {
+     "v": "emma",
+     "t": "True. Let's be honest about that. Okay, let's go through the sections one by one. The introduction is quite short at the moment."
+    },
+    {
+     "v": "jack",
+     "t": "Why don't we include that quotation from the canteen manager, the one where she says she hates throwing food away? That would make it more personal."
+    },
+    {
+     "v": "emma",
+     "t": "Good idea. Then the methods section. I think it's far too long. Nobody needs every detail about the scales we used."
+    },
+    {
+     "v": "jack",
+     "t": "So let's shorten it. We could even remove it completely and just mention the method in the results."
+    },
+    {
+     "v": "emma",
+     "t": "No, the tutor said we must have a methods section. Just a shorter one. Then the results. They're just a list of numbers at the moment."
+    },
+    {
+     "v": "jack",
+     "t": "A chart would make them much clearer. A bar chart showing each type of food."
+    },
+    {
+     "v": "emma",
+     "t": "Fine. And the recommendations? I wrote most of them, so maybe you should present them?"
+    },
+    {
+     "v": "jack",
+     "t": "How about we split them? I'll present the ones for the kitchen staff and you do the ones for students."
+    },
+    {
+     "v": "emma",
+     "t": "Perfect. And the conclusion. I'm not sure whether we should end with a recommendation or a summary."
+    },
+    {
+     "v": "jack",
+     "t": "Neither am I. Let's ask the tutor on Friday what she prefers."
+    },
+    {
+     "v": "emma",
+     "t": "Okay. I'll make a note of that."
+    }
+   ],
+   "groups": [
+    {
+     "type": "mcq",
+     "instructions": "Choose the correct letter, A, B or C.",
+     "questions": [
+      {
+       "n": 21,
+       "text": "Why did the students choose food waste as their topic?",
+       "answer": "C",
+       "explanation": "The tutor didn't suggest it and it was in the news, but 'really it was because of my part-time job in the canteen'.",
+       "evidence": "But really it was because of my part-time job in the canteen last year.",
+       "options": [
+        {
+         "key": "A",
+         "text": "Their tutor suggested it."
+        },
+        {
+         "key": "B",
+         "text": "It had been in the news."
+        },
+        {
+         "key": "C",
+         "text": "Emma had seen the problem at work."
+        }
+       ]
+      },
+      {
+       "n": 22,
+       "text": "How did the students collect their main data?",
+       "answer": "B",
+       "explanation": "The survey got too few replies, staff talks were informal; they weighed the waste every day for two weeks.",
+       "evidence": "So in the end we weighed the waste ourselves, every day for two weeks",
+       "options": [
+        {
+         "key": "A",
+         "text": "by carrying out an online survey"
+        },
+        {
+         "key": "B",
+         "text": "by weighing the waste themselves"
+        },
+        {
+         "key": "C",
+         "text": "by interviewing kitchen staff"
+        }
+       ]
+      },
+      {
+       "n": 23,
+       "text": "What surprised both students most?",
+       "answer": "A",
+       "explanation": "Vegetarian dishes and busy days were not the problem: 'the biggest surprise was the bread'. Emma agrees.",
+       "evidence": "For me the biggest surprise was the bread.",
+       "options": [
+        {
+         "key": "A",
+         "text": "the amount of bread thrown away"
+        },
+        {
+         "key": "B",
+         "text": "how much vegetarian food was wasted"
+        },
+        {
+         "key": "C",
+         "text": "the waste on the busiest days"
+        }
+       ]
+      },
+      {
+       "n": 24,
+       "text": "How do they decide to start the presentation?",
+       "answer": "B",
+       "explanation": "A statistic is too common and questions 'often fall flat', so they agree to start with the photo.",
+       "evidence": "Yes, let's start with the photo.",
+       "options": [
+        {
+         "key": "A",
+         "text": "with a statistic"
+        },
+        {
+         "key": "B",
+         "text": "with a photograph"
+        },
+        {
+         "key": "C",
+         "text": "with a question to the audience"
+        }
+       ]
+      },
+      {
+       "n": 25,
+       "text": "What do they agree is the main weakness of their project?",
+       "answer": "C",
+       "explanation": "The sample and the time were fine; the problem is 'nothing to compare our results with'.",
+       "evidence": "The real problem is that we've got nothing to compare our results with.",
+       "options": [
+        {
+         "key": "A",
+         "text": "The sample was too small."
+        },
+        {
+         "key": "B",
+         "text": "They did not have enough time."
+        },
+        {
+         "key": "C",
+         "text": "They have no results from other universities."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "instructions": "What do the students decide to do about each section of the presentation? Choose FIVE answers from the list and write the correct letter, A–G, next to each section.",
+     "options": [
+      {
+       "key": "A",
+       "text": "shorten it"
+      },
+      {
+       "key": "B",
+       "text": "add a chart"
+      },
+      {
+       "key": "C",
+       "text": "ask the tutor for advice"
+      },
+      {
+       "key": "D",
+       "text": "move it earlier"
+      },
+      {
+       "key": "E",
+       "text": "include a quotation"
+      },
+      {
+       "key": "F",
+       "text": "remove it completely"
+      },
+      {
+       "key": "G",
+       "text": "divide it between both speakers"
+      }
+     ],
+     "questions": [
+      {
+       "n": 26,
+       "text": "Introduction",
+       "answer": "E",
+       "explanation": "Jack suggests including 'that quotation from the canteen manager'.",
+       "evidence": "Why don't we include that quotation from the canteen manager"
+      },
+      {
+       "n": 27,
+       "text": "Methods",
+       "answer": "A",
+       "explanation": "Removing it is rejected — the tutor requires a methods section, 'just a shorter one'.",
+       "evidence": "Just a shorter one."
+      },
+      {
+       "n": 28,
+       "text": "Results",
+       "answer": "B",
+       "explanation": "'A chart would make them much clearer.'",
+       "evidence": "A chart would make them much clearer."
+      },
+      {
+       "n": 29,
+       "text": "Recommendations",
+       "answer": "G",
+       "explanation": "Jack suggests splitting them: he presents some and Emma the others.",
+       "evidence": "How about we split them?"
+      },
+      {
+       "n": 30,
+       "text": "Conclusion",
+       "answer": "C",
+       "explanation": "Neither is sure how to end, so they will 'ask the tutor on Friday'.",
+       "evidence": "Let's ask the tutor on Friday what she prefers."
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Part 4",
+   "context": "You will hear part of a lecture about the history of the trade in natural ice.",
+   "script": [
+    {
+     "v": "lect",
+     "t": "Good morning. Today I'm going to talk about an industry that has almost completely disappeared: the international trade in natural ice. For most of the nineteenth century, ice cut from frozen lakes was shipped around the world, and for a time it was one of the most important exports of the north-eastern United States."
+    },
+    {
+     "v": "lect",
+     "t": "The trade began with a businessman from Boston called Frederic Tudor. In 1806 he sent his first cargo of ice to the Caribbean. People laughed at the idea, and in some ways they were right: much of that first cargo melted before it could be sold, and Tudor lost a great deal of money. But he was determined, and over the next few years he found ways to make the business work."
+    },
+    {
+     "v": "lect",
+     "t": "One of his challenges was that people in hot countries had never used ice and didn't know what to do with it. Tudor had to create the demand. He gave ice away to bar owners and showed them how to serve cold drinks, and soon customers expected their drinks to be cooled with ice. Only later did ice become important for preserving food."
+    },
+    {
+     "v": "lect",
+     "t": "Let's look now at how the ice was harvested. In winter, workers cut ice from frozen lakes and ponds, especially in New England. At first this was done with hand saws, which was slow and dangerous. Then, in the 1820s, a tool was invented that was pulled across the ice by horses. It cut deep grooves in a grid pattern, so that large, regular blocks could be broken off quickly."
+    },
+    {
+     "v": "lect",
+     "t": "The blocks were then stored in large wooden ice houses. Keeping the ice frozen was the key to the whole business. Several materials were tried for insulation, including straw, but the most effective turned out to be sawdust, which was cheap because it was a waste product from the timber mills."
+    },
+    {
+     "v": "lect",
+     "t": "By the 1830s the trade had become truly global. In 1833 a ship carrying ice made a four-month voyage to India, and to everyone's surprise much of the cargo arrived in good condition. The trade also had important effects at home. Cutting and storing ice gave work to farmers during the winter, when there was little to do on the land."
+    },
+    {
+     "v": "lect",
+     "t": "Ice also changed the way people ate. With ice, it became possible to transport fresh meat over long distances by rail, which meant that cities could be supplied from farms hundreds of miles away."
+    },
+    {
+     "v": "lect",
+     "t": "So why did the trade decline? There were several reasons. As cities and factories grew, pollution of the rivers and lakes meant that natural ice was often dirty and unsafe to use. At the same time, machines that could produce artificial ice were being developed. At first they were expensive, but they had one great advantage: they were far more reliable than nature."
+    },
+    {
+     "v": "lect",
+     "t": "Because, of course, the natural ice trade depended entirely on the weather. Warm winters sometimes meant that there was simply no ice to harvest, and prices would rise sharply. By the early twentieth century, the industry that Tudor had started was disappearing, and today very few people even remember that it existed."
+    }
+   ],
+   "groups": [
+    {
+     "type": "gap",
+     "max_words": 1,
+     "instructions": "Complete the notes below. Write ONE WORD ONLY for each answer.",
+     "title": "The natural ice trade",
+     "lines": [
+      "## Origins",
+      "In 1806 Frederic Tudor sent ice to the Caribbean, but much of the first cargo {31}",
+      "At first, ice was mainly used to cool {32}",
+      "## Harvesting",
+      "Ice was cut from frozen lakes and {33}",
+      "A tool pulled by {34} cut grooves in a grid pattern",
+      "The most effective insulation in ice houses was {35}",
+      "## Effects",
+      "Ice harvesting gave farmers work during the {36}",
+      "Fresh {37} could be transported long distances by rail",
+      "## Decline",
+      "Pollution of {38} and lakes made natural ice unsafe",
+      "Machines making artificial ice were more {39}",
+      "Warm {40} sometimes meant there was no ice to harvest"
+     ],
+     "questions": [
+      {
+       "n": 31,
+       "answer": [
+        "melted"
+       ],
+       "explanation": "'Much of that first cargo melted before it could be sold.'",
+       "evidence": "much of that first cargo melted before it could be sold"
+      },
+      {
+       "n": 32,
+       "answer": [
+        "drinks"
+       ],
+       "explanation": "Tudor showed bar owners how to serve cold drinks; preserving food came later.",
+       "evidence": "showed them how to serve cold drinks"
+      },
+      {
+       "n": 33,
+       "answer": [
+        "ponds"
+       ],
+       "explanation": "'Workers cut ice from frozen lakes and ponds.'",
+       "evidence": "workers cut ice from frozen lakes and ponds"
+      },
+      {
+       "n": 34,
+       "answer": [
+        "horses"
+       ],
+       "explanation": "The tool 'was pulled across the ice by horses'.",
+       "evidence": "pulled across the ice by horses"
+      },
+      {
+       "n": 35,
+       "answer": [
+        "sawdust"
+       ],
+       "explanation": "Straw was tried, but 'the most effective turned out to be sawdust'.",
+       "evidence": "the most effective turned out to be sawdust"
+      },
+      {
+       "n": 36,
+       "answer": [
+        "winter"
+       ],
+       "explanation": "It 'gave work to farmers during the winter'.",
+       "evidence": "gave work to farmers during the winter"
+      },
+      {
+       "n": 37,
+       "answer": [
+        "meat"
+       ],
+       "explanation": "'It became possible to transport fresh meat over long distances by rail.'",
+       "evidence": "transport fresh meat over long distances by rail"
+      },
+      {
+       "n": 38,
+       "answer": [
+        "rivers"
+       ],
+       "explanation": "'Pollution of the rivers and lakes meant that natural ice was often dirty and unsafe.'",
+       "evidence": "pollution of the rivers and lakes"
+      },
+      {
+       "n": 39,
+       "answer": [
+        "reliable"
+       ],
+       "explanation": "Machines were expensive at first, but 'far more reliable than nature'.",
+       "evidence": "they were far more reliable than nature"
+      },
+      {
+       "n": 40,
+       "answer": [
+        "winters"
+       ],
+       "explanation": "'Warm winters sometimes meant that there was simply no ice to harvest.'",
+       "evidence": "Warm winters sometimes meant that there was simply no ice to harvest"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
