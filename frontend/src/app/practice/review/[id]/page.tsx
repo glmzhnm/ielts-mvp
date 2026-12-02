@@ -78,19 +78,20 @@ function SourceText({ r, part }: { r: Review; part: Part }) {
       </button>
       {open && (
         <div className="rounded-2xl border border-line bg-surface p-5 text-[15px] leading-relaxed">
-          {part.passage && (
-            <div className="space-y-3">
-              <p className="font-display text-lg font-bold">{part.passage.title}</p>
-              {part.passage.paragraphs.map((par, i) => (
-                <p key={i} className="flex gap-3">
+          {part.passages?.map((ps, k) => (
+            <div key={k} className={`space-y-3 ${k > 0 ? "mt-6 border-t border-line pt-5" : ""}`}>
+              <p className="font-display text-lg font-bold">{ps.title}</p>
+              {ps.paragraphs.map((par, i) => (
+                <div key={i} className="flex gap-3">
                   {par.label && <span className="font-display w-5 shrink-0 font-extrabold text-brand">{par.label}</span>}
-                  <span>
+                  <div>
+                    {par.heading && <p className="font-bold">{par.heading}</p>}
                     <Highlighted text={par.text} marks={marks} />
-                  </span>
-                </p>
+                  </div>
+                </div>
               ))}
             </div>
-          )}
+          ))}
           {part.script && (
             <dl className="space-y-2.5">
               {part.script.map((l, i) => (

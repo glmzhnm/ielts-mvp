@@ -54,7 +54,8 @@ def overview(user: User = Depends(current_user), db: Session = Depends(get_db)) 
     for kind in content.KINDS:
         out[kind] = [
             {
-                "code": code, "title": t["title"], "free": t.get("free", False), "minutes": t["minutes"],
+                "code": code, "title": t["title"], "variant": t.get("variant"), "free": t.get("free", False),
+                "minutes": t["minutes"],
                 "locked": not t.get("free") and not paying, "best": result(kind, code, None),
                 "parts": [
                     {"title": p["title"], "questions": len(content.part_numbers(p)), "best": result(kind, code, i + 1)}
@@ -77,8 +78,9 @@ def review(attempt_id: str, user: User = Depends(current_user), db: Session = De
     parts, correct, total = checking.grade_parts(_parts(t, a.part), a.answers)
     first = 1 if a.part is None else a.part
     return {
-        "id": a.id, "kind": a.kind, "test_code": a.test_code, "test_title": t["title"], "part": a.part,
-        "correct": correct, "total": total, "band": checking.band(a.kind, correct, total),
+        "id": a.id, "kind": a.kind, "test_code": a.test_code, "test_title": t["title"], "variant": t.get("variant"),
+        "part": a.part,
+        "correct": correct, "total": total, "band": checking.band(a.kind, correct, total, t.get("variant")),
         "duration_sec": a.duration_sec, "created_at": a.created_at,
         "parts": [{**p, "number": first + i} for i, p in enumerate(parts)],
         "voices": t.get("voices"),
@@ -124,7 +126,7 @@ def submit(
     ratelimit.enforce(f"practice:{user.id}", 60, 3600)
     _, correct, total = checking.grade_parts(_parts(t, body.part), body.answers)
     a = PracticeAttempt(user_id=user.id, kind=kind, test_code=code, part=body.part, answers=body.answers,
-                        correct=correct, total=total, band=checking.band(kind, correct, total),
+                        correct=correct, total=total, band=checking.band(kind, correct, total, t.get("variant")),
                         duration_sec=body.duration_sec)  # fmt: skip
     db.add(a)
     db.commit()

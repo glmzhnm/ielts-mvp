@@ -67,15 +67,23 @@ function ReadingTest({ test, part }: { test: Test; part: number | null }) {
           className={`card p-5 sm:p-7 lg:block lg:h-[calc(100dvh-12rem)] lg:overflow-y-auto ${tab === "text" ? "block" : "hidden"}`}
         >
           <p className="eyebrow">{p.title}</p>
-          <h1 className="font-display mt-1 text-2xl font-extrabold">{p.passage?.title}</h1>
-          <div className="mt-5 space-y-4 text-[15px] leading-relaxed">
-            {p.passage?.paragraphs.map((par, i) => (
-              <p key={i} className="flex gap-3">
-                {par.label && <span className="font-display w-5 shrink-0 font-extrabold text-brand">{par.label}</span>}
-                <span>{par.text}</span>
-              </p>
-            ))}
-          </div>
+          {p.passages?.map((ps, k) => (
+            <section key={k} className={k > 0 ? "mt-10 border-t border-line pt-8" : ""}>
+              <h1 className="font-display mt-1 text-2xl font-extrabold">{ps.title}</h1>
+              {ps.intro && <p className="mt-2 text-sm text-ink-3">{ps.intro}</p>}
+              <div className="mt-5 space-y-4 text-[15px] leading-relaxed">
+                {ps.paragraphs.map((par, i) => (
+                  <div key={i} className="flex gap-3">
+                    {par.label && <span className="font-display w-5 shrink-0 font-extrabold text-brand">{par.label}</span>}
+                    <div>
+                      {par.heading && <p className="font-bold">{par.heading}</p>}
+                      <p>{par.text}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </section>
+          ))}
         </article>
         <div
           ref={questionsRef}

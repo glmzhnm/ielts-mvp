@@ -8,7 +8,11 @@
 нумерацию 1–40, ключи, лимит слов и то, что каждая цитата `evidence` дословно есть в тексте или записи.
 
 ## Структура
-- `parts[]`: Reading — `passage {title, paragraphs[{label, text}]}`, Listening — `context` и `script[{v, t}]`
+- `variant` (только Reading): `academic` (по умолчанию) или `general` — General Training, у него своя таблица перевода
+  в балл (на тот же балл нужно больше верных ответов). Файлы General Training называются `general-N.json`.
+- `parts[]`: Reading — `passage {title, intro?, paragraphs[{label, heading?, text}]}` или `passages [...]`, если текстов
+  в секции несколько (секции 1–2 General Training: объявления, правила, памятки). `heading` — подзаголовок абзаца
+  (название курса, раздел памятки); цитаты `evidence` ищутся только в `text`. Listening — `context` и `script[{v, t}]`
   (`v` — говорящий из `voices`: голос Azure, голос OpenAI на случай сбоя, имя для расшифровки).
 - `parts[].groups[]`: `type`, `instructions`, `questions[]`. У вопроса есть `n` (номер), `answer`, `explanation`
   (почему ответ такой) и `evidence` (дословная цитата-доказательство).

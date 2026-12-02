@@ -25,12 +25,13 @@ export type Group = {
   max_words?: number;
   questions: Question[];
 };
-export type Paragraph = { label: string | null; text: string };
+export type Paragraph = { label: string | null; heading?: string; text: string };
+export type Passage = { title: string; intro?: string; paragraphs: Paragraph[] };
 export type Part = {
   title: string;
   minutes?: number;
   context?: string;
-  passage?: { title: string; paragraphs: Paragraph[] };
+  passages?: Passage[]; // Reading: обычно один текст, в секциях 1–2 General Training — несколько
   script?: { v: string; t: string }[];
   lines?: number;
   questions?: number;

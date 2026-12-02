@@ -1,0 +1,733 @@
+{
+ "code": "general-1",
+ "title": {
+  "ru": "General Training Reading — тест 1",
+  "kk": "General Training Reading — 1-тест",
+  "en": "General Training Reading — Test 1"
+ },
+ "variant": "general",
+ "free": true,
+ "minutes": 60,
+ "parts": [
+  {
+   "title": "Section 1",
+   "minutes": 20,
+   "passages": [
+    {
+     "title": "Weekend courses at Northfield Community Centre",
+     "intro": "Booking opens on 1 March. All courses take place at the centre unless stated otherwise.",
+     "paragraphs": [
+      {
+       "label": "A",
+       "text": "Learn to shape bowls and mugs on the wheel in our fully equipped studio. All clay and tools are provided, but please wear old clothes, as things can get messy. Your finished pieces will be fired in our kiln and ready to collect two weeks after the course ends. Saturdays, 10 am to 1 pm, six weeks. £95.",
+       "heading": "Pottery for beginners"
+      },
+      {
+       "label": "B",
+       "text": "Find out how to get the most from your camera, whether it is a phone or a professional model. Cameras can be borrowed from the centre if you do not have your own. The first session takes place in the classroom; after that, we meet in a different part of the town each week to practise taking pictures outdoors. Sundays, 2 pm to 4 pm, five weeks. £60.",
+       "heading": "Digital photography"
+      },
+      {
+       "label": "C",
+       "text": "This one-day course teaches you what to do if someone is injured or suddenly becomes ill. Successful participants receive a certificate that is accepted by most employers and is valid for three years. Places are limited to twelve people, so early booking is recommended. Saturday 14 March, 9 am to 5 pm. £45, including lunch.",
+       "heading": "Emergency first aid"
+      },
+      {
+       "label": "D",
+       "text": "For people who already know some basic Spanish and want to gain confidence in speaking. Each week we discuss a different topic, from food to travel, in small groups led by a native speaker. There is no homework and no exam. Saturdays, 11 am to 12.30 pm, eight weeks. £80.",
+       "heading": "Spanish conversation"
+      },
+      {
+       "label": "E",
+       "text": "Stop paying for simple repairs! You will learn how to mend a puncture, adjust your brakes and look after your chain. Please bring your own bicycle to every session. Anyone who completes the course can borrow tools from the centre free of charge for a year. Sundays, 10 am to 12 pm, four weeks. £40.",
+       "heading": "Bicycle repair"
+      }
+     ]
+    },
+    {
+     "title": "Riverside Leisure Pool: information for visitors",
+     "paragraphs": [
+      {
+       "label": null,
+       "text": "The pool is open from 6.30 am to 9.30 pm on weekdays and from 8 am to 6 pm at weekends. The last admission is 45 minutes before closing. On public holidays the pool follows the weekend timetable.",
+       "heading": "Opening times"
+      },
+      {
+       "label": null,
+       "text": "Between 6.30 am and 9 am on weekdays, the main pool is divided into slow, medium and fast lanes for adults who want to swim lengths. Please choose the lane that matches your speed and always swim on the left-hand side.",
+       "heading": "Lane swimming"
+      },
+      {
+       "label": null,
+       "text": "Children under eight must be accompanied in the water by an adult aged sixteen or over. One adult may supervise no more than two children under eight. Our learner pool, which is heated to a higher temperature than the main pool, is reserved for parents with babies and young children every morning until noon.",
+       "heading": "Children"
+      },
+      {
+       "label": null,
+       "text": "Lockers are available in the changing rooms and take a £1 coin, which is returned when you open the locker again. Staff cannot accept responsibility for valuables left outside the lockers.",
+       "heading": "Lockers"
+      },
+      {
+       "label": null,
+       "text": "A single swim costs £5.20 for adults and £3 for children. Swimmers who buy a monthly pass can use the pool as often as they like and also receive a 10% discount in the café. Passes can be bought at reception or online.",
+       "heading": "Tickets and passes"
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "type": "matching",
+     "title": "Courses",
+     "instructions": "Look at the five courses, A–E, in the advertisement 'Weekend courses at Northfield Community Centre'. For which course are the following statements true? Choose the correct letter, A–E.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Pottery for beginners"
+      },
+      {
+       "key": "B",
+       "text": "Digital photography"
+      },
+      {
+       "key": "C",
+       "text": "Emergency first aid"
+      },
+      {
+       "key": "D",
+       "text": "Spanish conversation"
+      },
+      {
+       "key": "E",
+       "text": "Bicycle repair"
+      }
+     ],
+     "questions": [
+      {
+       "n": 1,
+       "text": "The price includes a meal.",
+       "answer": "C",
+       "explanation": "Only the first aid course says '£45, including lunch'.",
+       "evidence": "£45, including lunch"
+      },
+      {
+       "n": 2,
+       "text": "It is only suitable for people who have already studied the subject.",
+       "answer": "D",
+       "explanation": "The Spanish course is 'for people who already know some basic Spanish'.",
+       "evidence": "For people who already know some basic Spanish"
+      },
+      {
+       "n": 3,
+       "text": "Participants must bring their own equipment.",
+       "answer": "E",
+       "explanation": "Bicycle repair: 'Please bring your own bicycle to every session'. In photography cameras can be borrowed, so it is not required there.",
+       "evidence": "Please bring your own bicycle to every session"
+      },
+      {
+       "n": 4,
+       "text": "Most sessions take place away from the centre.",
+       "answer": "B",
+       "explanation": "Only the first photography session is in the classroom; after that the group meets in different parts of the town.",
+       "evidence": "after that, we meet in a different part of the town each week to practise taking pictures outdoors"
+      },
+      {
+       "n": 5,
+       "text": "Participants can receive a document that is useful when looking for work.",
+       "answer": "C",
+       "explanation": "First aid gives 'a certificate that is accepted by most employers'.",
+       "evidence": "receive a certificate that is accepted by most employers"
+      },
+      {
+       "n": 6,
+       "text": "Participants can use the centre's equipment after the course has finished.",
+       "answer": "E",
+       "explanation": "Bicycle repair graduates 'can borrow tools from the centre free of charge for a year'. Pottery pieces are only collected after the course — that is not using equipment.",
+       "evidence": "can borrow tools from the centre free of charge for a year"
+      },
+      {
+       "n": 7,
+       "text": "Participants are advised to wear particular clothes.",
+       "answer": "A",
+       "explanation": "The pottery course asks you to 'wear old clothes, as things can get messy'.",
+       "evidence": "please wear old clothes, as things can get messy"
+      }
+     ]
+    },
+    {
+     "type": "tfng",
+     "title": "Riverside Leisure Pool",
+     "instructions": "Do the following statements agree with the information given in the text? Choose TRUE if the statement agrees with the information, FALSE if the statement contradicts the information, or NOT GIVEN if there is no information on this. (Text: 'Riverside Leisure Pool: information for visitors'.)",
+     "questions": [
+      {
+       "n": 8,
+       "text": "The pool closes earlier at weekends than on weekdays.",
+       "answer": "TRUE",
+       "explanation": "Weekdays until 9.30 pm, weekends until 6 pm.",
+       "evidence": "from 6.30 am to 9.30 pm on weekdays and from 8 am to 6 pm at weekends"
+      },
+      {
+       "n": 9,
+       "text": "Swimmers can enter the pool up to fifteen minutes before it closes.",
+       "answer": "FALSE",
+       "explanation": "The last admission is 45 minutes before closing, not 15.",
+       "evidence": "The last admission is 45 minutes before closing"
+      },
+      {
+       "n": 10,
+       "text": "Lane swimming is available every morning of the week.",
+       "answer": "FALSE",
+       "explanation": "Lanes are set up only 'on weekdays', not at weekends.",
+       "evidence": "Between 6.30 am and 9 am on weekdays, the main pool is divided into slow, medium and fast lanes"
+      },
+      {
+       "n": 11,
+       "text": "One adult can take three children under eight into the water.",
+       "answer": "FALSE",
+       "explanation": "One adult may supervise 'no more than two' children under eight.",
+       "evidence": "One adult may supervise no more than two children under eight"
+      },
+      {
+       "n": 12,
+       "text": "The water in the learner pool is warmer than in the main pool.",
+       "answer": "TRUE",
+       "explanation": "The learner pool 'is heated to a higher temperature than the main pool'.",
+       "evidence": "heated to a higher temperature than the main pool"
+      },
+      {
+       "n": 13,
+       "text": "Monthly passes are cheaper if they are bought online.",
+       "answer": "NOT GIVEN",
+       "explanation": "The text says passes can be bought at reception or online, but says nothing about different prices.",
+       "evidence": "Passes can be bought at reception or online."
+      },
+      {
+       "n": 14,
+       "text": "The café is open at the same times as the pool.",
+       "answer": "NOT GIVEN",
+       "explanation": "The café is mentioned only in connection with the 10% discount; its opening hours are not given.",
+       "evidence": "receive a 10% discount in the café"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Section 2",
+   "minutes": 20,
+   "passages": [
+    {
+     "title": "Starting work at Harlow Logistics: a guide for new warehouse staff",
+     "paragraphs": [
+      {
+       "label": null,
+       "text": "Please report to the main reception at 8 am, not to the warehouse entrance. You will spend the morning with a member of the training team, who will show you around the site and explain our safety rules. Before you are allowed to work on the warehouse floor, you must watch a short safety video and pass a test on it.",
+       "heading": "Your first day"
+      },
+      {
+       "label": null,
+       "text": "The company provides high-visibility jackets and safety boots free of charge. These must be worn at all times in the warehouse. If your boots become damaged, your supervisor can order a replacement pair.",
+       "heading": "Clothing and equipment"
+      },
+      {
+       "label": null,
+       "text": "Most warehouse staff work one of two shifts: 6 am to 2 pm or 2 pm to 10 pm. Shifts change every two weeks. Everyone is entitled to a 30-minute paid break during each shift, and hot meals are served in the staff canteen at reduced prices.",
+       "heading": "Hours and breaks"
+      },
+      {
+       "label": null,
+       "text": "Wages are paid into your bank account every four weeks. Hours worked after 10 pm or on Sundays are paid at one and a half times the normal rate. Your payslip can be viewed online through the staff portal.",
+       "heading": "Pay"
+      },
+      {
+       "label": null,
+       "text": "Full-time staff receive 28 days of paid holiday a year, including public holidays. Requests for holiday must be made at least two weeks in advance using the staff portal. During December, the busiest month of the year, holiday is not normally allowed.",
+       "heading": "Holidays"
+      },
+      {
+       "label": null,
+       "text": "If you are unable to come to work because of illness, you must phone your supervisor at least one hour before your shift starts. Text messages and emails are not accepted. If you are ill for more than seven days, you will need a note from your doctor.",
+       "heading": "Sickness"
+      }
+     ]
+    },
+    {
+     "title": "Making a good impression at a job interview",
+     "paragraphs": [
+      {
+       "label": "A",
+       "text": "Before the interview, find out as much as you can about the organisation. Read its website, look at its recent news and, if possible, talk to someone who works there. Interviewers are often unimpressed by candidates who clearly know nothing about the company, and a few well-informed comments can set you apart from other applicants."
+      },
+      {
+       "label": "B",
+       "text": "Most interviewers will ask you to describe situations from your past in which you showed particular skills, such as solving a problem or working in a team. Think of three or four real examples before the day and practise describing them briefly: what the situation was, what you did and what the result was."
+      },
+      {
+       "label": "C",
+       "text": "Plan your journey carefully and aim to arrive ten to fifteen minutes early. Arriving much earlier than this can be inconvenient for the employer, while arriving late, even by a few minutes, creates a poor impression that can be difficult to correct. If you are delayed for reasons you cannot control, phone the company as soon as possible."
+      },
+      {
+       "label": "D",
+       "text": "There is no single correct way to dress for an interview, as what is suitable for a bank may look out of place at a design studio. A useful rule is to dress slightly more formally than the people who already work there. Whatever you choose, make sure your clothes are clean and comfortable, so that you are not distracted by them."
+      },
+      {
+       "label": "E",
+       "text": "From the moment you enter the building, you may be observed, so be polite to everyone you meet, including the receptionist. In the interview room, sit up straight, make eye contact with each person on the panel and try not to cross your arms, which can make you seem defensive."
+      },
+      {
+       "label": "F",
+       "text": "At the end of most interviews you will be invited to ask questions of your own. Saying that you have none can suggest a lack of interest. Prepare two or three questions about the job itself, such as what a typical day involves or how success is measured, and avoid asking about salary or holidays at this stage."
+      },
+      {
+       "label": "G",
+       "text": "Within a day of the interview, send a short email thanking the interviewers for their time. If you are not offered the job, it is worth asking politely for feedback. Many employers are willing to explain their decision, and their comments can help you to perform better next time."
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "type": "gap",
+     "title": "Starting work at Harlow Logistics",
+     "instructions": "Complete the sentences below. Choose NO MORE THAN TWO WORDS AND/OR A NUMBER from the text 'Starting work at Harlow Logistics' for each answer.",
+     "max_words": 2,
+     "lines": [
+      "On their first day, new staff should go to the {15} at 8 am.",
+      "Before working in the warehouse, new staff must pass a test on a safety {16}",
+      "If safety boots are damaged, a new pair can be ordered by the {17}",
+      "Shifts change every {18}",
+      "Staff can see their payslips on the {19}",
+      "Staff are not usually allowed to take holiday in {20}"
+     ],
+     "questions": [
+      {
+       "n": 15,
+       "answer": [
+        "main reception",
+        "reception"
+       ],
+       "explanation": "Staff report 'to the main reception at 8 am, not to the warehouse entrance'.",
+       "evidence": "Please report to the main reception at 8 am"
+      },
+      {
+       "n": 16,
+       "answer": [
+        "video"
+       ],
+       "explanation": "They 'must watch a short safety video and pass a test on it'.",
+       "evidence": "you must watch a short safety video and pass a test on it"
+      },
+      {
+       "n": 17,
+       "answer": [
+        "supervisor"
+       ],
+       "explanation": "'Your supervisor can order a replacement pair.'",
+       "evidence": "your supervisor can order a replacement pair"
+      },
+      {
+       "n": 18,
+       "answer": [
+        "two weeks",
+        "2 weeks"
+       ],
+       "explanation": "'Shifts change every two weeks.'",
+       "evidence": "Shifts change every two weeks."
+      },
+      {
+       "n": 19,
+       "answer": [
+        "staff portal",
+        "portal"
+       ],
+       "explanation": "The payslip 'can be viewed online through the staff portal'.",
+       "evidence": "Your payslip can be viewed online through the staff portal"
+      },
+      {
+       "n": 20,
+       "answer": [
+        "December"
+       ],
+       "explanation": "December is the busiest month, and holiday is not normally allowed then.",
+       "evidence": "During December, the busiest month of the year, holiday is not normally allowed"
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "title": "List of headings",
+     "instructions": "The text 'Making a good impression at a job interview' has seven paragraphs, A–G. Choose the correct heading for each paragraph from the list of headings below.",
+     "options": [
+      {
+       "key": "i",
+       "text": "Choosing what to wear"
+      },
+      {
+       "key": "ii",
+       "text": "How to write a successful application"
+      },
+      {
+       "key": "iii",
+       "text": "Your turn to ask"
+      },
+      {
+       "key": "iv",
+       "text": "Learn about the employer"
+      },
+      {
+       "key": "v",
+       "text": "Why salary should be discussed early"
+      },
+      {
+       "key": "vi",
+       "text": "Following up afterwards"
+      },
+      {
+       "key": "vii",
+       "text": "Have real stories ready"
+      },
+      {
+       "key": "viii",
+       "text": "The message your behaviour sends"
+      },
+      {
+       "key": "ix",
+       "text": "Dealing with difficult interviewers"
+      },
+      {
+       "key": "x",
+       "text": "Getting the timing right"
+      }
+     ],
+     "questions": [
+      {
+       "n": 21,
+       "text": "Paragraph A",
+       "answer": "iv",
+       "explanation": "Paragraph A is about researching the organisation before the interview.",
+       "evidence": "find out as much as you can about the organisation"
+      },
+      {
+       "n": 22,
+       "text": "Paragraph B",
+       "answer": "vii",
+       "explanation": "Paragraph B advises preparing 'three or four real examples' from your past.",
+       "evidence": "Think of three or four real examples before the day"
+      },
+      {
+       "n": 23,
+       "text": "Paragraph C",
+       "answer": "x",
+       "explanation": "Paragraph C is about arriving neither too early nor late.",
+       "evidence": "aim to arrive ten to fifteen minutes early"
+      },
+      {
+       "n": 24,
+       "text": "Paragraph D",
+       "answer": "i",
+       "explanation": "Paragraph D discusses how to dress for an interview.",
+       "evidence": "A useful rule is to dress slightly more formally than the people who already work there"
+      },
+      {
+       "n": 25,
+       "text": "Paragraph E",
+       "answer": "viii",
+       "explanation": "Paragraph E is about posture, eye contact and politeness — how your behaviour is seen.",
+       "evidence": "sit up straight, make eye contact with each person on the panel"
+      },
+      {
+       "n": 26,
+       "text": "Paragraph F",
+       "answer": "iii",
+       "explanation": "Paragraph F is about the questions you ask at the end. Note it says to AVOID salary questions, so heading v is wrong.",
+       "evidence": "you will be invited to ask questions of your own"
+      },
+      {
+       "n": 27,
+       "text": "Paragraph G",
+       "answer": "vi",
+       "explanation": "Paragraph G covers the thank-you email and asking for feedback after the interview.",
+       "evidence": "send a short email thanking the interviewers for their time"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Section 3",
+   "minutes": 20,
+   "passages": [
+    {
+     "title": "The return of the night train",
+     "paragraphs": [
+      {
+       "label": null,
+       "text": "For much of the twentieth century, sleeper trains were a normal way to travel across Europe. Business people went to bed in Paris and woke up in Rome; families set off on summer holidays with their luggage stored under the bunks. By the early 2000s, however, many of these services had disappeared. Cheap flights had made air travel affordable for millions, new high-speed lines had cut daytime journey times, and railway companies found that their ageing sleeping cars were expensive to maintain. Between 2000 and 2020 dozens of international night routes were withdrawn, and some observers predicted that the sleeper train would soon be found only in museums."
+      },
+      {
+       "label": null,
+       "text": "That prediction now looks premature. Over the past few years, several European countries have reintroduced night services, and new private operators have entered the market. The Austrian national railway, which decided in 2016 to take over a number of routes that German railways were abandoning, has since expanded its network to cities including Brussels, Amsterdam and Paris. Its trains are frequently full, particularly at weekends and during school holidays."
+      },
+      {
+       "label": null,
+       "text": "The most obvious reason for this revival is growing concern about the environment. A journey by train typically produces a small fraction of the carbon emissions of the same journey by air, and a sleeper allows travellers to cover long distances without losing a day to travel. 'People tell us they want to fly less, but they don't want to spend ten hours of daylight sitting in a carriage,' explains Lena Hofmann, who manages bookings for a night-train company based in Vienna. 'If you sleep while you travel, the journey time almost disappears.'"
+      },
+      {
+       "label": null,
+       "text": "Convenience is another factor. Airports are usually some distance from city centres, and passengers must arrive well before departure to pass through security. Night trains, by contrast, generally leave from central stations in the evening and arrive in the heart of another city early the next morning. For a business traveller with a meeting at nine o'clock, this can mean saving the cost of a hotel room as well as several hours of waiting."
+      },
+      {
+       "label": null,
+       "text": "Not everyone is convinced that the revival will last, however. Running a sleeper train is costly: the carriages are used only once in each twenty-four hours, compared with several trips a day for a daytime train, and each sleeping compartment carries far fewer passengers than an ordinary seated carriage. Tom Reeves, a transport economist, points out that tickets on many routes already cost more than a flight. 'Unless governments are prepared to support these services, or to tax aviation more heavily, I suspect many routes will struggle,' he says. Operators also face practical difficulties. Trains crossing borders must meet the technical and safety rules of every country they pass through, and a shortage of modern sleeping cars has meant that some services still use carriages more than forty years old."
+      },
+      {
+       "label": null,
+       "text": "Passengers' experiences vary widely. Many enjoy the novelty of falling asleep in one country and waking up in another, and some describe the journey itself as part of the holiday. Others complain of narrow beds, noisy stops during the night and delays that leave them arriving hours late. Maria Costa, a travel writer who has taken more than thirty night trains, believes that comfort matters more than speed. 'Nobody minds if the train takes twelve hours instead of ten,' she says. 'What they mind is a bad night's sleep.' Her advice to first-time travellers is to book a private compartment if they can afford it, and to bring earplugs if they cannot."
+      },
+      {
+       "label": null,
+       "text": "Railway companies are responding. New sleeping cars now entering service offer small single cabins, sometimes described as 'capsules', which give solo travellers privacy at a lower price than a full compartment. Some operators have also introduced online booking systems that allow passengers to reserve a whole route across several countries in a single ticket, something that was surprisingly difficult only a few years ago. According to Daniel Weber, a railway engineer involved in designing the new carriages, the aim is 'to make the night train feel like a hotel that moves, rather than an old train with beds in it.'"
+      },
+      {
+       "label": null,
+       "text": "Whether the night train can recover the place it once held is still uncertain. What is clear is that, for a growing number of travellers, it offers something that faster forms of transport cannot: the chance to arrive rested, in the centre of a new city, without having spent the day getting there."
+      }
+     ]
+    }
+   ],
+   "groups": [
+    {
+     "type": "mcq",
+     "instructions": "Choose the correct letter, A, B, C or D.",
+     "questions": [
+      {
+       "n": 28,
+       "text": "According to the first paragraph, one reason night trains disappeared was that",
+       "answer": "B",
+       "explanation": "'Cheap flights had made air travel affordable for millions.' Nothing is said about speed for business travellers, comfort or government funding.",
+       "evidence": "Cheap flights had made air travel affordable for millions",
+       "options": [
+        {
+         "key": "A",
+         "text": "they were too slow for business travellers."
+        },
+        {
+         "key": "B",
+         "text": "flying had become cheaper."
+        },
+        {
+         "key": "C",
+         "text": "passengers found them uncomfortable."
+        },
+        {
+         "key": "D",
+         "text": "governments stopped funding them."
+        }
+       ]
+      },
+      {
+       "n": 29,
+       "text": "What does the writer say about the Austrian national railway?",
+       "answer": "C",
+       "explanation": "In 2016 it decided 'to take over a number of routes that German railways were abandoning'. It expanded its network to these cities but did not build new lines.",
+       "evidence": "to take over a number of routes that German railways were abandoning",
+       "options": [
+        {
+         "key": "A",
+         "text": "It built new railway lines to Brussels and Amsterdam."
+        },
+        {
+         "key": "B",
+         "text": "It was created by a private company in 2016."
+        },
+        {
+         "key": "C",
+         "text": "It took over routes that another company was giving up."
+        },
+        {
+         "key": "D",
+         "text": "Its trains are busiest in the middle of the week."
+        }
+       ]
+      },
+      {
+       "n": 30,
+       "text": "According to Lena Hofmann, many travellers choose night trains because",
+       "answer": "B",
+       "explanation": "People 'don't want to spend ten hours of daylight sitting in a carriage' — a night train doesn't use up the day.",
+       "evidence": "they don't want to spend ten hours of daylight sitting in a carriage",
+       "options": [
+        {
+         "key": "A",
+         "text": "they are cheaper than flying."
+        },
+        {
+         "key": "B",
+         "text": "they do not use up daytime hours."
+        },
+        {
+         "key": "C",
+         "text": "they are more reliable than planes."
+        },
+        {
+         "key": "D",
+         "text": "they offer better views."
+        }
+       ]
+      },
+      {
+       "n": 31,
+       "text": "The writer says that a business traveller who takes a night train may avoid paying for",
+       "answer": "B",
+       "explanation": "It 'can mean saving the cost of a hotel room'.",
+       "evidence": "this can mean saving the cost of a hotel room",
+       "options": [
+        {
+         "key": "A",
+         "text": "a taxi to the airport."
+        },
+        {
+         "key": "B",
+         "text": "a hotel room."
+        },
+        {
+         "key": "C",
+         "text": "breakfast."
+        },
+        {
+         "key": "D",
+         "text": "a second ticket."
+        }
+       ]
+      },
+      {
+       "n": 32,
+       "text": "Why are sleeper trains expensive to run?",
+       "answer": "C",
+       "explanation": "The carriages are 'used only once in each twenty-four hours' and each compartment 'carries far fewer passengers'. Forty years is the age of some old carriages, not a rule.",
+       "evidence": "the carriages are used only once in each twenty-four hours",
+       "options": [
+        {
+         "key": "A",
+         "text": "They need more staff than daytime trains."
+        },
+        {
+         "key": "B",
+         "text": "They use more electricity at night."
+        },
+        {
+         "key": "C",
+         "text": "Their carriages make fewer journeys and carry fewer people."
+        },
+        {
+         "key": "D",
+         "text": "Their carriages must be replaced every forty years."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "type": "matching",
+     "title": "List of people",
+     "instructions": "Look at the following statements and the list of people below. Match each statement with the correct person, A–D.",
+     "options": [
+      {
+       "key": "A",
+       "text": "Lena Hofmann"
+      },
+      {
+       "key": "B",
+       "text": "Tom Reeves"
+      },
+      {
+       "key": "C",
+       "text": "Maria Costa"
+      },
+      {
+       "key": "D",
+       "text": "Daniel Weber"
+      }
+     ],
+     "questions": [
+      {
+       "n": 33,
+       "text": "Passengers care more about a good night's sleep than about how long the journey takes.",
+       "answer": "C",
+       "explanation": "Maria Costa: 'Nobody minds if the train takes twelve hours instead of ten… What they mind is a bad night's sleep.'",
+       "evidence": "Nobody minds if the train takes twelve hours instead of ten"
+      },
+      {
+       "n": 34,
+       "text": "The future of many routes may depend on decisions made by governments.",
+       "answer": "B",
+       "explanation": "Tom Reeves: 'Unless governments are prepared to support these services… many routes will struggle.'",
+       "evidence": "Unless governments are prepared to support these services"
+      },
+      {
+       "n": 35,
+       "text": "Modern sleeper trains should offer an experience similar to staying in a hotel.",
+       "answer": "D",
+       "explanation": "Daniel Weber: the aim is 'to make the night train feel like a hotel that moves'.",
+       "evidence": "to make the night train feel like a hotel that moves"
+      },
+      {
+       "n": 36,
+       "text": "Sleeping on a train makes the travel time seem much shorter.",
+       "answer": "A",
+       "explanation": "Lena Hofmann: 'If you sleep while you travel, the journey time almost disappears.'",
+       "evidence": "If you sleep while you travel, the journey time almost disappears."
+      }
+     ]
+    },
+    {
+     "type": "gap",
+     "instructions": "Complete the summary below. Choose ONE WORD ONLY from the text for each answer.",
+     "max_words": 1,
+     "lines": [
+      "## Making night trains more attractive",
+      "Passengers complain about narrow beds, noisy stops and {37} that make them arrive late.",
+      "Maria Costa suggests that travellers who cannot afford a private compartment should take {38}",
+      "New single cabins, known as '{39}', give privacy to people travelling alone.",
+      "Booking is now easier because one {40} can cover a whole route across several countries."
+     ],
+     "questions": [
+      {
+       "n": 37,
+       "answer": [
+        "delays"
+       ],
+       "explanation": "Others complain of 'delays that leave them arriving hours late'.",
+       "evidence": "delays that leave them arriving hours late"
+      },
+      {
+       "n": 38,
+       "answer": [
+        "earplugs",
+        "ear plugs"
+       ],
+       "explanation": "Her advice: 'bring earplugs if they cannot' afford a private compartment.",
+       "evidence": "to bring earplugs if they cannot"
+      },
+      {
+       "n": 39,
+       "answer": [
+        "capsules"
+       ],
+       "explanation": "Single cabins are 'sometimes described as capsules'.",
+       "evidence": "small single cabins, sometimes described as 'capsules'"
+      },
+      {
+       "n": 40,
+       "answer": [
+        "ticket"
+       ],
+       "explanation": "Passengers can 'reserve a whole route across several countries in a single ticket'.",
+       "evidence": "reserve a whole route across several countries in a single ticket"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

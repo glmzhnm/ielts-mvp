@@ -20,7 +20,7 @@ def test_seed_content_is_consistent(kind, t):
     assert numbers == list(range(1, 41)), "вопросы должны идти 1–40 без пропусков"
     for p in t["parts"]:
         if kind == "reading":
-            source = " ".join(par["text"] for par in p["passage"]["paragraphs"])
+            source = " ".join(par["text"] for ps in p["passages"] for par in ps["paragraphs"])
         else:
             source = " ".join(line["t"] for line in p["script"])
             assert all(line["v"] in t["voices"] for line in p["script"])
@@ -83,6 +83,12 @@ def test_band_tables():
     assert checking.band("reading", 29, 40) == 6.5
     assert checking.band("reading", 0, 40) == 0
     assert checking.band("reading", 12, 13) is None  # за одну часть балл не считается
+    # General Training: на тот же балл нужно больше верных ответов
+    assert checking.band("reading", 30, 40, "general") == 6
+    assert checking.band("reading", 29, 40, "general") == 5.5
+    assert checking.band("reading", 40, 40, "general") == 9
+    assert checking.band("reading", 39, 40, "general") == 8.5
+    assert checking.band("listening", 30, 40, "general") == 7  # у Listening одна таблица
 
 
 def _key_answers(t, part=None):
@@ -103,9 +109,8 @@ def test_public_test_hides_answers_and_script(client, make_user, auth_header):
     assert "explanation" not in text and "evidence" not in text and "'answer'" not in text
     assert "script" not in r["parts"][0] and r["parts"][0]["lines"] > 0 and r["parts"][0]["questions"] == 10
     reading = client.get("/api/practice/reading/academic-1", headers=h).json()
-    assert reading["parts"][0]["passage"]["paragraphs"] and "'answer'" not in str(
-        reading["parts"][0]["groups"]
-    )
+    assert reading["variant"] == "academic" and reading["parts"][0]["passages"][0]["paragraphs"]
+    assert "'answer'" not in str(reading["parts"][0]["groups"])
     assert client.get("/api/practice/reading/nope", headers=h).status_code == 404
     assert client.get("/api/practice/writing/academic-1", headers=h).status_code == 404
 
@@ -124,6 +129,21 @@ def test_full_test_perfect_score_and_review(client, make_user, auth_header, db):
     assert (
         client.get(f"/api/practice/attempts/{r['id']}", headers=auth_header(make_user())).status_code == 404
     )
+
+
+def test_general_training_several_texts_and_band(client, make_user, auth_header):
+    h = auth_header(make_user())
+    r = client.get("/api/practice/reading/general-1", headers=h).json()
+    assert r["variant"] == "general" and len(r["parts"][0]["passages"]) == 2
+    t = content.get_test("reading", "general-1")
+    answers = _key_answers(t)
+    for n in ("1", "2", "3", "4", "5", "6", "7", "8", "9", "10"):
+        answers.pop(n)
+    res = client.post("/api/practice/reading/general-1/attempts", json={"answers": answers}, headers=h).json()
+    assert res["correct"] == 30 and res["band"] == 6  # в Academic 30 из 40 — это 7.0
+    rev = client.get(f"/api/practice/attempts/{res['id']}", headers=h).json()
+    assert rev["variant"] == "general" and rev["band"] == 6
+    assert rev["parts"][1]["passages"][0]["paragraphs"][0]["heading"] == "Your first day"
 
 
 def test_single_part_listening_with_mistakes(client, make_user, auth_header, db):
