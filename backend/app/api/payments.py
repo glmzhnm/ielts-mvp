@@ -14,7 +14,7 @@ from app.db import get_db
 from app.deps import current_user, optional_user
 from app.models import Order, User
 from app.payments.base import InvalidSignature
-from app.payments.packages import MOCKS_VALID_DAYS, PACKAGES, price_for, regular_price, total_mocks
+from app.payments.packages import CURRENCY, MOCKS_VALID_DAYS, PACKAGES, price_for, regular_price, total_mocks
 from app.payments.providers import get_provider
 from app.payments.service import PaymentError, grant_paid, has_paid_orders, upgrade_until
 from app.services import ratelimit
@@ -37,9 +37,10 @@ def _package_out(db: Session, user: User | None, code: str) -> dict:
         "code": code,
         "bonus_mocks": 0,
         **PACKAGES[code],
-        "amount_kzt": amount,
-        # regular_amount_kzt — моки × обычная цена мока: фронт зачёркивает её и показывает скидку
-        "regular_amount_kzt": regular,
+        "amount": amount,  # в центах
+        "currency": CURRENCY,
+        # regular_amount — моки × обычная цена мока: фронт зачёркивает её и показывает скидку
+        "regular_amount": regular,
         "discount_pct": round((1 - amount / regular) * 100),
         "promo": promo,  # "intro" | "upgrade" | None
         "promo_until": until if promo == "upgrade" else None,
@@ -67,7 +68,7 @@ def create_order(body: OrderIn, user: User = Depends(current_user), db: Session 
     ratelimit.enforce(f"order:{user.id}", 10, 3600)
     provider = get_provider()
     order = Order(user_id=user.id, package_code=body.package_code, mocks_count=total_mocks(body.package_code),
-                  amount_kzt=_price(db, user, body.package_code)[0], provider=provider.name, status="created")  # fmt: skip
+                  amount=_price(db, user, body.package_code)[0], currency=CURRENCY, provider=provider.name, status="created")  # fmt: skip
     db.add(order)
     db.commit()
     try:
@@ -103,8 +104,8 @@ def leave_contact(
 @router.get("/orders")
 def my_orders(user: User = Depends(current_user), db: Session = Depends(get_db)) -> list[dict]:
     rows = db.scalars(select(Order).where(Order.user_id == user.id).order_by(Order.created_at.desc()))
-    return [{"id": o.id, "package_code": o.package_code, "amount_kzt": o.amount_kzt, "status": o.status,
-             "created_at": o.created_at} for o in rows]  # fmt: skip
+    return [{"id": o.id, "package_code": o.package_code, "amount": o.amount, "currency": o.currency,
+             "status": o.status, "created_at": o.created_at} for o in rows]  # fmt: skip
 
 
 @router.post("/payments/webhook/{provider_name}")
@@ -122,7 +123,7 @@ async def webhook(provider_name: str, request: Request, db: Session = Depends(ge
     ok = True
     if event.paid:
         try:
-            grant_paid(db, event.order_id, event.provider_payment_id, event.amount_kzt)
+            grant_paid(db, event.order_id, event.provider_payment_id, event.amount)
         except (PaymentError, IntegrityError) as e:
             db.rollback()
             log.error("webhook %s order %s: %s", provider_name, event.order_id, e)

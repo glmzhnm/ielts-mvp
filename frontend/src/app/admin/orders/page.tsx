@@ -1,8 +1,9 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { t, type MessageKey, intlLocale } from "@/i18n";
+import { t, type MessageKey } from "@/i18n";
 import { adminApi, fmtShort } from "@/lib/admin";
+import { formatMoney } from "@/lib/format";
 import { Icon } from "@/components/Icon";
 import { PageTitle, Stat, StatusPill } from "@/components/AdminUi";
 
@@ -10,7 +11,8 @@ type O = {
   id: number;
   user: string;
   package_code: string;
-  amount_kzt: number;
+  amount: number;
+  currency: string;
   status: string;
   provider: string;
   contact: string | null;
@@ -38,7 +40,9 @@ export default function AdminOrders() {
 
   const paid = rows.filter((o) => o.status === "paid");
   const open = rows.filter((o) => o.status === "created");
-  const revenue = paid.reduce((a, o) => a + o.amount_kzt, 0);
+  // Выручка по валютам: старые заказы в тенге, новые в долларах — не складываем разное
+  const byCurrency = paid.reduce<Record<string, number>>((a, o) => ({ ...a, [o.currency]: (a[o.currency] ?? 0) + o.amount }), {});
+  const revenue = Object.entries(byCurrency).map(([c, sum]) => formatMoney(sum, c)).join(" + ") || formatMoney(0, "USD");
 
   return (
     <div className="rise">
@@ -46,7 +50,7 @@ export default function AdminOrders() {
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
         <Stat icon="cart" label={t("admin.statOrders")} value={rows.length} />
         <Stat icon="clock" label={t("admin.statOpen")} value={open.length} tone="bg-sun-soft text-[#a26b00]" />
-        <Stat icon="wallet" label={t("admin.statRevenue")} value={`${revenue.toLocaleString(intlLocale())} ₸`} tone="bg-mint-soft text-mint" />
+        <Stat icon="wallet" label={t("admin.statRevenue")} value={revenue} tone="bg-mint-soft text-mint" />
       </div>
       <div className="card overflow-hidden p-0">
         <div className="overflow-x-auto">
@@ -80,7 +84,7 @@ export default function AdminOrders() {
                     </span>
                   </td>
                   <td className="whitespace-nowrap">
-                    <span className="block font-semibold tabular-nums">{o.amount_kzt.toLocaleString(intlLocale())} ₸</span>
+                    <span className="block font-semibold tabular-nums">{formatMoney(o.amount, o.currency)}</span>
                     <span className="block text-xs text-ink-3">{o.package_code}</span>
                   </td>
                   <td>

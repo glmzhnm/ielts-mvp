@@ -9,7 +9,7 @@ TEXTS: dict[str, dict[str, str]] = {
             "Привет! Это пробный экзамен IELTS Speaking с ИИ-экзаменатором.\n\n"
             "• Полный мок: Part 1, 2 и 3, 11–14 минут, вопросы голосом\n"
             "• Через минуту после экзамена — балл по 4 критериям и разбор ошибок\n"
-            "• Первый мок — 500 ₸\n\n"
+            "• Первый мок — $1.99\n\n"
             "Нажми кнопку ниже, чтобы начать. Понадобится микрофон и тихое место."
         ),
         "OPEN_APP": "Открыть пробный экзамен",
@@ -36,7 +36,7 @@ TEXTS: dict[str, dict[str, str]] = {
             "Сәлем! Бұл ЖИ-емтихан алушымен IELTS Speaking сынақ емтиханы.\n\n"
             "• Толық мок: Part 1, 2 және 3, 11–14 минут, сұрақтар дауыспен\n"
             "• Емтиханнан кейін бір минутта — 4 критерий бойынша балл және қателер талдауы\n"
-            "• Алғашқы мок — 500 ₸\n\n"
+            "• Алғашқы мок — $1.99\n\n"
             "Бастау үшін төмендегі батырманы бас. Микрофон мен тыныш жер керек болады."
         ),
         "OPEN_APP": "Сынақ емтиханын ашу",
@@ -63,7 +63,7 @@ TEXTS: dict[str, dict[str, str]] = {
             "Hi! This is an IELTS Speaking mock exam with an AI examiner.\n\n"
             "• Full mock: Part 1, 2 and 3, 11–14 minutes, questions asked out loud\n"
             "• A minute after the exam — your band on 4 criteria and a breakdown of mistakes\n"
-            "• First mock — 500 ₸\n\n"
+            "• First mock — $1.99\n\n"
             "Tap the button below to start. You'll need a microphone and a quiet place."
         ),
         "OPEN_APP": "Open the mock exam",

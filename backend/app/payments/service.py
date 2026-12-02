@@ -8,7 +8,7 @@ from sqlalchemy import or_, select
 from sqlalchemy.orm import Session
 
 from app.models import MockSession, Order, User, utcnow
-from app.payments.packages import INTRO_PACKAGE, INTRO_PRICE_KZT, MOCKS_VALID_DAYS, UPGRADE_WINDOW
+from app.payments.packages import INTRO_ORDERS, INTRO_PACKAGE, MOCKS_VALID_DAYS, UPGRADE_WINDOW
 
 log = logging.getLogger(__name__)
 
@@ -17,8 +17,9 @@ class PaymentError(Exception):
     pass
 
 
-def grant_paid(db: Session, order_id: int, provider_payment_id: str, amount_kzt: int | None = None) -> bool:
-    """True — моки начислены сейчас; False — заказ уже был оплачен раньше (ничего не делаем)."""
+def grant_paid(db: Session, order_id: int, provider_payment_id: str, amount: int | None = None) -> bool:
+    """True — моки начислены сейчас; False — заказ уже был оплачен раньше (ничего не делаем).
+    amount — сколько заплатили по данным провайдера, в минимальных единицах валюты заказа."""
     # SELECT ... FOR UPDATE: два одновременных вебхука по одному заказу выполнятся по очереди
     order = db.scalar(select(Order).where(Order.id == order_id).with_for_update())
     if order is None:
@@ -27,7 +28,7 @@ def grant_paid(db: Session, order_id: int, provider_payment_id: str, amount_kzt:
         return False
     if order.status != "created":
         raise PaymentError(f"order_in_status_{order.status}")
-    if amount_kzt is not None and amount_kzt != order.amount_kzt:
+    if amount is not None and amount != order.amount:
         raise PaymentError("amount_mismatch")  # заплатили не ту сумму — не начисляем, разбираемся вручную
     now = utcnow()
     order.status = "paid"
@@ -80,10 +81,14 @@ def has_paid_orders(db: Session, user: User) -> bool:
 
 
 def upgrade_until(db: Session, user: User) -> datetime | None:
-    """До какого момента действует зачёт первого мока: единственная оплата — вступительный мок за 500 ₸,
+    """До какого момента действует зачёт первого мока: единственная оплата — вступительный мок ($1.99 или 500 ₸ до 2 дек 2026),
     и с первого оценённого мока прошло меньше 48 ч. Иначе None."""
     paid = db.scalars(select(Order).where(Order.user_id == user.id, Order.status == "paid").limit(2)).all()
-    if len(paid) != 1 or paid[0].package_code != INTRO_PACKAGE or paid[0].amount_kzt != INTRO_PRICE_KZT:
+    if (
+        len(paid) != 1
+        or paid[0].package_code != INTRO_PACKAGE
+        or (paid[0].currency, paid[0].amount) not in INTRO_ORDERS
+    ):
         return None
     first = db.scalar(
         select(MockSession.finished_at)

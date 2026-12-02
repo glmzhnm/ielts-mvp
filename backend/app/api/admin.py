@@ -264,7 +264,7 @@ def list_orders(db: Session = Depends(get_db)) -> list[dict]:
     return [
         {
             "id": o.id, "user": _user_label(o.user), "user_id": o.user_id, "package_code": o.package_code, "mocks_count": o.mocks_count,
-            "amount_kzt": o.amount_kzt, "status": o.status, "provider": o.provider, "contact": o.contact,
+            "amount": o.amount, "currency": o.currency, "status": o.status, "provider": o.provider, "contact": o.contact,
             "created_at": o.created_at, "paid_at": o.paid_at,
         }
         for o in rows

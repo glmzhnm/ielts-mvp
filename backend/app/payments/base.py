@@ -26,7 +26,7 @@ class WebhookEvent:
     order_id: int
     provider_payment_id: str
     paid: bool
-    amount_kzt: int | None
+    amount: int | None  # в минимальных единицах валюты заказа (центы, тенге)
 
 
 class PaymentProvider:

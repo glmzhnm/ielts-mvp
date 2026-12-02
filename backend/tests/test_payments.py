@@ -79,7 +79,8 @@ def test_freedompay_webhook(client, settings, monkeypatch, make_user, auth_heade
         "pg_order_id": str(oid),
         "pg_payment_id": "777",
         "pg_result": "1",
-        "pg_amount": str(db.get(Order, oid).amount_kzt),
+        "pg_amount": f"{db.get(Order, oid).amount / 100:.2f}",  # Freedom Pay шлёт сумму в долларах, не в центах
+        "pg_currency": "USD",
         "pg_salt": "x",
     }
 
@@ -102,6 +103,7 @@ def test_freedompay_amount_mismatch(client, settings, monkeypatch, make_user, au
         "pg_payment_id": "1",
         "pg_result": "1",
         "pg_amount": "10",
+        "pg_currency": "USD",
         "pg_salt": "x",
     }
     r = client.post("/api/payments/webhook/freedompay", data=_signed(form))
@@ -123,19 +125,20 @@ def test_intro_price_then_regular(client, settings, monkeypatch, make_user, auth
     monkeypatch.setattr(settings, "payment_provider", "manual")
     u = make_user()
     h = auth_header(u)
-    regular = PACKAGES["mock1"]["amount_kzt"]
+    regular = PACKAGES["mock1"]["amount"]
     prices = {
-        p["code"]: p["amount_kzt"] for p in client.get("/api/payments/packages", headers=h).json()["packages"]
+        p["code"]: p["amount"] for p in client.get("/api/payments/packages", headers=h).json()["packages"]
     }
-    assert prices["mock1"] == 500 and prices["mock3"] == PACKAGES["mock3"]["amount_kzt"]
+    assert prices["mock1"] == 199 and prices["mock3"] == PACKAGES["mock3"]["amount"]
     # без входа — обычная цена не ломается, вступительная тоже видна
     assert client.get("/api/payments/packages").status_code == 200
     o = _order(client, h, "mock1")
-    assert db.get(Order, o["order_id"]).amount_kzt == 500
+    first = db.get(Order, o["order_id"])
+    assert (first.amount, first.currency) == (199, "USD")
     client.post(f"/api/admin/orders/{o['order_id']}/confirm", headers=admin_h)
     o2 = _order(client, h, "mock1")
     db.expire_all()
-    assert db.get(Order, o2["order_id"]).amount_kzt == regular
+    assert db.get(Order, o2["order_id"]).amount == regular
 
 
 def test_cancel_paid_order_revokes_mocks(client, settings, monkeypatch, make_user, auth_header, admin_h, db):
@@ -175,9 +178,10 @@ def test_packages_show_anchor_and_discount(client):
     p = client.get("/api/payments/packages").json()
     assert p["valid_days"] == 90
     m5 = {x["code"]: x for x in p["packages"]}["mock5"]
-    # акция 5+1: шестой мок в подарок, зачёркнутая цена — 6 × 990
+    # акция 5+1: шестой мок в подарок, зачёркнутая цена — 6 × $2.99
     assert m5["mocks"] == 5 and m5["bonus_mocks"] == 1
-    assert m5["regular_amount_kzt"] == 6 * 990 and m5["amount_kzt"] == 3490 and m5["discount_pct"] == 41
+    assert m5["regular_amount"] == 6 * 299 and m5["amount"] == 899 and m5["discount_pct"] == 50
+    assert m5["currency"] == "USD"
     assert {x["code"]: x for x in p["packages"]}["mock3"]["bonus_mocks"] == 0
 
 
@@ -200,18 +204,18 @@ def test_upgrade_credit_after_first_mock(client, settings, monkeypatch, make_use
     monkeypatch.setattr(settings, "payment_provider", "manual")
     u = make_user()
     h = auth_header(u)
-    _pay(client, h, admin_h, "mock1")  # вступительный мок за 500
+    _pay(client, h, admin_h, "mock1")  # вступительный мок за $1.99
     assert _pkgs(client, h)["mock5"]["promo"] is None  # мок ещё не пройден — зачёта нет
 
     s = MockSession(user_id=u.id, plan_json={}, status="scored", finished_at=utcnow() - timedelta(hours=47))
     db.add(s)
     db.commit()
     m5 = _pkgs(client, h)["mock5"]
-    assert m5["promo"] == "upgrade" and m5["amount_kzt"] == 2990 and m5["promo_until"]
+    assert m5["promo"] == "upgrade" and m5["amount"] == 699 and m5["promo_until"]
     oid = _pay(client, h, admin_h, "mock5")
     db.expire_all()
-    assert db.get(Order, oid).amount_kzt == 2990
-    assert _pkgs(client, h)["mock5"]["amount_kzt"] == 3490  # зачёт одноразовый
+    assert db.get(Order, oid).amount == 699
+    assert _pkgs(client, h)["mock5"]["amount"] == 899  # зачёт одноразовый
 
 
 def test_upgrade_credit_expires_after_48h(client, settings, monkeypatch, make_user, auth_header, admin_h, db):
@@ -227,7 +231,31 @@ def test_upgrade_credit_expires_after_48h(client, settings, monkeypatch, make_us
         MockSession(user_id=u.id, plan_json={}, status="scored", finished_at=utcnow() - timedelta(hours=49))
     )
     db.commit()
-    assert _pkgs(client, h)["mock5"]["amount_kzt"] == 3490
+    assert _pkgs(client, h)["mock5"]["amount"] == 899
+
+
+def test_upgrade_credit_for_old_tenge_intro(client, make_user, auth_header, db):
+    """Вступительный мок, купленный ещё за 500 ₸, тоже даёт зачёт на пакет 5+1 в долларах."""
+    from datetime import timedelta
+
+    from app.models import MockSession, utcnow
+
+    u = make_user()
+    db.add(Order(user_id=u.id, package_code="mock1", mocks_count=1, amount=500, currency="KZT",
+                 provider="fake_door", status="paid", paid_at=utcnow()))  # fmt: skip
+    db.add(
+        MockSession(user_id=u.id, plan_json={}, status="scored", finished_at=utcnow() - timedelta(hours=1))
+    )
+    db.commit()
+    m5 = _pkgs(client, auth_header(u))["mock5"]
+    assert m5["promo"] == "upgrade" and m5["amount"] == 699
+
+
+def test_format_money():
+    from app.payments.packages import format_money
+
+    assert format_money(199, "USD") == "$1.99" and format_money(899, "USD") == "$8.99"
+    assert format_money(500, "KZT") == "500 ₸"
 
 
 def test_paid_mocks_expire(client, settings, monkeypatch, make_user, auth_header, admin_h, db):

@@ -166,7 +166,8 @@ class Order(Base):
     user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
     package_code: Mapped[str] = mapped_column(String(50))
     mocks_count: Mapped[int] = mapped_column(Integer, default=0)  # ДОБАВЛЕНО: фиксируем на момент заказа
-    amount_kzt: Mapped[int] = mapped_column(Integer)
+    amount: Mapped[int] = mapped_column(Integer)  # в минимальных единицах: USD — центы, KZT — тенге
+    currency: Mapped[str] = mapped_column(String(3), default="USD")
     status: Mapped[str] = mapped_column(String(20), default="created", index=True)
     provider: Mapped[str] = mapped_column(String(30))
     provider_payment_id: Mapped[str | None] = mapped_column(String(200))

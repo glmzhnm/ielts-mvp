@@ -9,6 +9,7 @@ import httpx
 from app.config import get_settings
 from app.models import Order, User
 from app.payments.base import InvalidSignature, PaymentInit, PaymentProvider, WebhookEvent
+from app.payments.packages import MINOR_UNITS, format_money
 
 
 class FakeDoorProvider(PaymentProvider):
@@ -29,7 +30,7 @@ class ManualProvider(PaymentProvider):
         return PaymentInit(
             mode="manual",
             instructions=(
-                f"Переведи {order.amount_kzt} ₸ и укажи в комментарии номер заказа #{order.id}. "
+                f"Переведи {format_money(order.amount, order.currency)} и укажи в комментарии номер заказа #{order.id}. "
                 "Моки начислятся после подтверждения оплаты (обычно в течение дня)."
             ),
         )
@@ -61,8 +62,8 @@ class FreedomPayProvider(PaymentProvider):
         params = {
             "pg_merchant_id": self.merchant_id,
             "pg_order_id": str(order.id),
-            "pg_amount": str(order.amount_kzt),
-            "pg_currency": "KZT",
+            "pg_amount": f"{order.amount / MINOR_UNITS[order.currency]:g}",
+            "pg_currency": order.currency,
             "pg_description": f"IELTS mock package {order.package_code}",
             "pg_salt": secrets.token_hex(8),
             "pg_result_url": f"{self.base_url}/api/payments/webhook/freedompay",
@@ -89,7 +90,9 @@ class FreedomPayProvider(PaymentProvider):
             order_id=int(form["pg_order_id"]),
             provider_payment_id=str(form["pg_payment_id"]),
             paid=form.get("pg_result") == "1",
-            amount_kzt=int(float(form["pg_amount"])) if form.get("pg_amount") else None,
+            amount=round(float(form["pg_amount"]) * MINOR_UNITS.get(form.get("pg_currency", "KZT"), 1))
+            if form.get("pg_amount")
+            else None,
         )
 
     def webhook_response(self, ok: bool) -> tuple[str, str]:

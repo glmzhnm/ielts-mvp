@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { t, intlLocale } from "@/i18n";
 import { api } from "@/lib/api";
-import { formatUntil } from "@/lib/format";
+import { formatMoney, formatUntil } from "@/lib/format";
 import { openExternal } from "@/lib/telegram";
 import { useQueryParam } from "@/lib/useQuery";
 import { RequireAuth } from "@/components/RequireAuth";
@@ -16,8 +16,9 @@ type Pkg = {
   code: string;
   mocks: number;
   bonus_mocks: number;
-  amount_kzt: number;
-  regular_amount_kzt: number;
+  amount: number;
+  currency: string;
+  regular_amount: number;
   discount_pct: number;
   promo: "intro" | "upgrade" | null;
   promo_until: string | null;
@@ -81,7 +82,7 @@ function Buy() {
           {pkgs.length === 0 && [0, 1, 2].map((i) => <div key={i} className="skeleton h-96" />)}
           {pkgs.map((p, i) => {
             const featured = p.code === featuredCode;
-            const discounted = p.amount_kzt < p.regular_amount_kzt;
+            const discounted = p.amount < p.regular_amount;
             return (
               <div
                 key={p.code}
@@ -108,21 +109,20 @@ function Buy() {
                   )}
                 </p>
                 <p className="mt-4 flex items-baseline gap-2">
-                  <span className="font-display text-5xl font-extrabold tabular-nums">{p.amount_kzt.toLocaleString(intlLocale())}</span>
-                  <span className="font-display text-2xl font-extrabold">₸</span>
+                  <span className="font-display text-5xl font-extrabold tabular-nums">{formatMoney(p.amount, p.currency)}</span>
                   {discounted && (
                     <span className={`ml-1 text-sm line-through ${featured ? "text-white/60" : "text-ink-3"}`}>
-                      {p.regular_amount_kzt.toLocaleString(intlLocale())} ₸
+                      {formatMoney(p.regular_amount, p.currency)}
                     </span>
                   )}
                 </p>
                 <p className={`mt-1 text-sm ${featured ? "text-white/75" : "text-ink-3"}`}>
-                  {t("buy.perMock", { price: Math.round(p.amount_kzt / (p.mocks + p.bonus_mocks)).toLocaleString(intlLocale()) })}
+                  {t("buy.perMock", { price: formatMoney(Math.round(p.amount / (p.mocks + p.bonus_mocks)), p.currency) })}
                   {discounted && (
                     <>
                       {" · "}
                       <span className={`font-semibold ${featured ? "text-sun" : "text-mint"}`}>
-                        {t("buy.save", { amount: (p.regular_amount_kzt - p.amount_kzt).toLocaleString(intlLocale()) })}
+                        {t("buy.save", { amount: formatMoney(p.regular_amount - p.amount, p.currency) })}
                       </span>
                     </>
                   )}
