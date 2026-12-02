@@ -1,0 +1,2043 @@
+{
+ "_comment": "Словарь IELTS по темам Speaking. Генерируется scripts/build_vocab.py — правь там. code стабилен: по нему обновляет сидинг.",
+ "topics": [
+  {
+   "code": "education",
+   "title": {
+    "ru": "Учёба и образование",
+    "kk": "Білім және оқу",
+    "en": "Education & study"
+   },
+   "question_topics": [
+    "work_study",
+    "teacher",
+    "language_learning",
+    "learned_skill",
+    "website_learning",
+    "books",
+    "reading_habits",
+    "handwriting",
+    "languages"
+   ],
+   "words": [
+    {
+     "code": "education-curriculum",
+     "word": "curriculum",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "the subjects taught at a school or university",
+     "example": "Our school curriculum was quite traditional, with a lot of maths and science.",
+     "ru": "учебная программа",
+     "kk": "оқу бағдарламасы"
+    },
+    {
+     "code": "education-tuition-fees",
+     "word": "tuition fees",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "money you pay to study at a college or university",
+     "example": "Tuition fees in my country have gone up a lot recently.",
+     "ru": "плата за обучение",
+     "kk": "оқу ақысы"
+    },
+    {
+     "code": "education-cram",
+     "word": "cram",
+     "pos": "verb",
+     "level": "B2",
+     "definition": "to study a lot in a short time just before an exam",
+     "example": "I usually cram the night before an exam, which isn't the best idea.",
+     "ru": "зубрить в последний момент",
+     "kk": "емтихан алдында асығыс жаттау"
+    },
+    {
+     "code": "education-hands-on",
+     "word": "hands-on",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "learning by doing things, not only by reading or listening",
+     "example": "I prefer hands-on learning, like lab work or real projects.",
+     "ru": "практический",
+     "kk": "практикалық"
+    },
+    {
+     "code": "education-fall-behind",
+     "word": "fall behind",
+     "pos": "phrasal verb",
+     "level": "B2",
+     "definition": "to fail to keep up with other people",
+     "example": "If you miss a week of classes, it's really easy to fall behind.",
+     "ru": "отставать",
+     "kk": "артта қалу"
+    },
+    {
+     "code": "education-rote-learning",
+     "word": "rote learning",
+     "pos": "noun",
+     "level": "C1",
+     "definition": "learning by repeating things without really understanding them",
+     "example": "Rote learning helps with vocabulary, but not with real understanding.",
+     "ru": "заучивание наизусть",
+     "kk": "жаттанды оқу"
+    },
+    {
+     "code": "education-well-rounded",
+     "word": "well-rounded",
+     "pos": "adjective",
+     "level": "C1",
+     "definition": "having a wide range of skills, knowledge and experience",
+     "example": "I think university should produce well-rounded people, not just narrow specialists.",
+     "ru": "всесторонне развитый",
+     "kk": "жан-жақты дамыған"
+    },
+    {
+     "code": "education-major-in",
+     "word": "major in",
+     "pos": "verb",
+     "level": "B2",
+     "definition": "to study a subject as your main subject at university",
+     "example": "I'm majoring in economics at a university in Almaty.",
+     "ru": "специализироваться (в вузе)",
+     "kk": "мамандану"
+    },
+    {
+     "code": "education-extracurricular-activities",
+     "word": "extracurricular activities",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "activities you do at school or university outside normal lessons",
+     "example": "Extracurricular activities like the debate club gave me a lot of confidence.",
+     "ru": "внеклассные занятия",
+     "kk": "сабақтан тыс іс-шаралар"
+    },
+    {
+     "code": "education-self-discipline",
+     "word": "self-discipline",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "the ability to make yourself work without anyone telling you to",
+     "example": "Online courses require a lot of self-discipline.",
+     "ru": "самодисциплина",
+     "kk": "өзін-өзі тәртіпке салу"
+    },
+    {
+     "code": "education-pick-up",
+     "word": "pick up",
+     "pos": "phrasal verb",
+     "level": "B2",
+     "definition": "to learn a skill or language in an informal way",
+     "example": "I picked up some Turkish while I was travelling.",
+     "ru": "освоить по ходу дела",
+     "kk": "үйреніп алу"
+    },
+    {
+     "code": "education-a-steep-learning-curve",
+     "word": "a steep learning curve",
+     "pos": "idiom",
+     "level": "C1",
+     "definition": "something that is very difficult to learn at the beginning",
+     "example": "Programming had a steep learning curve, but now I really enjoy it.",
+     "ru": "трудное начало в освоении",
+     "kk": "басында меңгеру қиын нәрсе"
+    },
+    {
+     "code": "education-broaden-your-horizons",
+     "word": "broaden your horizons",
+     "pos": "idiom",
+     "level": "B2",
+     "definition": "to experience new things that change the way you think",
+     "example": "Studying abroad really broadens your horizons.",
+     "ru": "расширять кругозор",
+     "kk": "ой-өрісті кеңейту"
+    },
+    {
+     "code": "education-academic-pressure",
+     "word": "academic pressure",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "the stress students feel because of studying and grades",
+     "example": "There's a lot of academic pressure on students before the national exam.",
+     "ru": "давление учёбы",
+     "kk": "оқу қысымы"
+    },
+    {
+     "code": "education-lifelong-learning",
+     "word": "lifelong learning",
+     "pos": "noun",
+     "level": "C1",
+     "definition": "continuing to learn new things throughout your whole life",
+     "example": "With technology changing so fast, lifelong learning is essential.",
+     "ru": "обучение в течение всей жизни",
+     "kk": "өмір бойы оқу"
+    }
+   ]
+  },
+  {
+   "code": "work",
+   "title": {
+    "ru": "Работа и карьера",
+    "kk": "Жұмыс және мансап",
+    "en": "Work & career"
+   },
+   "question_topics": [
+    "work_study",
+    "job",
+    "busy_day",
+    "goal",
+    "achievement"
+   ],
+   "words": [
+    {
+     "code": "work-workload",
+     "word": "workload",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "the amount of work you have to do",
+     "example": "My workload almost doubles at the end of every month.",
+     "ru": "рабочая нагрузка",
+     "kk": "жұмыс көлемі"
+    },
+    {
+     "code": "work-meet-a-deadline",
+     "word": "meet a deadline",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to finish something by the time it has to be done",
+     "example": "It's stressful, but I always manage to meet my deadlines.",
+     "ru": "уложиться в срок",
+     "kk": "мерзімге үлгеру"
+    },
+    {
+     "code": "work-job-satisfaction",
+     "word": "job satisfaction",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "the feeling of enjoying your job and finding it worthwhile",
+     "example": "For me, job satisfaction matters more than a high salary.",
+     "ru": "удовлетворённость работой",
+     "kk": "жұмысқа қанағаттану"
+    },
+    {
+     "code": "work-career-prospects",
+     "word": "career prospects",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "your chances of being successful in a job in the future",
+     "example": "IT offers excellent career prospects in Kazakhstan right now.",
+     "ru": "карьерные перспективы",
+     "kk": "мансаптық болашақ"
+    },
+    {
+     "code": "work-climb-the-career-ladder",
+     "word": "climb the career ladder",
+     "pos": "idiom",
+     "level": "C1",
+     "definition": "to get promoted to better jobs step by step",
+     "example": "He climbed the career ladder quickly thanks to his hard work.",
+     "ru": "подниматься по карьерной лестнице",
+     "kk": "мансап сатысымен көтерілу"
+    },
+    {
+     "code": "work-work-life-balance",
+     "word": "work-life balance",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "a healthy balance between time at work and personal time",
+     "example": "Working from home has really improved my work-life balance.",
+     "ru": "баланс работы и личной жизни",
+     "kk": "жұмыс пен жеке өмір теңгерімі"
+    },
+    {
+     "code": "work-be-snowed-under",
+     "word": "be snowed under",
+     "pos": "idiom",
+     "level": "C1",
+     "definition": "to have much more work than you can easily deal with",
+     "example": "I'm completely snowed under with assignments this week.",
+     "ru": "быть заваленным работой",
+     "kk": "жұмысқа батып қалу"
+    },
+    {
+     "code": "work-remote-work",
+     "word": "remote work",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "working from home or anywhere outside the office",
+     "example": "Remote work saves me time, but I miss seeing my colleagues.",
+     "ru": "удалённая работа",
+     "kk": "қашықтан жұмыс"
+    },
+    {
+     "code": "work-entry-level",
+     "word": "entry-level",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "suitable for someone who is just starting a career",
+     "example": "Most graduates start in entry-level positions.",
+     "ru": "начального уровня",
+     "kk": "бастапқы деңгейдегі"
+    },
+    {
+     "code": "work-take-on-responsibility",
+     "word": "take on responsibility",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to agree to be in charge of something",
+     "example": "In my last job I took on more responsibility as a team leader.",
+     "ru": "брать на себя ответственность",
+     "kk": "жауапкершілікті мойнына алу"
+    },
+    {
+     "code": "work-burnout",
+     "word": "burnout",
+     "pos": "noun",
+     "level": "C1",
+     "definition": "extreme tiredness caused by working too hard for too long",
+     "example": "Without proper breaks, people can easily suffer from burnout.",
+     "ru": "выгорание",
+     "kk": "эмоционалдық күйіп қалу"
+    },
+    {
+     "code": "work-self-employed",
+     "word": "self-employed",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "working for yourself instead of for a company",
+     "example": "My uncle is self-employed; he runs a small bakery.",
+     "ru": "работающий на себя",
+     "kk": "өз бетінше жұмыс істейтін"
+    },
+    {
+     "code": "work-a-nine-to-five-job",
+     "word": "a nine-to-five job",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "a regular office job with fixed working hours",
+     "example": "I don't think I'd enjoy a typical nine-to-five job.",
+     "ru": "стандартная офисная работа",
+     "kk": "кеңседегі тұрақты жұмыс"
+    },
+    {
+     "code": "work-gain-experience",
+     "word": "gain experience",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to get knowledge and skills by doing something",
+     "example": "I took a part-time job to gain some experience.",
+     "ru": "получать опыт",
+     "kk": "тәжірибе жинау"
+    },
+    {
+     "code": "work-rewarding",
+     "word": "rewarding",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "giving you satisfaction, even if not much money",
+     "example": "Teaching isn't very well paid, but it's incredibly rewarding.",
+     "ru": "приносящий удовлетворение",
+     "kk": "көңілге қанағат беретін"
+    }
+   ]
+  },
+  {
+   "code": "technology",
+   "title": {
+    "ru": "Технологии и интернет",
+    "kk": "Технология және интернет",
+    "en": "Technology & the internet"
+   },
+   "question_topics": [
+    "internet",
+    "mobile_phones",
+    "social_media",
+    "app_game",
+    "invention",
+    "technology",
+    "website",
+    "website_learning"
+   ],
+   "words": [
+    {
+     "code": "technology-be-addicted-to",
+     "word": "be addicted to",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to be unable to stop doing or using something",
+     "example": "A lot of teenagers are addicted to their phones.",
+     "ru": "быть зависимым от",
+     "kk": "тәуелді болу"
+    },
+    {
+     "code": "technology-screen-time",
+     "word": "screen time",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "the amount of time you spend looking at a phone, computer or TV",
+     "example": "I try to limit my screen time before bed.",
+     "ru": "время перед экраном",
+     "kk": "экран алдындағы уақыт"
+    },
+    {
+     "code": "technology-user-friendly",
+     "word": "user-friendly",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "easy for people to use or understand",
+     "example": "The app is so user-friendly that even my grandmother uses it.",
+     "ru": "удобный в использовании",
+     "kk": "қолдануға ыңғайлы"
+    },
+    {
+     "code": "technology-cutting-edge",
+     "word": "cutting-edge",
+     "pos": "adjective",
+     "level": "C1",
+     "definition": "the newest and most advanced",
+     "example": "Cutting-edge technology is usually very expensive at first.",
+     "ru": "передовой, новейший",
+     "kk": "ең озық"
+    },
+    {
+     "code": "technology-keep-in-touch",
+     "word": "keep in touch",
+     "pos": "phrase",
+     "level": "B1",
+     "definition": "to continue to communicate with someone",
+     "example": "Social media helps me keep in touch with friends who live abroad.",
+     "ru": "поддерживать связь",
+     "kk": "байланыс үзбеу"
+    },
+    {
+     "code": "technology-go-viral",
+     "word": "go viral",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to spread very quickly on the internet",
+     "example": "A video of a cat in our neighbourhood went viral last week.",
+     "ru": "стать вирусным",
+     "kk": "желіде тез тарап кету"
+    },
+    {
+     "code": "technology-online-privacy",
+     "word": "online privacy",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "keeping your personal information safe on the internet",
+     "example": "I don't think people worry enough about their online privacy.",
+     "ru": "конфиденциальность в сети",
+     "kk": "желідегі жеке құпиялылық"
+    },
+    {
+     "code": "technology-tech-savvy",
+     "word": "tech-savvy",
+     "pos": "adjective",
+     "level": "C1",
+     "definition": "knowing a lot about modern technology and using it well",
+     "example": "Young people are generally more tech-savvy than their parents.",
+     "ru": "разбирающийся в технике",
+     "kk": "технологияны жақсы меңгерген"
+    },
+    {
+     "code": "technology-rely-on",
+     "word": "rely on",
+     "pos": "phrasal verb",
+     "level": "B2",
+     "definition": "to need something and depend on it",
+     "example": "We rely on our phones for almost everything these days.",
+     "ru": "полагаться на",
+     "kk": "сүйену"
+    },
+    {
+     "code": "technology-a-double-edged-sword",
+     "word": "a double-edged sword",
+     "pos": "idiom",
+     "level": "C1",
+     "definition": "something that has both good and bad effects",
+     "example": "Social media is a double-edged sword: it's useful but very distracting.",
+     "ru": "палка о двух концах",
+     "kk": "екі жүзді қылыш"
+    },
+    {
+     "code": "technology-be-glued-to-the-screen",
+     "word": "be glued to the screen",
+     "pos": "idiom",
+     "level": "C1",
+     "definition": "to look at a screen for a long time without stopping",
+     "example": "My little brother is glued to the screen all evening.",
+     "ru": "не отрываться от экрана",
+     "kk": "экраннан көз алмау"
+    },
+    {
+     "code": "technology-digital-literacy",
+     "word": "digital literacy",
+     "pos": "noun",
+     "level": "C1",
+     "definition": "the ability to use digital technology and the internet well",
+     "example": "Schools should teach digital literacy from an early age.",
+     "ru": "цифровая грамотность",
+     "kk": "цифрлық сауаттылық"
+    },
+    {
+     "code": "technology-browse",
+     "word": "browse",
+     "pos": "verb",
+     "level": "B2",
+     "definition": "to look through websites or information without a clear aim",
+     "example": "I usually browse news sites on my way to university.",
+     "ru": "просматривать (сайты)",
+     "kk": "шолып қарау"
+    },
+    {
+     "code": "technology-outdated",
+     "word": "outdated",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "old and no longer useful or modern",
+     "example": "My laptop is quite outdated, so it's really slow.",
+     "ru": "устаревший",
+     "kk": "ескірген"
+    },
+    {
+     "code": "technology-convenience",
+     "word": "convenience",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "the quality of being easy and saving time",
+     "example": "The main advantage of online shopping is convenience.",
+     "ru": "удобство",
+     "kk": "ыңғайлылық"
+    }
+   ]
+  },
+  {
+   "code": "environment",
+   "title": {
+    "ru": "Природа и экология",
+    "kk": "Табиғат және экология",
+    "en": "Nature & environment"
+   },
+   "question_topics": [
+    "nature",
+    "weather",
+    "environment_problem",
+    "natural_place",
+    "weather_event",
+    "animals",
+    "animal"
+   ],
+   "words": [
+    {
+     "code": "environment-breathtaking",
+     "word": "breathtaking",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "extremely beautiful or impressive",
+     "example": "The view from Big Almaty Lake is absolutely breathtaking.",
+     "ru": "захватывающий дух",
+     "kk": "таңғажайып"
+    },
+    {
+     "code": "environment-air-pollution",
+     "word": "air pollution",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "dirty and harmful substances in the air",
+     "example": "Air pollution in Almaty gets really bad in winter.",
+     "ru": "загрязнение воздуха",
+     "kk": "ауаның ластануы"
+    },
+    {
+     "code": "environment-cut-down-on",
+     "word": "cut down on",
+     "pos": "phrasal verb",
+     "level": "B2",
+     "definition": "to use or do less of something",
+     "example": "We should all cut down on plastic bags.",
+     "ru": "сокращать (потребление)",
+     "kk": "азайту"
+    },
+    {
+     "code": "environment-eco-friendly",
+     "word": "eco-friendly",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "not harmful to the environment",
+     "example": "I try to buy eco-friendly products whenever I can.",
+     "ru": "экологичный",
+     "kk": "экологиялық таза"
+    },
+    {
+     "code": "environment-renewable-energy",
+     "word": "renewable energy",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "energy from sources like the sun or wind that do not run out",
+     "example": "Kazakhstan has huge potential for renewable energy, especially wind.",
+     "ru": "возобновляемая энергия",
+     "kk": "жаңартылатын энергия"
+    },
+    {
+     "code": "environment-raise-awareness",
+     "word": "raise awareness",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to help people know more about a problem",
+     "example": "Schools can raise awareness about recycling.",
+     "ru": "повышать осведомлённость",
+     "kk": "хабардарлықты арттыру"
+    },
+    {
+     "code": "environment-endangered-species",
+     "word": "endangered species",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "a type of animal or plant that may soon disappear",
+     "example": "The snow leopard is an endangered species.",
+     "ru": "вымирающий вид",
+     "kk": "жойылып бара жатқан түр"
+    },
+    {
+     "code": "environment-climate-change",
+     "word": "climate change",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "long-term changes in the Earth's weather, especially getting warmer",
+     "example": "Climate change is making our summers hotter every year.",
+     "ru": "изменение климата",
+     "kk": "климаттың өзгеруі"
+    },
+    {
+     "code": "environment-get-away-from-it-all",
+     "word": "get away from it all",
+     "pos": "idiom",
+     "level": "C1",
+     "definition": "to go somewhere to escape daily stress",
+     "example": "I go hiking in the mountains to get away from it all.",
+     "ru": "сбежать от суеты",
+     "kk": "күйбең тірліктен алыстау"
+    },
+    {
+     "code": "environment-scenery",
+     "word": "scenery",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "the natural features of a place, like mountains and forests",
+     "example": "The scenery around Charyn Canyon is stunning.",
+     "ru": "пейзаж",
+     "kk": "табиғат көрінісі"
+    },
+    {
+     "code": "environment-carbon-footprint",
+     "word": "carbon footprint",
+     "pos": "noun",
+     "level": "C1",
+     "definition": "the amount of carbon dioxide your activities produce",
+     "example": "Flying less is one way to reduce your carbon footprint.",
+     "ru": "углеродный след",
+     "kk": "көміртек ізі"
+    },
+    {
+     "code": "environment-single-use-plastic",
+     "word": "single-use plastic",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "plastic items that are used once and then thrown away",
+     "example": "Many cafés have stopped using single-use plastic.",
+     "ru": "одноразовый пластик",
+     "kk": "бір рет қолданылатын пластик"
+    },
+    {
+     "code": "environment-extreme-weather",
+     "word": "extreme weather",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "very unusual or severe weather, like storms or heatwaves",
+     "example": "We've had more extreme weather recently, like sudden snowstorms in spring.",
+     "ru": "экстремальная погода",
+     "kk": "төтенше ауа райы"
+    },
+    {
+     "code": "environment-take-something-for-granted",
+     "word": "take something for granted",
+     "pos": "idiom",
+     "level": "C1",
+     "definition": "to not value something because you always have it",
+     "example": "We often take clean water for granted.",
+     "ru": "принимать как должное",
+     "kk": "қолда бар нәрсені бағаламау"
+    },
+    {
+     "code": "environment-in-the-middle-of-nowhere",
+     "word": "in the middle of nowhere",
+     "pos": "idiom",
+     "level": "B2",
+     "definition": "in a place far away from towns and people",
+     "example": "My grandparents live in a village in the middle of nowhere.",
+     "ru": "в глуши",
+     "kk": "алыс түкпірде"
+    }
+   ]
+  },
+  {
+   "code": "travel",
+   "title": {
+    "ru": "Путешествия и транспорт",
+    "kk": "Саяхат және көлік",
+    "en": "Travel & transport"
+   },
+   "question_topics": [
+    "travel",
+    "transport",
+    "holidays",
+    "journey",
+    "foreign_country",
+    "city_visit"
+   ],
+   "words": [
+    {
+     "code": "travel-off-the-beaten-track",
+     "word": "off the beaten track",
+     "pos": "idiom",
+     "level": "C1",
+     "definition": "far away from places that many tourists visit",
+     "example": "I prefer places off the beaten track to busy tourist spots.",
+     "ru": "вдали от туристических маршрутов",
+     "kk": "туристер көп бармайтын жерде"
+    },
+    {
+     "code": "travel-a-tourist-trap",
+     "word": "a tourist trap",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "a place that attracts tourists and charges them too much",
+     "example": "That market is a tourist trap; everything is overpriced.",
+     "ru": "место, где обдирают туристов",
+     "kk": "туристерден артық ақша алатын жер"
+    },
+    {
+     "code": "travel-set-off",
+     "word": "set off",
+     "pos": "phrasal verb",
+     "level": "B2",
+     "definition": "to start a journey",
+     "example": "We set off early in the morning to avoid the traffic.",
+     "ru": "отправляться в путь",
+     "kk": "жолға шығу"
+    },
+    {
+     "code": "travel-traffic-congestion",
+     "word": "traffic congestion",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "too many vehicles on the roads, so traffic moves slowly",
+     "example": "Traffic congestion is the biggest problem in our city.",
+     "ru": "пробки",
+     "kk": "көлік кептелісі"
+    },
+    {
+     "code": "travel-public-transport",
+     "word": "public transport",
+     "pos": "noun",
+     "level": "B1",
+     "definition": "buses, trains and metro that everyone can use",
+     "example": "Public transport in Almaty has improved, especially the metro.",
+     "ru": "общественный транспорт",
+     "kk": "қоғамдық көлік"
+    },
+    {
+     "code": "travel-rush-hour",
+     "word": "rush hour",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "the busy time when people travel to or from work",
+     "example": "I try to avoid the bus during rush hour.",
+     "ru": "час пик",
+     "kk": "қарбалас уақыт"
+    },
+    {
+     "code": "travel-commute",
+     "word": "commute",
+     "pos": "verb",
+     "level": "B2",
+     "definition": "to travel regularly between home and work or university",
+     "example": "I commute to university by bus, about forty minutes each way.",
+     "ru": "ездить на учёбу или работу",
+     "kk": "оқуға не жұмысқа қатынау"
+    },
+    {
+     "code": "travel-itinerary",
+     "word": "itinerary",
+     "pos": "noun",
+     "level": "C1",
+     "definition": "a detailed plan of a journey",
+     "example": "Our itinerary was so packed that we barely had time to rest.",
+     "ru": "план поездки",
+     "kk": "сапар жоспары"
+    },
+    {
+     "code": "travel-jet-lag",
+     "word": "jet lag",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "tiredness after flying to a place in a different time zone",
+     "example": "I had terrible jet lag after flying to Seoul.",
+     "ru": "джетлаг",
+     "kk": "уақыт белдеуі ауысқаннан болатын шаршау"
+    },
+    {
+     "code": "travel-picturesque",
+     "word": "picturesque",
+     "pos": "adjective",
+     "level": "C1",
+     "definition": "very pretty, like a picture",
+     "example": "We stayed in a picturesque little town by the sea.",
+     "ru": "живописный",
+     "kk": "көркем"
+    },
+    {
+     "code": "travel-go-sightseeing",
+     "word": "go sightseeing",
+     "pos": "phrase",
+     "level": "B1",
+     "definition": "to visit famous places as a tourist",
+     "example": "We went sightseeing in the old part of Istanbul.",
+     "ru": "осматривать достопримечательности",
+     "kk": "көрікті жерлерді аралау"
+    },
+    {
+     "code": "travel-a-once-in-a-lifetime-experience",
+     "word": "a once-in-a-lifetime experience",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "something special that you will probably do only once",
+     "example": "Seeing the northern lights was a once-in-a-lifetime experience.",
+     "ru": "событие раз в жизни",
+     "kk": "өмірде бір рет болатын оқиға"
+    },
+    {
+     "code": "travel-culture-shock",
+     "word": "culture shock",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "feeling confused when you visit a very different culture",
+     "example": "I experienced some culture shock when I first moved abroad.",
+     "ru": "культурный шок",
+     "kk": "мәдени шок"
+    },
+    {
+     "code": "travel-travel-light",
+     "word": "travel light",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to travel with very little luggage",
+     "example": "I always travel light, with just a backpack.",
+     "ru": "путешествовать налегке",
+     "kk": "жеңіл жүкпен саяхаттау"
+    },
+    {
+     "code": "travel-accommodation",
+     "word": "accommodation",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "a place to stay, like a hotel or flat",
+     "example": "Accommodation in the city centre was quite expensive.",
+     "ru": "жильё (в поездке)",
+     "kk": "тұратын орын"
+    }
+   ]
+  },
+  {
+   "code": "home_city",
+   "title": {
+    "ru": "Дом и город",
+    "kk": "Үй және қала",
+    "en": "Home & city"
+   },
+   "question_topics": [
+    "hometown",
+    "home",
+    "neighbours",
+    "building",
+    "public_place_improve",
+    "quiet_place",
+    "childhood_place"
+   ],
+   "words": [
+    {
+     "code": "home_city-spacious",
+     "word": "spacious",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "having a lot of space",
+     "example": "Our new flat is much more spacious than the old one.",
+     "ru": "просторный",
+     "kk": "кең"
+    },
+    {
+     "code": "home_city-cosy",
+     "word": "cosy",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "comfortable, warm and pleasant",
+     "example": "My room is small but really cosy.",
+     "ru": "уютный",
+     "kk": "жайлы"
+    },
+    {
+     "code": "home_city-residential-area",
+     "word": "residential area",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "a part of a town where people live, not work",
+     "example": "I live in a quiet residential area near the mountains.",
+     "ru": "жилой район",
+     "kk": "тұрғын аудан"
+    },
+    {
+     "code": "home_city-bustling",
+     "word": "bustling",
+     "pos": "adjective",
+     "level": "C1",
+     "definition": "full of busy, noisy activity",
+     "example": "The city centre is always bustling with people.",
+     "ru": "оживлённый",
+     "kk": "қайнаған, у-шуы көп"
+    },
+    {
+     "code": "home_city-run-down",
+     "word": "run-down",
+     "pos": "adjective",
+     "level": "C1",
+     "definition": "old and in bad condition",
+     "example": "Some of the old buildings in my district are quite run-down.",
+     "ru": "обветшалый",
+     "kk": "тозған"
+    },
+    {
+     "code": "home_city-high-rise",
+     "word": "high-rise",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "a very tall building with many floors",
+     "example": "More and more high-rises are appearing in Astana.",
+     "ru": "высотка",
+     "kk": "көпқабатты үй"
+    },
+    {
+     "code": "home_city-green-spaces",
+     "word": "green spaces",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "parks and areas with grass and trees in a town",
+     "example": "The city needs more green spaces where people can relax.",
+     "ru": "зелёные зоны",
+     "kk": "жасыл аймақтар"
+    },
+    {
+     "code": "home_city-grow-up",
+     "word": "grow up",
+     "pos": "phrasal verb",
+     "level": "B1",
+     "definition": "to change from a child into an adult",
+     "example": "I grew up in a small town in the north of Kazakhstan.",
+     "ru": "вырасти",
+     "kk": "өсу"
+    },
+    {
+     "code": "home_city-the-cost-of-living",
+     "word": "the cost of living",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "how much money people need for basic things",
+     "example": "The cost of living in big cities is rising fast.",
+     "ru": "стоимость жизни",
+     "kk": "өмір сүру құны"
+    },
+    {
+     "code": "home_city-move-out",
+     "word": "move out",
+     "pos": "phrasal verb",
+     "level": "B2",
+     "definition": "to leave the home where you live",
+     "example": "Most young people want to move out of their parents' place.",
+     "ru": "съехать (от родителей)",
+     "kk": "бөлек шығу"
+    },
+    {
+     "code": "home_city-vibrant",
+     "word": "vibrant",
+     "pos": "adjective",
+     "level": "C1",
+     "definition": "full of energy, life and activity",
+     "example": "Almaty has a really vibrant café culture.",
+     "ru": "яркий, полный жизни",
+     "kk": "жанды"
+    },
+    {
+     "code": "home_city-infrastructure",
+     "word": "infrastructure",
+     "pos": "noun",
+     "level": "C1",
+     "definition": "basic systems like roads, transport and water supply",
+     "example": "The infrastructure in the suburbs really needs improving.",
+     "ru": "инфраструктура",
+     "kk": "инфрақұрылым"
+    },
+    {
+     "code": "home_city-within-walking-distance",
+     "word": "within walking distance",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "close enough to walk to",
+     "example": "Everything I need is within walking distance.",
+     "ru": "в шаговой доступности",
+     "kk": "жаяу жетерлік жерде"
+    },
+    {
+     "code": "home_city-a-sense-of-community",
+     "word": "a sense of community",
+     "pos": "noun",
+     "level": "C1",
+     "definition": "a feeling that you belong to a group of people around you",
+     "example": "In villages there's a much stronger sense of community.",
+     "ru": "чувство общности",
+     "kk": "қауымдастық сезімі"
+    },
+    {
+     "code": "home_city-noise-pollution",
+     "word": "noise pollution",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "unpleasant noise, for example from traffic",
+     "example": "Noise pollution from the main road keeps me awake at night.",
+     "ru": "шумовое загрязнение",
+     "kk": "шу ластануы"
+    }
+   ]
+  },
+  {
+   "code": "health",
+   "title": {
+    "ru": "Здоровье и образ жизни",
+    "kk": "Денсаулық және өмір салты",
+    "en": "Health & lifestyle"
+   },
+   "question_topics": [
+    "sleep",
+    "sport",
+    "mornings",
+    "habit",
+    "food",
+    "cooking",
+    "sport_event",
+    "free_time",
+    "weekends",
+    "hobby"
+   ],
+   "words": [
+    {
+     "code": "health-stay-in-shape",
+     "word": "stay in shape",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to keep your body healthy and fit",
+     "example": "I go swimming twice a week to stay in shape.",
+     "ru": "поддерживать форму",
+     "kk": "денені шымыр ұстау"
+    },
+    {
+     "code": "health-a-sedentary-lifestyle",
+     "word": "a sedentary lifestyle",
+     "pos": "noun",
+     "level": "C1",
+     "definition": "a way of living where you sit a lot and move very little",
+     "example": "Students often have a sedentary lifestyle because they sit all day.",
+     "ru": "сидячий образ жизни",
+     "kk": "қозғалысы аз өмір салты"
+    },
+    {
+     "code": "health-a-balanced-diet",
+     "word": "a balanced diet",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "eating the right amounts of different kinds of food",
+     "example": "A balanced diet includes plenty of fruit and vegetables.",
+     "ru": "сбалансированное питание",
+     "kk": "теңгерімді тамақтану"
+    },
+    {
+     "code": "health-work-out",
+     "word": "work out",
+     "pos": "phrasal verb",
+     "level": "B2",
+     "definition": "to do physical exercise",
+     "example": "I work out at the gym after classes.",
+     "ru": "тренироваться",
+     "kk": "жаттығу жасау"
+    },
+    {
+     "code": "health-junk-food",
+     "word": "junk food",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "food that is quick to eat but not healthy",
+     "example": "I try to avoid junk food, but it's hard when I'm busy.",
+     "ru": "вредная еда",
+     "kk": "зиянды тағам"
+    },
+    {
+     "code": "health-unwind",
+     "word": "unwind",
+     "pos": "verb",
+     "level": "C1",
+     "definition": "to relax after a period of work or stress",
+     "example": "Reading helps me unwind after a long day.",
+     "ru": "расслабиться",
+     "kk": "бой жазу"
+    },
+    {
+     "code": "health-a-night-owl",
+     "word": "a night owl",
+     "pos": "idiom",
+     "level": "B2",
+     "definition": "a person who likes to stay awake late at night",
+     "example": "I'm a night owl; I do my best work after midnight.",
+     "ru": "сова (о человеке)",
+     "kk": "түнде сергек жүретін адам"
+    },
+    {
+     "code": "health-an-early-bird",
+     "word": "an early bird",
+     "pos": "idiom",
+     "level": "B2",
+     "definition": "a person who likes to get up early",
+     "example": "My dad is an early bird; he's up at six every day.",
+     "ru": "жаворонок (о человеке)",
+     "kk": "ерте тұратын адам"
+    },
+    {
+     "code": "health-get-into-the-habit-of",
+     "word": "get into the habit of",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to start doing something regularly",
+     "example": "I've got into the habit of drinking water instead of soda.",
+     "ru": "завести привычку",
+     "kk": "әдетке айналдыру"
+    },
+    {
+     "code": "health-home-cooked",
+     "word": "home-cooked",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "made at home, not in a restaurant",
+     "example": "Nothing beats a home-cooked meal made by my mum.",
+     "ru": "домашний (о еде)",
+     "kk": "үйде пісірілген"
+    },
+    {
+     "code": "health-well-being",
+     "word": "well-being",
+     "pos": "noun",
+     "level": "C1",
+     "definition": "feeling healthy, comfortable and happy",
+     "example": "Exercise is good for both physical and mental well-being.",
+     "ru": "благополучие",
+     "kk": "әл-ауқат"
+    },
+    {
+     "code": "health-recharge-my-batteries",
+     "word": "recharge my batteries",
+     "pos": "idiom",
+     "level": "C1",
+     "definition": "to rest so you have energy again",
+     "example": "At weekends I go to the countryside to recharge my batteries.",
+     "ru": "набраться сил",
+     "kk": "күш жинау"
+    },
+    {
+     "code": "health-sleep-deprived",
+     "word": "sleep-deprived",
+     "pos": "adjective",
+     "level": "C1",
+     "definition": "not having enough sleep",
+     "example": "During exam season I'm constantly sleep-deprived.",
+     "ru": "невыспавшийся",
+     "kk": "ұйқысы қанбаған"
+    },
+    {
+     "code": "health-have-a-sweet-tooth",
+     "word": "have a sweet tooth",
+     "pos": "idiom",
+     "level": "B2",
+     "definition": "to love eating sweet food",
+     "example": "I have a real sweet tooth, especially for chocolate.",
+     "ru": "быть сладкоежкой",
+     "kk": "тәттіге құмар болу"
+    },
+    {
+     "code": "health-in-moderation",
+     "word": "in moderation",
+     "pos": "phrase",
+     "level": "C1",
+     "definition": "in reasonable amounts, not too much",
+     "example": "I think fast food is fine in moderation.",
+     "ru": "в меру",
+     "kk": "шамамен, мөлшерімен"
+    }
+   ]
+  },
+  {
+   "code": "people",
+   "title": {
+    "ru": "Люди и отношения",
+    "kk": "Адамдар және қарым-қатынас",
+    "en": "People & relationships"
+   },
+   "question_topics": [
+    "friends",
+    "friend",
+    "famous_person",
+    "person_admire",
+    "helpful_person",
+    "old_person",
+    "family_tradition",
+    "advice",
+    "neighbours",
+    "teacher",
+    "rule"
+   ],
+   "words": [
+    {
+     "code": "people-get-on-well-with",
+     "word": "get on well with",
+     "pos": "phrasal verb",
+     "level": "B2",
+     "definition": "to have a friendly relationship with someone",
+     "example": "I get on really well with my younger sister.",
+     "ru": "ладить с",
+     "kk": "тіл табысу"
+    },
+    {
+     "code": "people-easy-going",
+     "word": "easy-going",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "relaxed and not easily worried or annoyed",
+     "example": "My best friend is very easy-going; almost nothing makes him angry.",
+     "ru": "спокойный, лёгкий в общении",
+     "kk": "жайдары"
+    },
+    {
+     "code": "people-look-up-to",
+     "word": "look up to",
+     "pos": "phrasal verb",
+     "level": "B2",
+     "definition": "to admire and respect someone",
+     "example": "I've always looked up to my grandfather.",
+     "ru": "равняться на",
+     "kk": "үлгі тұту"
+    },
+    {
+     "code": "people-down-to-earth",
+     "word": "down-to-earth",
+     "pos": "adjective",
+     "level": "C1",
+     "definition": "practical, friendly and not pretending to be special",
+     "example": "Despite being famous, she's really down-to-earth.",
+     "ru": "простой, без пафоса",
+     "kk": "қарапайым"
+    },
+    {
+     "code": "people-have-a-lot-in-common",
+     "word": "have a lot in common",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to share many interests or qualities",
+     "example": "We have a lot in common, like music and football.",
+     "ru": "иметь много общего",
+     "kk": "ортақ тұстары көп болу"
+    },
+    {
+     "code": "people-the-generation-gap",
+     "word": "the generation gap",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "differences in ideas between older and younger people",
+     "example": "There's a generation gap between me and my parents when it comes to technology.",
+     "ru": "разрыв между поколениями",
+     "kk": "ұрпақтар алшақтығы"
+    },
+    {
+     "code": "people-bring-up",
+     "word": "bring up",
+     "pos": "phrasal verb",
+     "level": "B2",
+     "definition": "to look after and teach a child until they are an adult",
+     "example": "I was brought up by my grandparents.",
+     "ru": "воспитывать",
+     "kk": "тәрбиелеу"
+    },
+    {
+     "code": "people-a-role-model",
+     "word": "a role model",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "a person whose behaviour others want to copy",
+     "example": "My older brother has always been a role model for me.",
+     "ru": "пример для подражания",
+     "kk": "үлгі тұтатын адам"
+    },
+    {
+     "code": "people-trustworthy",
+     "word": "trustworthy",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "able to be trusted",
+     "example": "For me, a good friend has to be trustworthy.",
+     "ru": "надёжный",
+     "kk": "сенімді"
+    },
+    {
+     "code": "people-fall-out-with",
+     "word": "fall out with",
+     "pos": "phrasal verb",
+     "level": "C1",
+     "definition": "to stop being friendly with someone after an argument",
+     "example": "I fell out with my roommate over something really silly.",
+     "ru": "поссориться с",
+     "kk": "араздасып қалу"
+    },
+    {
+     "code": "people-supportive",
+     "word": "supportive",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "helping and encouraging someone",
+     "example": "My parents were very supportive when I changed my major.",
+     "ru": "поддерживающий",
+     "kk": "қолдау көрсететін"
+    },
+    {
+     "code": "people-close-knit",
+     "word": "close-knit",
+     "pos": "adjective",
+     "level": "C1",
+     "definition": "with members who are very close and help each other",
+     "example": "We're a close-knit family and see each other every weekend.",
+     "ru": "сплочённый",
+     "kk": "тату"
+    },
+    {
+     "code": "people-keep-someone-company",
+     "word": "keep someone company",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to stay with someone so they are not alone",
+     "example": "I often visit my grandmother to keep her company.",
+     "ru": "составить компанию",
+     "kk": "серік болу"
+    },
+    {
+     "code": "people-outgoing",
+     "word": "outgoing",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "friendly and enjoying meeting new people",
+     "example": "I'm quite outgoing, so I make friends easily.",
+     "ru": "общительный",
+     "kk": "көпшіл"
+    },
+    {
+     "code": "people-admire",
+     "word": "admire",
+     "pos": "verb",
+     "level": "B2",
+     "definition": "to respect someone very much",
+     "example": "I admire people who stay calm under pressure.",
+     "ru": "восхищаться",
+     "kk": "сүйсіну"
+    }
+   ]
+  },
+  {
+   "code": "culture",
+   "title": {
+    "ru": "Культура и медиа",
+    "kk": "Мәдениет және медиа",
+    "en": "Culture & media"
+   },
+   "question_topics": [
+    "art",
+    "films",
+    "music",
+    "photography",
+    "reading_habits",
+    "books",
+    "film",
+    "song",
+    "tv_programme",
+    "news",
+    "photo",
+    "famous_person",
+    "colours",
+    "hobby"
+   ],
+   "words": [
+    {
+     "code": "culture-thought-provoking",
+     "word": "thought-provoking",
+     "pos": "adjective",
+     "level": "C1",
+     "definition": "making you think seriously about something",
+     "example": "It was a thought-provoking film about family and identity.",
+     "ru": "заставляющий задуматься",
+     "kk": "ойландыратын"
+    },
+    {
+     "code": "culture-binge-watch",
+     "word": "binge-watch",
+     "pos": "verb",
+     "level": "B2",
+     "definition": "to watch many episodes of a series one after another",
+     "example": "I binge-watched the whole series in one weekend.",
+     "ru": "смотреть запоем",
+     "kk": "сериалды бір демде көру"
+    },
+    {
+     "code": "culture-a-page-turner",
+     "word": "a page-turner",
+     "pos": "noun",
+     "level": "C1",
+     "definition": "a book so exciting that you want to keep reading",
+     "example": "The novel was a real page-turner; I finished it in two days.",
+     "ru": "захватывающая книга",
+     "kk": "қолдан түспейтін кітап"
+    },
+    {
+     "code": "culture-plot",
+     "word": "plot",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "the story of a book or film",
+     "example": "The plot was predictable, but the acting was great.",
+     "ru": "сюжет",
+     "kk": "оқиға желісі"
+    },
+    {
+     "code": "culture-be-into",
+     "word": "be into",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to be very interested in something",
+     "example": "I'm really into Korean dramas at the moment.",
+     "ru": "увлекаться",
+     "kk": "әуес болу"
+    },
+    {
+     "code": "culture-catchy",
+     "word": "catchy",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "easy to remember, especially about music",
+     "example": "The song is so catchy that I can't stop humming it.",
+     "ru": "прилипчивый (о мелодии)",
+     "kk": "есте тез қалатын"
+    },
+    {
+     "code": "culture-mainstream",
+     "word": "mainstream",
+     "pos": "adjective",
+     "level": "C1",
+     "definition": "liked or done by most people",
+     "example": "I prefer indie music to mainstream pop.",
+     "ru": "массовый",
+     "kk": "көпшілік ұнататын"
+    },
+    {
+     "code": "culture-biased",
+     "word": "biased",
+     "pos": "adjective",
+     "level": "C1",
+     "definition": "unfairly supporting one side",
+     "example": "Some news channels are quite biased.",
+     "ru": "предвзятый",
+     "kk": "біржақты"
+    },
+    {
+     "code": "culture-current-affairs",
+     "word": "current affairs",
+     "pos": "noun",
+     "level": "C1",
+     "definition": "important events happening in the world now",
+     "example": "I follow current affairs mostly through podcasts.",
+     "ru": "текущие события",
+     "kk": "өзекті оқиғалар"
+    },
+    {
+     "code": "culture-the-arts",
+     "word": "the arts",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "art, music, theatre, film and literature in general",
+     "example": "I think the government should invest more in the arts.",
+     "ru": "искусство (как сфера)",
+     "kk": "өнер саласы"
+    },
+    {
+     "code": "culture-capture-the-moment",
+     "word": "capture the moment",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to record a special moment, for example in a photo",
+     "example": "I love photography because it lets me capture the moment.",
+     "ru": "запечатлеть момент",
+     "kk": "сәтті суретке түсіріп қалу"
+    },
+    {
+     "code": "culture-a-must-see",
+     "word": "a must-see",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "something so good that people should see it",
+     "example": "That documentary is a must-see for anyone interested in history.",
+     "ru": "то, что обязательно стоит посмотреть",
+     "kk": "міндетті түрде көретін дүние"
+    },
+    {
+     "code": "culture-be-based-on",
+     "word": "be based on",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to use something as the starting point for a story",
+     "example": "The film is based on a true story.",
+     "ru": "быть основанным на",
+     "kk": "негізделу"
+    },
+    {
+     "code": "culture-cultural-heritage",
+     "word": "cultural heritage",
+     "pos": "noun",
+     "level": "C1",
+     "definition": "traditions, buildings and art passed down from the past",
+     "example": "Museums help to preserve our cultural heritage.",
+     "ru": "культурное наследие",
+     "kk": "мәдени мұра"
+    },
+    {
+     "code": "culture-fake-news",
+     "word": "fake news",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "false stories that look like real news",
+     "example": "It's important to check sources because of all the fake news online.",
+     "ru": "фейковые новости",
+     "kk": "жалған жаңалықтар"
+    }
+   ]
+  },
+  {
+   "code": "shopping",
+   "title": {
+    "ru": "Покупки и деньги",
+    "kk": "Сауда және ақша",
+    "en": "Shopping & money"
+   },
+   "question_topics": [
+    "shopping",
+    "clothes",
+    "shop",
+    "gift",
+    "clothes_item",
+    "object_important",
+    "restaurant"
+   ],
+   "words": [
+    {
+     "code": "shopping-shop-around",
+     "word": "shop around",
+     "pos": "phrasal verb",
+     "level": "B2",
+     "definition": "to compare prices in different shops before buying",
+     "example": "I always shop around before I buy electronics.",
+     "ru": "сравнивать цены в разных магазинах",
+     "kk": "бағаны салыстырып іздеу"
+    },
+    {
+     "code": "shopping-impulse-buying",
+     "word": "impulse buying",
+     "pos": "noun",
+     "level": "C1",
+     "definition": "buying things suddenly without planning",
+     "example": "Online sales really encourage impulse buying.",
+     "ru": "импульсивные покупки",
+     "kk": "ойланбай сатып алу"
+    },
+    {
+     "code": "shopping-a-bargain",
+     "word": "a bargain",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "something bought for much less than its usual price",
+     "example": "These boots were a real bargain, only half price.",
+     "ru": "выгодная покупка",
+     "kk": "арзанға түскен зат"
+    },
+    {
+     "code": "shopping-be-on-a-tight-budget",
+     "word": "be on a tight budget",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to have very little money to spend",
+     "example": "As a student, I'm always on a tight budget.",
+     "ru": "жить на ограниченный бюджет",
+     "kk": "қаражаты шектеулі болу"
+    },
+    {
+     "code": "shopping-overpriced",
+     "word": "overpriced",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "costing more than it is worth",
+     "example": "Coffee at the airport is ridiculously overpriced.",
+     "ru": "слишком дорогой",
+     "kk": "бағасы тым қымбат"
+    },
+    {
+     "code": "shopping-brand-conscious",
+     "word": "brand-conscious",
+     "pos": "adjective",
+     "level": "C1",
+     "definition": "caring a lot about buying famous brands",
+     "example": "Teenagers are often very brand-conscious.",
+     "ru": "помешанный на брендах",
+     "kk": "брендке мән беретін"
+    },
+    {
+     "code": "shopping-splash-out-on",
+     "word": "splash out on",
+     "pos": "phrasal verb",
+     "level": "C1",
+     "definition": "to spend a lot of money on something you want",
+     "example": "I splashed out on a new phone for my birthday.",
+     "ru": "раскошелиться на",
+     "kk": "көп ақша шашу"
+    },
+    {
+     "code": "shopping-second-hand",
+     "word": "second-hand",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "owned or used by someone else before",
+     "example": "I buy a lot of second-hand books.",
+     "ru": "подержанный",
+     "kk": "қолданылған"
+    },
+    {
+     "code": "shopping-save-up-for",
+     "word": "save up for",
+     "pos": "phrasal verb",
+     "level": "B2",
+     "definition": "to keep money so you can buy something later",
+     "example": "I'm saving up for a trip to Japan.",
+     "ru": "копить на",
+     "kk": "ақша жинау"
+    },
+    {
+     "code": "shopping-consumerism",
+     "word": "consumerism",
+     "pos": "noun",
+     "level": "C1",
+     "definition": "the idea that buying more things is always good",
+     "example": "Modern society is driven by consumerism.",
+     "ru": "потребительство",
+     "kk": "тұтынушылық"
+    },
+    {
+     "code": "shopping-sentimental-value",
+     "word": "sentimental value",
+     "pos": "noun",
+     "level": "C1",
+     "definition": "importance something has because of memories, not money",
+     "example": "This watch isn't expensive, but it has great sentimental value.",
+     "ru": "сентиментальная ценность",
+     "kk": "естелік құндылығы"
+    },
+    {
+     "code": "shopping-window-shop",
+     "word": "window-shop",
+     "pos": "verb",
+     "level": "B2",
+     "definition": "to look at things in shops without buying",
+     "example": "Sometimes I just window-shop in the mall with my friends.",
+     "ru": "глазеть на витрины",
+     "kk": "сатып алмай дүкен аралау"
+    },
+    {
+     "code": "shopping-good-value-for-money",
+     "word": "good value for money",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "worth the price you pay",
+     "example": "The set lunch there is really good value for money.",
+     "ru": "хорошее соотношение цены и качества",
+     "kk": "бағасына сай"
+    },
+    {
+     "code": "shopping-a-thoughtful-gift",
+     "word": "a thoughtful gift",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "a present chosen with care for the person",
+     "example": "The best gifts are thoughtful, not expensive.",
+     "ru": "продуманный подарок",
+     "kk": "ойластырылған сыйлық"
+    },
+    {
+     "code": "shopping-cashless",
+     "word": "cashless",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "using cards or phones instead of coins and notes",
+     "example": "Kazakhstan is becoming an almost cashless society.",
+     "ru": "безналичный",
+     "kk": "қолма-қол ақшасыз"
+    }
+   ]
+  },
+  {
+   "code": "experiences",
+   "title": {
+    "ru": "Опыт и эмоции",
+    "kk": "Тәжірибе және сезімдер",
+    "en": "Experiences & feelings"
+   },
+   "question_topics": [
+    "achievement",
+    "mistake",
+    "difficult_decision",
+    "change",
+    "surprise",
+    "waiting",
+    "event_celebration",
+    "birthdays",
+    "party_meal",
+    "goal",
+    "busy_day"
+   ],
+   "words": [
+    {
+     "code": "experiences-over-the-moon",
+     "word": "over the moon",
+     "pos": "idiom",
+     "level": "C1",
+     "definition": "extremely happy",
+     "example": "I was over the moon when I got my visa.",
+     "ru": "на седьмом небе",
+     "kk": "төбем көкке жетті"
+    },
+    {
+     "code": "experiences-on-edge",
+     "word": "on edge",
+     "pos": "idiom",
+     "level": "C1",
+     "definition": "nervous and unable to relax",
+     "example": "I was on edge the whole day before my results came out.",
+     "ru": "на взводе",
+     "kk": "мазасыз"
+    },
+    {
+     "code": "experiences-a-turning-point",
+     "word": "a turning point",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "a moment when an important change happens",
+     "example": "Moving to Almaty was a turning point in my life.",
+     "ru": "поворотный момент",
+     "kk": "бетбұрыс сәт"
+    },
+    {
+     "code": "experiences-step-out-of-my-comfort-zone",
+     "word": "step out of my comfort zone",
+     "pos": "idiom",
+     "level": "B2",
+     "definition": "to do something new that feels difficult or scary",
+     "example": "Public speaking forced me to step out of my comfort zone.",
+     "ru": "выйти из зоны комфорта",
+     "kk": "жайлы аймақтан шығу"
+    },
+    {
+     "code": "experiences-learn-the-hard-way",
+     "word": "learn the hard way",
+     "pos": "idiom",
+     "level": "C1",
+     "definition": "to learn something through a bad experience",
+     "example": "I learned the hard way that you should always back up your files.",
+     "ru": "научиться на горьком опыте",
+     "kk": "ащы тәжірибеден үйрену"
+    },
+    {
+     "code": "experiences-a-sense-of-achievement",
+     "word": "a sense of achievement",
+     "pos": "noun",
+     "level": "B2",
+     "definition": "a good feeling after doing something difficult",
+     "example": "Finishing the marathon gave me a huge sense of achievement.",
+     "ru": "чувство достижения",
+     "kk": "жетістік сезімі"
+    },
+    {
+     "code": "experiences-nerve-racking",
+     "word": "nerve-racking",
+     "pos": "adjective",
+     "level": "C1",
+     "definition": "making you feel very nervous",
+     "example": "My first job interview was really nerve-racking.",
+     "ru": "нервный, изматывающий",
+     "kk": "жүйкені тоздыратын"
+    },
+    {
+     "code": "experiences-look-forward-to",
+     "word": "look forward to",
+     "pos": "phrasal verb",
+     "level": "B2",
+     "definition": "to feel happy about something that is going to happen",
+     "example": "I'm really looking forward to the summer holidays.",
+     "ru": "с нетерпением ждать",
+     "kk": "асыға күту"
+    },
+    {
+     "code": "experiences-regret",
+     "word": "regret",
+     "pos": "verb",
+     "level": "B2",
+     "definition": "to feel sorry about something you did or didn't do",
+     "example": "I regret not starting English earlier.",
+     "ru": "сожалеть",
+     "kk": "өкіну"
+    },
+    {
+     "code": "experiences-unforgettable",
+     "word": "unforgettable",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "so special that you will always remember it",
+     "example": "My graduation party was unforgettable.",
+     "ru": "незабываемый",
+     "kk": "ұмытылмас"
+    },
+    {
+     "code": "experiences-take-a-risk",
+     "word": "take a risk",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to do something even though it might go wrong",
+     "example": "Sometimes you have to take a risk to get what you want.",
+     "ru": "рискнуть",
+     "kk": "тәуекел ету"
+    },
+    {
+     "code": "experiences-cope-with",
+     "word": "cope with",
+     "pos": "phrasal verb",
+     "level": "B2",
+     "definition": "to deal successfully with something difficult",
+     "example": "I cope with stress by going for long walks.",
+     "ru": "справляться с",
+     "kk": "төтеп беру"
+    },
+    {
+     "code": "experiences-frustrating",
+     "word": "frustrating",
+     "pos": "adjective",
+     "level": "B2",
+     "definition": "making you annoyed because you can't do what you want",
+     "example": "Waiting in long queues is so frustrating.",
+     "ru": "раздражающий",
+     "kk": "ызаны келтіретін"
+    },
+    {
+     "code": "experiences-make-the-most-of",
+     "word": "make the most of",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "to use an opportunity as well as you can",
+     "example": "I want to make the most of my time at university.",
+     "ru": "использовать по максимуму",
+     "kk": "барынша пайдалану"
+    },
+    {
+     "code": "experiences-in-hindsight",
+     "word": "in hindsight",
+     "pos": "phrase",
+     "level": "C1",
+     "definition": "thinking about the past with what you know now",
+     "example": "In hindsight, choosing that university was the right decision.",
+     "ru": "оглядываясь назад",
+     "kk": "қазір ойласам"
+    }
+   ]
+  },
+  {
+   "code": "phrases",
+   "title": {
+    "ru": "Фразы для ответов",
+    "kk": "Жауапқа арналған тіркестер",
+    "en": "Phrases for your answers"
+   },
+   "question_topics": [],
+   "words": [
+    {
+     "code": "phrases-it-depends-on",
+     "word": "It depends on ...",
+     "pos": "phrase",
+     "level": "B1",
+     "definition": "use it when the answer changes with the situation",
+     "example": "It depends on the person, but most of my friends prefer to study at night.",
+     "ru": "зависит от ...",
+     "kk": "... байланысты"
+    },
+    {
+     "code": "phrases-i-d-say-that",
+     "word": "I'd say that ...",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "a natural, polite way to give your opinion",
+     "example": "I'd say that technology has made us a bit lazier.",
+     "ru": "я бы сказал(а), что ...",
+     "kk": "менің ойымша, ..."
+    },
+    {
+     "code": "phrases-on-the-one-hand-on-the-other-hand",
+     "word": "On the one hand ..., on the other hand ...",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "use it to compare two sides of an idea",
+     "example": "On the one hand, big cities offer jobs; on the other hand, they're really stressful.",
+     "ru": "с одной стороны ..., с другой стороны ...",
+     "kk": "бір жағынан ..., екінші жағынан ..."
+    },
+    {
+     "code": "phrases-that-s-a-tricky-question",
+     "word": "That's a tricky question.",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "gives you a moment to think before you answer",
+     "example": "That's a tricky question. I've never really thought about it before.",
+     "ru": "Это непростой вопрос.",
+     "kk": "Бұл күрделі сұрақ."
+    },
+    {
+     "code": "phrases-as-far-as-i-know",
+     "word": "As far as I know, ...",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "use it when you are not completely sure of a fact",
+     "example": "As far as I know, most schools here teach three languages.",
+     "ru": "насколько я знаю, ...",
+     "kk": "менің білуімше, ..."
+    },
+    {
+     "code": "phrases-i-m-not-really-into",
+     "word": "I'm not really into ...",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "a natural way to say you don't like something much",
+     "example": "I'm not really into team sports, but I love hiking.",
+     "ru": "я не особо увлекаюсь ...",
+     "kk": "мен ... онша әуес емеспін"
+    },
+    {
+     "code": "phrases-what-i-mean-is",
+     "word": "What I mean is ...",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "use it to explain or say something in another way",
+     "example": "What I mean is that people need a balance between work and rest.",
+     "ru": "я имею в виду, что ...",
+     "kk": "айтайын дегенім ..."
+    },
+    {
+     "code": "phrases-it-s-likely-that",
+     "word": "It's likely that ...",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "use it to guess about the future",
+     "example": "It's likely that more people will work from home in the future.",
+     "ru": "вероятно, ...",
+     "kk": "... болуы ықтимал"
+    },
+    {
+     "code": "phrases-in-the-long-run",
+     "word": "In the long run, ...",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "after a long period of time",
+     "example": "In the long run, learning a language really pays off.",
+     "ru": "в долгосрочной перспективе",
+     "kk": "ұзақ мерзімде"
+    },
+    {
+     "code": "phrases-having-said-that",
+     "word": "Having said that, ...",
+     "pos": "phrase",
+     "level": "C1",
+     "definition": "use it to add a point that contrasts with what you just said",
+     "example": "I love my city. Having said that, the traffic is terrible.",
+     "ru": "при этом ..., тем не менее ...",
+     "kk": "дегенмен, ..."
+    },
+    {
+     "code": "phrases-not-to-mention",
+     "word": "not to mention ...",
+     "pos": "phrase",
+     "level": "C1",
+     "definition": "use it to add another strong point",
+     "example": "Cycling is cheap, not to mention good for your health.",
+     "ru": "не говоря уже о ...",
+     "kk": "... туралы айтпағанның өзінде"
+    },
+    {
+     "code": "phrases-from-my-point-of-view",
+     "word": "From my point of view, ...",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "a formal way to give your opinion",
+     "example": "From my point of view, schools should start later in the morning.",
+     "ru": "с моей точки зрения, ...",
+     "kk": "менің көзқарасым бойынша, ..."
+    },
+    {
+     "code": "phrases-for-instance",
+     "word": "For instance, ...",
+     "pos": "phrase",
+     "level": "B2",
+     "definition": "use it to give an example",
+     "example": "Young people use apps for everything. For instance, I order all my food online.",
+     "ru": "например, ...",
+     "kk": "мысалы, ..."
+    },
+    {
+     "code": "phrases-the-thing-is",
+     "word": "The thing is, ...",
+     "pos": "phrase",
+     "level": "C1",
+     "definition": "use it to introduce the main point or a problem",
+     "example": "The thing is, most people simply don't have time to cook.",
+     "ru": "дело в том, что ...",
+     "kk": "мәселе мынада: ..."
+    },
+    {
+     "code": "phrases-off-the-top-of-my-head",
+     "word": "Off the top of my head, ...",
+     "pos": "phrase",
+     "level": "C1",
+     "definition": "use it when you answer quickly without checking",
+     "example": "Off the top of my head, I'd say I go there about twice a month.",
+     "ru": "навскидку, ...",
+     "kk": "бірден айтсам, ..."
+    }
+   ]
+  }
+ ]
+}

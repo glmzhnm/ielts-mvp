@@ -178,6 +178,47 @@ class Order(Base):
     user: Mapped[User] = relationship()
 
 
+class VocabWord(Base):
+    """ДОБАВЛЕНО: словарь IELTS по темам (seed/vocab.json). Темы и их названия — в самом JSON."""
+
+    __tablename__ = "vocab_words"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    code: Mapped[str] = mapped_column(
+        String(150), unique=True
+    )  # стабильный код из seed — сидинг обновляет по нему
+    topic: Mapped[str] = mapped_column(String(50), index=True)
+    word: Mapped[str] = mapped_column(String(200))
+    pos: Mapped[str] = mapped_column(String(30))
+    level: Mapped[str] = mapped_column(String(5))  # CEFR: B1/B2/C1
+    definition: Mapped[str] = mapped_column(Text)
+    example: Mapped[str] = mapped_column(Text)
+    ru: Mapped[str] = mapped_column(String(300))
+    kk: Mapped[str] = mapped_column(String(300))
+    sort: Mapped[int] = mapped_column(Integer, default=0)
+    is_active: Mapped[bool] = mapped_column(Boolean, default=True)
+
+
+class UserWord(Base):
+    """ДОБАВЛЕНО: слово в личной колоде пользователя и состояние интервального повторения (services/srs.py)."""
+
+    __tablename__ = "user_words"
+    __table_args__ = (UniqueConstraint("user_id", "word_id"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    word_id: Mapped[int] = mapped_column(ForeignKey("vocab_words.id"))
+    reps: Mapped[int] = mapped_column(Integer, default=0)
+    lapses: Mapped[int] = mapped_column(Integer, default=0)
+    ease: Mapped[float] = mapped_column(Float, default=2.5)
+    interval_days: Mapped[float] = mapped_column(Float, default=0)
+    due_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+    last_reviewed_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+    word: Mapped[VocabWord] = relationship()
+
+
 class UsageEvent(Base):
     """ДОБАВЛЕНО: себестоимость. Одна строка на вызов платного API (токены, секунды аудио, символы)."""
 

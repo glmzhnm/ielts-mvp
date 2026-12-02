@@ -11,6 +11,7 @@ import { BandBar, Icon } from "@/components/Icon";
 import { Radar, Spinner, bandLabel } from "@/components/ui";
 import { Container } from "@/components/Container";
 import { formatUntil } from "@/lib/format";
+import { topicTitle } from "@/components/VocabUi";
 
 type Token = { t: "word"; text: string; flags: string[]; err?: number; pron?: number } | { t: "pause"; sec: number };
 type GrammarErr = { id: number; fragment: string; correction: string; type: string; explanation_ru: string; found: boolean };
@@ -46,6 +47,35 @@ const CRIT_COLOR: Record<(typeof CRITERIA)[number], string> = {
   grammar: "var(--mint)",
   pronunciation: "var(--violet)",
 };
+
+/** Темы словаря под вопросы этого мока — ссылки на слова, которые пригодились бы в ответах */
+function VocabForMock({ sessionId }: { sessionId: string }) {
+  const [topics, setTopics] = useState<{ code: string; title: Record<string, string> }[]>([]);
+  useEffect(() => {
+    api<{ topics: { code: string; title: Record<string, string> }[] }>(`/api/vocab/for-mock/${sessionId}`)
+      .then((r) => setTopics(r.topics))
+      .catch(() => setTopics([]));
+  }, [sessionId]);
+  if (!topics.length) return null;
+  return (
+    <section className="card rise flex flex-col gap-4 p-6 sm:flex-row sm:items-center">
+      <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+        <Icon name="book" />
+      </span>
+      <div className="min-w-0 flex-1">
+        <p className="text-lg font-extrabold">{t("report.vocabTitle")}</p>
+        <p className="mt-1 text-sm leading-relaxed text-ink-2">{t("report.vocabText")}</p>
+      </div>
+      <div className="flex shrink-0 flex-wrap gap-2">
+        {topics.map((tp) => (
+          <Link key={tp.code} href={`/vocab/${tp.code}`} className="btn btn-secondary">
+            {topicTitle(tp.title)}
+          </Link>
+        ))}
+      </div>
+    </section>
+  );
+}
 
 /** Зачёт первого мока: показываем, только если бэкенд вернул личную акцию на пакет (48 ч после первого мока) */
 function UpgradeOffer() {
@@ -295,6 +325,8 @@ function ReportView({ id }: { id: string }) {
         </div>
       </Section>
       </div>
+
+      <VocabForMock sessionId={id} />
 
       <Section id="transcripts" title={t("report.transcripts")} icon="book">
         <Legend />

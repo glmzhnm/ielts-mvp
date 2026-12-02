@@ -27,6 +27,11 @@ export function Header() {
             <LanguageSwitcher />
             {user ? (
             <div className="flex items-center gap-1 text-sm">
+              {!path.startsWith("/vocab") && (
+                <Link href="/vocab" className="btn btn-sm text-ink-2 hover:bg-surface">
+                  {t("nav.vocab")}
+                </Link>
+              )}
               {path !== "/dashboard" && (
                 <Link href="/dashboard" className="btn btn-sm text-ink-2 hover:bg-surface">
                   {t("nav.dashboard")}

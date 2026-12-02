@@ -18,6 +18,7 @@ function Dashboard() {
   const { user } = useAuth();
   const router = useRouter();
   const [mocks, setMocks] = useState<MockRow[] | null>(null);
+  const [vocabDue, setVocabDue] = useState(0);
   const [error, setError] = useState("");
   const [starting, setStarting] = useState(false);
   // Номер дня — для «Совета дня» (ленивая инициализация: читаем время один раз)
@@ -25,6 +26,7 @@ function Dashboard() {
 
   useEffect(() => {
     api<MockRow[]>("/api/mocks").then(setMocks).catch(() => setMocks([]));
+    api<{ due: number }>("/api/vocab").then((r) => setVocabDue(r.due)).catch(() => {});
   }, []);
 
   if (!user) return null;
@@ -53,6 +55,13 @@ function Dashboard() {
   const tips: MessageKey[] = ["dash.tip1", "dash.tip2", "dash.tip3", "dash.tip4", "dash.tip5", "dash.tip6"];
   const tip = tips[day % tips.length];
   const tiles: [string, IconName, string, string, string][] = [
+    [
+      vocabDue > 0 ? "/vocab/review" : "/vocab",
+      "book",
+      t("dash.tilesVocab"),
+      vocabDue > 0 ? t("dash.tilesVocabDue", { n: vocabDue }) : t("dash.tilesVocabHint"),
+      "bg-brand-soft text-brand",
+    ],
     ["/mic-test", "mic", t("dash.tilesMic"), t("dash.tilesMicHint"), "bg-mint-soft text-mint"],
     ["/profile", "target", t("dash.tilesProfile"), t("dash.tilesProfileHint"), "bg-violet-soft text-violet"],
     ["/buy", "cart", t("dash.tilesBuy"), t("dash.tilesBuyHint"), "bg-sun-soft text-[#a26b00]"],
@@ -168,7 +177,7 @@ function Dashboard() {
         </section>
 
         {/* Кнопки на мобильных и планшетах */}
-        <section className="grid gap-3 sm:grid-cols-3 lg:hidden">{tileLinks(false)}</section>
+        <section className="grid gap-3 sm:grid-cols-2 lg:hidden">{tileLinks(false)}</section>
 
         {/* Мои экзамены: на lg — правая колонка на оба ряда, длинный список прокручивается внутри */}
         <section className="rise flex min-h-0 flex-col lg:row-span-2" style={{ animationDelay: "0.15s" }}>
