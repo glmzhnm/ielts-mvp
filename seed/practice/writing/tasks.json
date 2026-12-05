@@ -1,0 +1,158 @@
+{
+  "tasks": [
+    {
+      "code": "t2-remote-work",
+      "task": "task2",
+      "type": "discussion",
+      "topic": {"ru": "Работа из дома", "kk": "Үйден жұмыс істеу", "en": "Working from home"},
+      "prompt": "Some people believe that working from home benefits both employees and employers, while others think it creates more problems than it solves.\n\nDiscuss both these views and give your own opinion."
+    },
+    {
+      "code": "t2-free-university",
+      "task": "task2",
+      "type": "opinion",
+      "topic": {"ru": "Бесплатное высшее образование", "kk": "Тегін жоғары білім", "en": "Free university education"},
+      "prompt": "Some people think that university education should be free for every student, whatever their family income.\n\nTo what extent do you agree or disagree?"
+    },
+    {
+      "code": "t2-children-screens",
+      "task": "task2",
+      "type": "problem",
+      "topic": {"ru": "Дети и экраны", "kk": "Балалар және экран", "en": "Children and screens"},
+      "prompt": "Children today spend far more time looking at screens than playing outdoors.\n\nWhat are the causes of this? What can be done to encourage children to be more active outside?"
+    },
+    {
+      "code": "t2-online-shopping",
+      "task": "task2",
+      "type": "advantages",
+      "topic": {"ru": "Покупки онлайн", "kk": "Онлайн сауда", "en": "Shopping online"},
+      "prompt": "More and more people now buy almost everything online instead of in local shops.\n\nDo the advantages of this trend outweigh the disadvantages?"
+    },
+    {
+      "code": "t2-car-free-centres",
+      "task": "task2",
+      "type": "development",
+      "topic": {"ru": "Центр города без машин", "kk": "Көліксіз қала орталығы", "en": "Car-free city centres"},
+      "prompt": "Some cities have closed the streets in their centres to private cars and allow only pedestrians, cyclists and public transport.\n\nIs this a positive or negative development?"
+    },
+    {
+      "code": "t2-mass-tourism",
+      "task": "task2",
+      "type": "problem",
+      "topic": {"ru": "Массовый туризм", "kk": "Жаппай туризм", "en": "Mass tourism"},
+      "prompt": "International tourism brings money to many towns and regions, but large numbers of visitors can also harm local communities and the natural environment.\n\nWhat problems does mass tourism cause? How can these problems be reduced?"
+    },
+    {
+      "code": "t2-ageing-population",
+      "task": "task2",
+      "type": "problem",
+      "topic": {"ru": "Стареющее население", "kk": "Қартайып бара жатқан халық", "en": "An ageing population"},
+      "prompt": "In many countries, the proportion of older people in the population is steadily increasing.\n\nWhat effects will this have on society? How should governments prepare for this change?"
+    },
+    {
+      "code": "t2-ai-jobs",
+      "task": "task2",
+      "type": "discussion",
+      "topic": {"ru": "Искусственный интеллект и работа", "kk": "Жасанды интеллект және жұмыс", "en": "Artificial intelligence and jobs"},
+      "prompt": "Some people fear that artificial intelligence will take away a large number of jobs, while others believe it will create new and better opportunities for workers.\n\nDiscuss both these views and give your own opinion."
+    },
+    {
+      "code": "t2-sport-funding",
+      "task": "task2",
+      "type": "opinion",
+      "topic": {"ru": "Деньги на спорт", "kk": "Спортқа қаржы", "en": "Spending on sport"},
+      "prompt": "Governments should spend money on sports facilities for ordinary people rather than on training top athletes for international competitions.\n\nTo what extent do you agree or disagree?"
+    },
+    {
+      "code": "t2-global-english",
+      "task": "task2",
+      "type": "two_part",
+      "topic": {"ru": "Английский как мировой язык", "kk": "Ағылшын — әлем тілі", "en": "English as a global language"},
+      "prompt": "Millions of people around the world are learning English as a second language.\n\nWhy is English so popular? Is it a good thing that one language is used so widely?"
+    },
+    {
+      "code": "g1-neighbour-noise",
+      "task": "general1",
+      "type": "semi_formal",
+      "topic": {"ru": "Письмо соседу о шуме", "kk": "Көршіге шу туралы хат", "en": "Letter to a neighbour about noise"},
+      "prompt": "Your neighbour has recently started building work on their flat, and the noise is causing you problems.\n\nWrite a letter to your neighbour. In your letter\n• explain what the problem is\n• describe how it is affecting you\n• suggest a solution",
+      "greeting": "Dear ...,"
+    },
+    {
+      "code": "g1-evening-course",
+      "task": "general1",
+      "type": "formal",
+      "topic": {"ru": "Жалоба на вечерние курсы", "kk": "Кешкі курс туралы шағым", "en": "Complaint about an evening course"},
+      "prompt": "You recently completed an evening course at a local college, but you were not satisfied with it.\n\nWrite a letter to the manager of the college. In your letter\n• give details of the course you took\n• explain what was wrong with it\n• say what you would like the college to do",
+      "greeting": "Dear Sir or Madam,"
+    },
+    {
+      "code": "g1-friend-visit",
+      "task": "general1",
+      "type": "informal",
+      "topic": {"ru": "Друг приезжает в гости", "kk": "Досың қонаққа келеді", "en": "A friend is coming to visit"},
+      "prompt": "A friend from another country is planning to spend a week in the city where you live.\n\nWrite a letter to your friend. In your letter\n• suggest the best time of year to visit\n• recommend some places to see\n• offer to help with something during the visit",
+      "greeting": "Dear ...,"
+    },
+    {
+      "code": "g1-lost-bag",
+      "task": "general1",
+      "type": "formal",
+      "topic": {"ru": "Сумка, забытая в поезде", "kk": "Пойызда қалған сөмке", "en": "A bag left on a train"},
+      "prompt": "Last week you left a bag on a train.\n\nWrite a letter to the railway company. In your letter\n• give details of your journey\n• describe the bag and what was in it\n• explain how the company can return it to you",
+      "greeting": "Dear Sir or Madam,"
+    },
+    {
+      "code": "a1-cycling-cities",
+      "task": "academic1",
+      "type": "bar",
+      "topic": {"ru": "Поездки на велосипеде в 4 городах", "kk": "4 қаладағы велосипедпен сапарлар", "en": "Cycling trips in four cities"},
+      "prompt": "The chart below shows the average number of trips made by bicycle each day in four cities in 2015 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "visual": {
+        "type": "bar",
+        "title": "Average daily bicycle trips (thousands)",
+        "unit": "thousand trips",
+        "categories": ["Northport", "Eastfield", "Riverton", "Lakeside"],
+        "series": [
+          {"name": "2015", "values": [42, 18, 65, 9]},
+          {"name": "2025", "values": [71, 47, 68, 6]}
+        ]
+      }
+    },
+    {
+      "code": "a1-household-spending",
+      "task": "academic1",
+      "type": "table",
+      "topic": {"ru": "Расходы семей в трёх странах", "kk": "Үш елдегі отбасы шығындары", "en": "Household spending in three countries"},
+      "prompt": "The table below shows the percentage of an average household's monthly budget spent on five categories in three countries in 2024.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "visual": {
+        "type": "table",
+        "title": "Share of monthly household budget, 2024 (%)",
+        "unit": "%",
+        "categories": ["Housing", "Food", "Transport", "Leisure", "Other"],
+        "series": [
+          {"name": "Country A", "values": [34, 18, 12, 14, 22]},
+          {"name": "Country B", "values": [22, 31, 15, 7, 25]},
+          {"name": "Country C", "values": [28, 24, 19, 11, 18]}
+        ]
+      }
+    },
+    {
+      "code": "a1-library-use",
+      "task": "academic1",
+      "type": "line",
+      "topic": {"ru": "Библиотеки и электронные книги", "kk": "Кітапханалар және электронды кітаптар", "en": "Libraries and e-books"},
+      "prompt": "The graph below shows the number of visits to public libraries and the number of e-books borrowed in one country between 2010 and 2025.\n\nSummarise the information by selecting and reporting the main features, and make comparisons where relevant.",
+      "visual": {
+        "type": "line",
+        "title": "Public libraries in one country, 2010–2025 (millions)",
+        "unit": "million",
+        "categories": ["2010", "2013", "2016", "2019", "2022", "2025"],
+        "series": [
+          {"name": "Library visits", "values": [48, 44, 39, 35, 22, 30]},
+          {"name": "E-books borrowed", "values": [2, 5, 9, 14, 26, 29]}
+        ]
+      }
+    }
+  ]
+}

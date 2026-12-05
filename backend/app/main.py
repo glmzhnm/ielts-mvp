@@ -7,14 +7,14 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from sqlalchemy import text
 
-from app.api import admin, auth, internal, me, mic_test, mocks, payments, practice, reports, vocab
+from app.api import admin, auth, internal, me, mic_test, mocks, payments, practice, reports, vocab, writing
 from app.config import get_settings
 from app.db import session_factory
 from app.mock import flow
 from app.mock.followup import generate_followup
 from app.observability import init_sentry
 from app.services import storage
-from app.worker import enqueue_scoring
+from app.worker import enqueue_scoring, enqueue_writing
 
 settings = get_settings()
 logging.basicConfig(level=settings.log_level, format="%(asctime)s %(levelname)s %(name)s: %(message)s")
@@ -74,9 +74,12 @@ app.include_router(internal.router)
 app.include_router(payments.router)
 app.include_router(vocab.router)
 app.include_router(practice.router)
+app.include_router(writing.router)
 
 # Когда мок завершён — ставим оценку в очередь RQ
 flow.on_submitted = enqueue_scoring
+# Сданный ответ Writing — на AI-проверку в ту же очередь
+writing.on_submitted = enqueue_writing
 # Follow-up вопросы в Part 3 (с фолбэком на банк вопросов при ошибке/таймауте)
 flow.followup_generator = generate_followup
 

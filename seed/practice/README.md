@@ -27,3 +27,17 @@
 
 В вариантах `gap` необязательные слова пишутся в скобках: `"(rooftop) hives"` засчитывает и «hives», и «rooftop hives».
 Регистр, пробелы и знаки препинания при проверке не важны.
+
+# Задания Writing
+
+`writing/tasks.json` — список `tasks[]`, порядок в списке = порядок на странице. Все задания свои.
+- `code` — уникальный, `task` — `task2` (эссе), `general1` (письмо General Training), `academic1` (график/таблица).
+- `type` — подпись на карточке: для эссе `discussion`, `opinion`, `problem`, `advantages`, `development`, `two_part`;
+  для писем `formal`, `semi_formal`, `informal`; для графиков `bar`, `line`, `table` (новый тип — добавь
+  ключ `writing.type.<type>` во все три словаря фронта).
+- `topic` — название на ru/kk/en, `prompt` — текст задания на английском без стандартного хвоста («Write at least…»
+  добавляется сам). У писем `greeting` — начало письма («Dear Sir or Madam,»).
+- У `academic1` — `visual {type, title, unit, categories[], series[{name, values[]}]}`: фронт рисует график или таблицу,
+  в LLM данные уходят таблицей. Данные выдуманные — так и подписано под графиком.
+
+Проверка — `tests/test_writing.py` (поля, число значений = числу категорий).

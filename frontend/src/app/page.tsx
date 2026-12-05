@@ -48,6 +48,7 @@ export default function Landing() {
   const more: [IconName, string, string, string][] = [
     ["book", "Reading", t("landing.moreReading"), "bg-violet-soft text-violet"],
     ["headphones", "Listening", t("landing.moreListening"), "bg-mint-soft text-mint"],
+    ["pen", "Writing", t("landing.moreWriting"), "bg-sun-soft text-[#a26b00]"],
     ["message", t("nav.vocab"), t("landing.moreVocab"), "bg-brand-soft text-brand"],
   ];
   const faq: [MessageKey, MessageKey][] = [
@@ -265,7 +266,7 @@ export default function Landing() {
               <Icon name="arrow" className="h-4 w-4" />
             </Link>
           </div>
-          <div className="mt-10 grid gap-5 md:grid-cols-3">
+          <div className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
             {more.map(([icon, title, text, tone]) => (
               <Link key={title} href={practiceHref} className="card card-hover flex flex-col p-6">
                 <div className="flex items-center justify-between">

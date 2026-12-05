@@ -98,6 +98,43 @@ def mock_response(schema_name: str, user: str) -> dict:
             },
         }
 
+    if schema_name == "WritingFeedback":
+        return _mock_writing(user)
     if schema_name == "Followup":
         return {"question": "Why do you think that is?"}
     raise ValueError(f"no mock for {schema_name}")
+
+
+def _mock_writing(user: str) -> dict:
+    """Проверка Writing без ключа: балл от длины, «ошибки» — известные фрагменты и первое предложение."""
+    m = re.search(r"<response>\s*(.*?)\s*</response>", user, re.S)
+    essay = m.group(1) if m else ""
+    words = essay.split()
+    band = _band(4 + len(words) / 70)
+    first = " ".join(words[:6])
+    crit = lambda name: {  # noqa: E731
+        "band": band, "comment": f"{name}: мок-оценка по длине текста ({len(words)} слов).",
+        "evidence": [first] if first else [],
+    }  # fmt: skip
+    issues = [
+        {"fragment": f, "correction": c, "category": "grammar", "explanation": e}
+        for f, c, _, e in KNOWN_ERRORS
+        if f.lower() in essay.lower()
+    ]
+    if first:
+        issues.append({"fragment": first, "correction": first, "category": "style",
+                       "explanation": "Мок: начни с перефразированного задания."})  # fmt: skip
+    paragraphs = [p for p in re.split(r"\n\s*\n", essay) if p.strip()]
+    return {
+        "task_response": crit("Task"), "coherence": crit("Coherence"),
+        "lexical": crit("Lexical"), "grammar": crit("Grammar"),
+        "summary": "Это мок-проверка: ключ LLM не задан. Структура совпадает с настоящей.",
+        "strengths": ["Текст по теме", "Есть абзацы"],
+        "issues": issues,
+        "vocabulary": [{"original": "good", "better": ["beneficial", "valuable"]}] if " good " in f" {essay} " else [],
+        "paragraphs": [
+            {"paragraph": i + 1, "role": "body", "comment": "Мок-комментарий к абзацу."} for i in range(len(paragraphs))
+        ],
+        "improved": essay,
+        "improved_band": min(9.0, band + 1),
+    }  # fmt: skip

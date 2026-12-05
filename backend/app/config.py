@@ -75,6 +75,10 @@ class Settings(BaseSettings):
     freedompay_secret_key: str = ""
     freedompay_api_url: str = "https://api.freedompay.kz"
 
+    # Writing: AI-проверок за скользящие 30 дней (неудачные не считаются)
+    writing_free_checks: int = 2
+    writing_paid_checks: int = 30
+
     sentry_dsn: str = ""
 
     # Пути к файлам вне кода (промпты, сиды). Можно переопределить в docker.

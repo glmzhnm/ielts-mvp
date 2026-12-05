@@ -17,6 +17,7 @@ type Best = { correct: number; total: number; band: number | null } | null;
 type PracticeTest = { best: Best; parts: { best: Best }[] };
 type PracticeOverview = Record<"reading" | "listening", PracticeTest[]>;
 type VocabStats = { due: number; added: number; learned: number };
+type WritingOverview = { checks: { status: string; overall: number | null }[] };
 
 /** Лучший балл за полный тест вида; partsOnly — проходил только отдельные части. */
 function bestOf(tests: PracticeTest[] | undefined): { band: number | null; partsOnly: boolean } {
@@ -31,6 +32,7 @@ function Dashboard() {
   const [mocks, setMocks] = useState<MockRow[] | null>(null);
   const [vocab, setVocab] = useState<VocabStats | null>(null);
   const [practice, setPractice] = useState<PracticeOverview | null>(null);
+  const [writing, setWriting] = useState<number | null>(null);
   const [error, setError] = useState("");
   const [starting, setStarting] = useState(false);
   // Номер дня — для «Совета дня» (ленивая инициализация: читаем время один раз)
@@ -40,6 +42,13 @@ function Dashboard() {
     api<MockRow[]>("/api/mocks").then(setMocks).catch(() => setMocks([]));
     api<VocabStats>("/api/vocab").then(setVocab).catch(() => {});
     api<PracticeOverview>("/api/practice").then(setPractice).catch(() => {});
+    // Лучший балл Writing за всё время
+    api<WritingOverview>("/api/writing")
+      .then((w) => {
+        const bands = w.checks.map((c) => c.overall).filter((b): b is number => b != null);
+        if (bands.length) setWriting(Math.max(...bands));
+      })
+      .catch(() => {});
   }, []);
 
   if (!user) return null;
@@ -158,7 +167,7 @@ function Dashboard() {
         </section>
 
 
-        <PracticeCard data={practice} />
+        <PracticeCard data={practice} writing={writing} />
         <VocabCard data={vocab} />
 
         {/* Мои экзамены: на lg — правая колонка на оба ряда, длинный список прокручивается внутри */}
@@ -228,11 +237,12 @@ function Dashboard() {
   );
 }
 
-/** Лучший результат Reading и Listening и ссылка в практику. */
-function PracticeCard({ data }: { data: PracticeOverview | null }) {
+/** Лучший результат Reading, Listening и Writing и ссылка в практику. */
+function PracticeCard({ data, writing }: { data: PracticeOverview | null; writing: number | null }) {
   const rows: [string, IconName, string, ReturnType<typeof bestOf>][] = [
     ["Reading", "book", "bg-violet-soft text-violet", bestOf(data?.reading)],
     ["Listening", "headphones", "bg-mint-soft text-mint", bestOf(data?.listening)],
+    ["Writing", "pen", "bg-sun-soft text-[#a26b00]", { band: writing, partsOnly: false }],
   ];
   const empty = rows.every(([, , , r]) => r.band == null && !r.partsOnly);
   return (
@@ -240,6 +250,7 @@ function PracticeCard({ data }: { data: PracticeOverview | null }) {
       <p className="eyebrow">{t("nav.practice")}</p>
       {data === null ? (
         <div className="mt-3 space-y-2">
+          <div className="skeleton h-12" />
           <div className="skeleton h-12" />
           <div className="skeleton h-12" />
         </div>

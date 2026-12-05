@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 import { t } from "@/i18n";
 import { api } from "@/lib/api";
 import { localTitle, type Kind } from "@/lib/practice";
+import { TASK_KINDS, taskLabel } from "@/lib/writing";
 import { RequireAuth } from "@/components/RequireAuth";
 import { Container } from "@/components/Container";
 import { Icon, type IconName } from "@/components/Icon";
@@ -96,6 +97,27 @@ function Practice() {
           </div>
         </section>
       ))}
+
+      <section className="space-y-4">
+        <h2 className="flex items-center gap-3 text-xl font-extrabold">
+          <span className="flex h-10 w-10 items-center justify-center rounded-2xl bg-sun-soft text-[#a26b00]">
+            <Icon name="pen" className="h-5 w-5" />
+          </span>
+          Writing
+        </h2>
+        <Link href="/practice/writing" className="card card-hover rise flex items-center gap-4 p-5">
+          <span className="min-w-0 flex-1">
+            <span className="block font-display text-lg font-bold">{t("writing.title")}</span>
+            <span className="block text-sm text-ink-3">{t("practice.writingHint")}</span>
+            <span className="mt-2 flex flex-wrap gap-1.5">
+              {TASK_KINDS.map((k) => (
+                <span key={k} className="chip bg-surface-2 text-ink-2 ring-1 ring-line/70">{taskLabel(k)}</span>
+              ))}
+            </span>
+          </span>
+          <Icon name="chevron" className="h-5 w-5 shrink-0 text-ink-3" />
+        </Link>
+      </section>
 
       <Link href="/vocab" className="card card-hover flex items-center gap-4 p-5">
         <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-brand-soft text-brand">

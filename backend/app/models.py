@@ -237,6 +237,31 @@ class PracticeAttempt(Base):
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
 
 
+class WritingCheck(Base):
+    """ДОБАВЛЕНО: AI-проверка ответа Writing (задание из seed/practice/writing или своё). Проверяет воркер."""
+
+    __tablename__ = "writing_checks"
+
+    id: Mapped[str] = mapped_column(String(32), primary_key=True, default=new_uuid)
+    user_id: Mapped[int] = mapped_column(ForeignKey("users.id"), index=True)
+    task: Mapped[str] = mapped_column(String(20))  # academic1 | general1 | task2
+    task_code: Mapped[str | None] = mapped_column(String(50))  # None — своё задание
+    prompt: Mapped[str] = mapped_column(Text)  # текст задания на момент сдачи (без стандартного хвоста)
+    essay: Mapped[str] = mapped_column(Text)
+    words: Mapped[int] = mapped_column(Integer)
+    duration_sec: Mapped[int | None] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(20), default="queued")  # queued | checking | done | failed
+    error: Mapped[str | None] = mapped_column(Text)
+    overall: Mapped[float | None] = mapped_column(Float)
+    bands_json: Mapped[dict | None] = mapped_column(JSON)  # {task_response, coherence, lexical, grammar}
+    report_json: Mapped[dict | None] = mapped_column(JSON)
+    model_version: Mapped[str | None] = mapped_column(String(100))
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow, index=True)
+    checked_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+
+    user: Mapped[User] = relationship()
+
+
 class UsageEvent(Base):
     """ДОБАВЛЕНО: себестоимость. Одна строка на вызов платного API (токены, секунды аудио, символы)."""
 

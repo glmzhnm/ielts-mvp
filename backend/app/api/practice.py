@@ -19,7 +19,7 @@ from app.services.speech import voice_item
 router = APIRouter(prefix="/api/practice", tags=["practice"])
 
 
-def _is_paying(db: Session, user: User) -> bool:
+def is_paying(db: Session, user: User) -> bool:
     # Ручные продажи (Kaspi) начисляются через админку без заказа — у таких есть срок платного баланса
     return user.paid_mocks_expire_at is not None or user.paid_mocks_left > 0 or has_paid_orders(db, user)
 
@@ -32,14 +32,14 @@ def _test_or_404(kind: str, code: str) -> dict:
 
 
 def _check_access(db: Session, user: User, t: dict) -> None:
-    if not t.get("free") and not _is_paying(db, user):
+    if not t.get("free") and not is_paying(db, user):
         raise HTTPException(402, "practice_locked")
 
 
 @router.get("")
 def overview(user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
     """Тесты обоих видов и лучший результат пользователя по каждому тесту и каждой части."""
-    paying = _is_paying(db, user)
+    paying = is_paying(db, user)
     best: dict[tuple[str, str, int | None], PracticeAttempt] = {}
     for a in db.scalars(select(PracticeAttempt).where(PracticeAttempt.user_id == user.id)):
         k = (a.kind, a.test_code, a.part)

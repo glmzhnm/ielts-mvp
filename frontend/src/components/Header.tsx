@@ -21,8 +21,9 @@ const SECTIONS: [string, IconName, "nav.dashboard" | "nav.practice" | "nav.vocab
 
 const isActive = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
 
-/** Экраны, где навигация отвлекает: экзамен, тест с таймером, карточки повторения. */
+/** Экраны, где навигация отвлекает: экзамен, тест с таймером, ответ Writing, карточки повторения. */
 function focusMode(path: string) {
+  if (path.startsWith("/practice/writing/") && !path.startsWith("/practice/writing/check/")) return true;
   return /^\/(mock|practice\/(reading|listening))\//.test(path) || path === "/vocab/review";
 }
 
