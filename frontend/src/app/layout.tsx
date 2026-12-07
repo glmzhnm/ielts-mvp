@@ -7,10 +7,25 @@ import { AuthProvider } from "@/lib/auth";
 import { BottomNav, Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { LocaleProvider } from "@/components/LocaleProvider";
+import { siteUrl } from "@/lib/meta";
 
+const OG_LOCALE = { ru: "ru_RU", kk: "kk_KZ", en: "en_GB" } as const;
+
+// Разделы задают только свой заголовок (layout.tsx через sectionMetadata) — вкладка «Практика · Speakmo».
+// Картинка превью — opengraph-image.png рядом: её видно, когда ссылку пересылают в Telegram/WhatsApp.
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t("app.name"), description: t("landing.title") };
+  const locale = await getRequestLocale();
+  const name = t("app.name");
+  const title = `${name} — ${t("landing.title")}`;
+  return {
+    metadataBase: await siteUrl(),
+    title: { default: title, template: `%s · ${name}` },
+    description: t("meta.description"),
+    applicationName: name,
+    openGraph: { type: "website", siteName: name, title, description: t("meta.description"), locale: OG_LOCALE[locale] },
+    twitter: { card: "summary_large_image" },
+  };
 }
 
 // Nunito — мягкие округлые заголовки (дружелюбно, «учебно»), Inter — спокойный читаемый текст. Оба с кириллицей.

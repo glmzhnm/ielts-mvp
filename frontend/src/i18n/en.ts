@@ -639,4 +639,7 @@ export const en: Record<MessageKey, string> = {
   "writing.toList": "All tasks",
   "writing.meta": "{words} words",
   "writing.taskLabel": "Task",
+  "meta.mock": "Speaking mock exam",
+  "meta.review": "Test review",
+  "meta.description": "A spoken IELTS Speaking mock with an AI examiner and a band score on the official criteria, plus Reading, Listening, Writing with AI feedback and vocabulary.",
 };

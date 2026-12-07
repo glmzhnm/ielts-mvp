@@ -639,4 +639,7 @@ export const kk: Record<MessageKey, string> = {
   "writing.toList": "Барлық тапсырмалар",
   "writing.meta": "{words} сөз",
   "writing.taskLabel": "Тапсырма",
+  "meta.mock": "Speaking сынақ емтиханы",
+  "meta.review": "Тест талдауы",
+  "meta.description": "ЖИ-емтихан алушымен ауызша IELTS Speaking сынағы және ресми критерийлер бойынша балл, сондай-ақ Reading, Listening, AI-тексеруі бар Writing және сөздік.",
 };

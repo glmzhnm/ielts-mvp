@@ -638,6 +638,9 @@ export const ru = {
   "writing.toList": "Все задания",
   "writing.meta": "{words} слов",
   "writing.taskLabel": "Задание",
+  "meta.mock": "Пробный экзамен Speaking",
+  "meta.review": "Разбор теста",
+  "meta.description": "Пробный IELTS Speaking голосом с ИИ-экзаменатором и баллом по официальным критериям, а также Reading, Listening, Writing с AI-проверкой и словарь.",
 } as const;
 
 export type MessageKey = keyof typeof ru;
