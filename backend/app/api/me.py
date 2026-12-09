@@ -12,6 +12,7 @@ from app.deps import current_user
 from app.i18n import normalize
 from app.models import RealExamResult, User, utcnow
 from app.schemas import UserOut, user_out
+from app.services import account, passwords, ratelimit
 
 router = APIRouter(prefix="/api/me", tags=["me"])
 
@@ -50,6 +51,23 @@ def set_locale(body: LocaleIn, user: User = Depends(current_user), db: Session =
     user.locale = loc
     db.commit()
     return user_out(user)
+
+
+class DeleteIn(BaseModel):
+    password: str | None = None
+
+
+@router.post("/delete")
+def delete_me(body: DeleteIn, user: User = Depends(current_user), db: Session = Depends(get_db)) -> dict:
+    """Удаление аккаунта самим пользователем. С паролем — только после его ввода (украденная сессия не сотрёт
+    всё); у аккаунта через Telegram пароля нет — хватает подтверждения в интерфейсе."""
+    ratelimit.enforce(f"delete_me:{user.id}", 5, 900)
+    if user.password_hash and not passwords.verify_password(body.password or "", user.password_hash):
+        raise HTTPException(403, "wrong_password")
+    try:
+        return {"deleted": True, **account.delete_account(db, user)}
+    except account.ScoringInProgress as e:
+        raise HTTPException(409, "scoring_in_progress") from e
 
 
 # --- «Я сдал реальный экзамен» ---------------------------------------------------------------

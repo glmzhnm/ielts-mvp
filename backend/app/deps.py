@@ -23,7 +23,7 @@ def current_user(authorization: str | None = Header(None), db: Session = Depends
     except tokens.TokenError as e:
         raise HTTPException(401, "invalid_token") from e
     user = db.get(User, payload["uid"])
-    if user is None:
+    if user is None or user.deleted_at is not None:
         raise HTTPException(401, "user_not_found")
     return user
 

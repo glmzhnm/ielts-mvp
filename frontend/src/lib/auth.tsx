@@ -18,6 +18,7 @@ export type User = {
   consent_recordings: boolean;
   consent_at: string | null;
   locale: string;
+  has_password: boolean;
 };
 
 type AuthState = {

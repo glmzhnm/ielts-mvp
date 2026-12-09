@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { t, type MessageKey } from "@/i18n";
 import { formatDayMonth } from "@/lib/format";
-import { api } from "@/lib/api";
+import { api, ApiError, setToken } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
 import { RequireAuth } from "@/components/RequireAuth";
 import { Container } from "@/components/Container";
@@ -25,8 +25,107 @@ function BandSelect({ value, onChange, required }: { value: string; onChange: (v
   );
 }
 
+// Удаление аккаунта: с паролем — после его ввода, у аккаунта через Telegram — по галочке подтверждения
+function DeleteAccount({ onDone }: { onDone: () => void }) {
+  const { user } = useAuth();
+  const [open, setOpen] = useState(false);
+  const [password, setPassword] = useState("");
+  const [sure, setSure] = useState(false);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState<string | null>(null);
+
+  async function submit(e: React.FormEvent) {
+    e.preventDefault();
+    setBusy(true);
+    setErr(null);
+    try {
+      await api("/api/me/delete", { body: { password: password || null } });
+      setToken(null); // сессия на сервере уже недействительна
+      onDone();
+    } catch (x) {
+      const s = x instanceof ApiError ? x.status : 0;
+      setErr(t(s === 403 ? "profile.delete.wrongPassword" : s === 409 ? "profile.delete.scoring" : "profile.delete.failed"));
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <section className="card p-6 sm:p-8">
+      <div className="flex flex-wrap items-start gap-4">
+        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-coral-soft text-coral">
+          <Icon name="trash" />
+        </span>
+        <div className="min-w-0 flex-1">
+          <h2 className="text-xl font-bold">{t("profile.delete.title")}</h2>
+          <p className="mt-1 text-sm leading-relaxed text-ink-2">{t("profile.delete.hint")}</p>
+        </div>
+        {!open && (
+          <button className="btn btn-secondary btn-sm text-coral" onClick={() => setOpen(true)}>
+            {t("profile.delete.open")}
+          </button>
+        )}
+      </div>
+      {open && (
+        <form onSubmit={submit} className="mt-5 space-y-3 text-sm">
+          <p className="notice notice-error">{t("profile.delete.warning")}</p>
+          {user?.has_password ? (
+            <label className="block space-y-1.5">
+              <span className="font-semibold">{t("profile.delete.password")}</span>
+              <input
+                type="password"
+                required
+                autoComplete="current-password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                className="input"
+              />
+            </label>
+          ) : (
+            <label className="flex items-start gap-2.5">
+              <input type="checkbox" checked={sure} onChange={(e) => setSure(e.target.checked)} className="mt-0.5 h-4 w-4" />
+              <span>{t("profile.delete.confirm")}</span>
+            </label>
+          )}
+          {err && <p className="notice notice-error">{err}</p>}
+          <div className="flex flex-wrap gap-2 pt-1">
+            <button
+              className="btn bg-coral text-white hover:opacity-90"
+              disabled={busy || (user?.has_password ? !password : !sure)}
+            >
+              {busy ? t("profile.delete.busy") : t("profile.delete.submit")}
+            </button>
+            <button type="button" className="btn btn-secondary" onClick={() => setOpen(false)}>
+              {t("profile.delete.cancel")}
+            </button>
+          </div>
+        </form>
+      )}
+    </section>
+  );
+}
+
+function Deleted() {
+  return (
+    <Container as="main" className="py-8 sm:py-12">
+      <section className="card mx-auto flex max-w-lg flex-col items-start gap-3 p-6 sm:p-8">
+        <h1 className="text-xl font-bold">{t("profile.delete.doneTitle")}</h1>
+        <p className="text-sm leading-relaxed text-ink-2">{t("profile.delete.doneText")}</p>
+        <button
+          className="btn btn-secondary"
+          // Полная перезагрузка, а не logout(): иначе RequireAuth успевает увести на /login?next=/profile
+          onClick={() => window.location.replace("/")}
+        >
+          {t("profile.delete.home")}
+        </button>
+      </section>
+    </Container>
+  );
+}
+
 function Profile() {
   const { user } = useAuth();
+  const [deleted, setDeleted] = useState(false);
   const [list, setList] = useState<RealExam[]>([]);
   const [form, setForm] = useState<Record<string, string>>({ exam_date: "", overall: "" });
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -49,6 +148,7 @@ function Profile() {
     }
   }
 
+  if (deleted) return <Deleted />;
   const display = user?.name || user?.email || "Speakmo";
   return (
     <Container as="main" className="space-y-8 py-8 sm:py-12">
@@ -131,6 +231,8 @@ function Profile() {
           )}
         </section>
       </div>
+
+      <DeleteAccount onDone={() => setDeleted(true)} />
     </Container>
   );
 }

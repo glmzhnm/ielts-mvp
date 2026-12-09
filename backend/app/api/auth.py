@@ -204,7 +204,7 @@ def handoff_redeem(body: TokenIn, db: Session = Depends(get_db)):
     except tokens.TokenError as e:
         raise HTTPException(401, "invalid_or_expired_link") from e
     user = db.get(User, payload["uid"])
-    if user is None:
+    if user is None or user.deleted_at is not None:
         raise HTTPException(401, "user_not_found")
     # Ссылку «войти как пользователь» из админки выдаём с короткой сессией (sess_ttl)
     return _session(user, min(int(payload.get("sess_ttl", tokens.SESSION_TTL)), tokens.SESSION_TTL))

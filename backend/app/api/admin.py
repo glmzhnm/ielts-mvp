@@ -38,6 +38,8 @@ def login(body: LoginIn, request: Request) -> dict:
 
 
 def _user_label(u: User) -> str:
+    if u.deleted_at is not None:
+        return f"удалён #{u.id}"
     return u.email or (f"@{u.telegram_username}" if u.telegram_username else f"tg:{u.telegram_id}")
 
 
@@ -365,7 +367,8 @@ def change_balance(user_id: int, body: BalanceIn, db: Session = Depends(get_db))
 @router.post("/users/{user_id}/impersonate", dependencies=admin_only)
 def impersonate(user_id: int, db: Session = Depends(get_db)) -> dict:
     """Одноразовая ссылка входа в аккаунт пользователя (как handoff, но сессия живёт IMPERSONATE_TTL)."""
-    if db.get(User, user_id) is None:
+    u = db.get(User, user_id)
+    if u is None or u.deleted_at is not None:
         raise HTTPException(404, "not_found")
     token = tokens.sign("handoff", {"uid": user_id, "sess_ttl": tokens.IMPERSONATE_TTL}, tokens.HANDOFF_TTL)
     return {"url": f"/auth/handoff?token={token}&next=/dashboard"}

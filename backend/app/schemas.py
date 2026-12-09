@@ -19,6 +19,7 @@ class UserOut(BaseModel):
     consent_recordings: bool
     consent_at: datetime | None
     locale: str
+    has_password: bool = False
 
 
 def user_out(u: User) -> UserOut:
@@ -33,4 +34,5 @@ def user_out(u: User) -> UserOut:
         consent_recordings=u.consent_recordings,
         consent_at=u.consent_at,
         locale=u.locale or "ru",
+        has_password=bool(u.password_hash),
     )

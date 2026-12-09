@@ -47,6 +47,9 @@ class User(Base):
     consent_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
     # ДОБАВЛЕНО: язык интерфейса (ru/kk/en) — на нём пишется отчёт, письма и сообщения бота
     locale: Mapped[str] = mapped_column(String(5), default="ru", server_default="ru")
+    # ДОБАВЛЕНО: аккаунт удалён самим пользователем (services/account.py) — строка остаётся обезличенной
+    # ради заказов, войти в неё нельзя
+    deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
 
 
 class Question(Base):
