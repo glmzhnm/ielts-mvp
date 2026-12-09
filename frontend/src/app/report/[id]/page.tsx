@@ -22,6 +22,7 @@ type ReportAnswer = {
   question: string;
   tokens: Token[];
   grammar_errors: GrammarErr[];
+  has_audio?: boolean; // false — запись удалена по сроку хранения
 };
 type Report = {
   overall: number;
@@ -461,7 +462,8 @@ function AnswerBlock({ sessionId, a }: { sessionId: string; a: ReportAnswer }) {
           ))}
         </ul>
       )}
-      {a.answer_id && (
+      {a.answer_id && a.has_audio === false && <p className="mt-4 text-xs text-ink-3">{t("report.audioExpired")}</p>}
+      {a.answer_id && a.has_audio !== false && (
         <div className="mt-4">
           {audioUrl ? (
             <audio controls autoPlay src={audioUrl} className="w-full" />

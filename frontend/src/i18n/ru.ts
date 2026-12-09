@@ -151,6 +151,7 @@ export const ru = {
   "report.legend.pron": "произношение",
   "report.part": "Part {part}",
   "report.listen": "Прослушать",
+  "report.audioExpired": "Запись удалена: голос хранится 90 дней после экзамена. Расшифровка и разбор остаются.",
   "report.noSpeech": "(ответа не было)",
   "report.share": "Поделиться результатом",
   "report.shareText": "Мой результат на пробном IELTS Speaking: {band}. Попробуй тоже!",

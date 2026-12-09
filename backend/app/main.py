@@ -13,7 +13,7 @@ from app.db import session_factory
 from app.mock import flow
 from app.mock.followup import generate_followup
 from app.observability import init_sentry
-from app.services import storage
+from app.services import retention, storage
 from app.worker import enqueue_scoring, enqueue_writing
 
 settings = get_settings()
@@ -55,6 +55,7 @@ async def lifespan(_app: FastAPI):
             except Exception as e:  # noqa: BLE001
                 log.warning("S3 not ready (%s), retry %s", e.__class__.__name__, attempt)
                 time.sleep(2)
+        retention.start_daily()
     yield
 
 

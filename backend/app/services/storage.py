@@ -6,6 +6,7 @@
 """
 
 import logging
+from datetime import datetime
 from functools import lru_cache
 
 import boto3
@@ -68,6 +69,21 @@ def exists(key: str) -> bool:
         return True
     except ClientError:
         return False
+
+
+def delete_prefix(prefix: str, older_than: datetime | None = None) -> int:
+    """Удалить объекты под префиксом (только изменённые раньше older_than, если задано). Возвращает сколько."""
+    c, bucket, n = internal_client(), get_settings().s3_bucket, 0
+    for page in c.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=prefix):
+        keys = [
+            {"Key": o["Key"]}
+            for o in page.get("Contents", [])
+            if older_than is None or o["LastModified"] < older_than
+        ]
+        if keys:
+            c.delete_objects(Bucket=bucket, Delete={"Objects": keys, "Quiet": True})
+            n += len(keys)
+    return n
 
 
 def presigned_url(key: str, ttl: int | None = None) -> str:

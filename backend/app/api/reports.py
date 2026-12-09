@@ -22,5 +22,11 @@ def report(session_id: str, user: User = Depends(current_user), db: Session = De
         "finished_at": s.finished_at,
     }
     if s.status == "scored" and s.score:
-        out["report"] = s.score.report_json
+        # Запись могла быть удалена по сроку хранения (services/retention.py) — фронт тогда не предлагает «Послушать»
+        with_audio = {a.id for a in s.answers if a.audio_key}
+        report = dict(s.score.report_json)
+        report["answers"] = [
+            {**a, "has_audio": a.get("answer_id") in with_audio} for a in report.get("answers", [])
+        ]
+        out["report"] = report
     return out

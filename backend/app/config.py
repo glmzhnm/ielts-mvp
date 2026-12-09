@@ -27,6 +27,10 @@ class Settings(BaseSettings):
     s3_bucket: str = "ielts-audio"
     s3_region: str = "us-east-1"
     presigned_url_ttl_sec: int = 600
+    # Срок хранения записей голоса (services/retention.py): ответы мока — дней после экзамена (0 — не удалять),
+    # проверка микрофона — часов
+    audio_retention_days: int = 90
+    mic_test_retention_hours: int = 24
 
     stt_provider: str = "auto"
     tts_provider: str = "auto"

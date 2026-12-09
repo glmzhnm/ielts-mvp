@@ -19,20 +19,29 @@ from app.services import account, passwords
 
 
 class FakeS3:
+    """Минимальный S3: ключи с датой изменения (по умолчанию — давно)."""
+
     def __init__(self, keys):
-        self.keys = set(keys)
+        self.keys = keys if isinstance(keys, dict) else dict.fromkeys(keys, datetime(2026, 1, 1, tzinfo=UTC))
 
     def get_paginator(self, _name):
         s3 = self
 
         class P:
             def paginate(self, Bucket, Prefix):  # noqa: N803 — как в boto3
-                yield {"Contents": [{"Key": k} for k in sorted(s3.keys) if k.startswith(Prefix)]}
+                yield {
+                    "Contents": [
+                        {"Key": k, "LastModified": m}
+                        for k, m in sorted(s3.keys.items())
+                        if k.startswith(Prefix)
+                    ]
+                }
 
         return P()
 
     def delete_objects(self, Bucket, Delete):  # noqa: N803
-        self.keys -= {o["Key"] for o in Delete["Objects"]}
+        for o in Delete["Objects"]:
+            del self.keys[o["Key"]]
 
 
 def _fill(db, u):
@@ -70,7 +79,7 @@ def test_delete_account(client, db, make_user, auth_header, monkeypatch):
     r = client.post("/api/me/delete", headers=h, json={"password": "secret123"})
     assert r.status_code == 200, r.text
     assert r.json() == {"deleted": True, "mocks": 1, "files": 2}
-    assert s3.keys == {f"answers/{other_sid}/1-1.webm"}
+    assert set(s3.keys) == {f"answers/{other_sid}/1-1.webm"}
 
     db.expire_all()
     gone = db.get(User, u.id)

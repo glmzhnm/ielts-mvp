@@ -11,7 +11,6 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import delete, select, update
 from sqlalchemy.orm import Session
 
-from app.config import get_settings
 from app.models import (
     Answer,
     HumanRating,
@@ -38,20 +37,6 @@ class ScoringInProgress(Exception):
     pass
 
 
-def _delete_audio(session_ids: list[str]) -> int:
-    """Все объекты под answers/<id>/ — так не потеряем файлы, на которые уже нет ссылки в answers."""
-    if not session_ids:
-        return 0
-    c, bucket, n = storage.internal_client(), get_settings().s3_bucket, 0
-    for sid in session_ids:
-        for page in c.get_paginator("list_objects_v2").paginate(Bucket=bucket, Prefix=f"answers/{sid}/"):
-            keys = [{"Key": o["Key"]} for o in page.get("Contents", [])]
-            if keys:
-                c.delete_objects(Bucket=bucket, Delete={"Objects": keys, "Quiet": True})
-                n += len(keys)
-    return n
-
-
 def delete_account(db: Session, user: User) -> dict:
     """Сначала аудио (если S3 недоступен — падаем, в БД ничего не тронуто и можно повторить), потом БД одной
     транзакцией."""
@@ -63,7 +48,8 @@ def delete_account(db: Session, user: User) -> dict:
         if s.status in ("submitted", "scoring") and finished and finished > busy_since:
             raise ScoringInProgress
     ids = [s.id for s in sessions]
-    files = _delete_audio(ids)
+    # Все объекты под answers/<id>/ — так не потеряем файлы, на которые уже нет ссылки в answers
+    files = sum(storage.delete_prefix(f"answers/{sid}/") for sid in ids)
 
     if ids:
         db.execute(update(UsageEvent).where(UsageEvent.session_id.in_(ids)).values(session_id=None))

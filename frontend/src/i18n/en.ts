@@ -152,6 +152,7 @@ export const en: Record<MessageKey, string> = {
   "report.legend.pron": "pronunciation",
   "report.part": "Part {part}",
   "report.listen": "Listen",
+  "report.audioExpired": "Recording deleted: voice is kept for 90 days after the exam. The transcript and feedback stay.",
   "report.noSpeech": "(no answer)",
   "report.share": "Share result",
   "report.shareText": "My IELTS Speaking mock result: {band}. Give it a try!",

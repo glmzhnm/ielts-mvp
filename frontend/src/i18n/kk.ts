@@ -152,6 +152,7 @@ export const kk: Record<MessageKey, string> = {
   "report.legend.pron": "айтылым",
   "report.part": "Part {part}",
   "report.listen": "Тыңдау",
+  "report.audioExpired": "Жазба өшірілді: дауыс емтиханнан кейін 90 күн сақталады. Транскрипция мен талдау қалады.",
   "report.noSpeech": "(жауап болмады)",
   "report.share": "Нәтижемен бөлісу",
   "report.shareText": "IELTS Speaking сынағындағы нәтижем: {band}. Сен де байқап көр!",
