@@ -14,6 +14,7 @@ from sqlalchemy import (
     String,
     Text,
     UniqueConstraint,
+    false,
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -50,6 +51,11 @@ class User(Base):
     # ДОБАВЛЕНО: аккаунт удалён самим пользователем (services/account.py) — строка остаётся обезличенной
     # ради заказов, войти в неё нельзя
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    # ДОБАВЛЕНО: напоминания о неиспользованном платном моке (services/reminders.py).
+    # Счётчик относится к текущему периоду бездействия: после нового мока или покупки серия начинается заново
+    mock_reminders_sent: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    last_mock_reminder_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True))
+    reminders_opt_out: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
 
 
 class Question(Base):

@@ -18,6 +18,25 @@ def share_url(overall: float, locale: str | None = None) -> str:
     return f"https://t.me/share/url?url={quote(bot)}&text={quote(text)}"
 
 
+def send_message(telegram_id: int, text: str, keyboard: dict | None = None) -> bool:
+    s = get_settings()
+    if not s.telegram_bot_token:
+        log.info("telegram token not set, skip message to %s", telegram_id)
+        return False
+    payload: dict = {"chat_id": telegram_id, "text": text}
+    if keyboard:
+        payload["reply_markup"] = keyboard
+    try:
+        r = httpx.post(
+            f"https://api.telegram.org/bot{s.telegram_bot_token}/sendMessage", json=payload, timeout=10
+        )
+        r.raise_for_status()
+        return True
+    except httpx.HTTPError:
+        log.exception("telegram message to %s failed", telegram_id)
+        return False
+
+
 def send_report_ready(telegram_id: int, session_id: str, overall: float, locale: str | None = None) -> bool:
     s = get_settings()
     if not s.telegram_bot_token:

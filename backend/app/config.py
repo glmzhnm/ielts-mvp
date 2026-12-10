@@ -31,6 +31,9 @@ class Settings(BaseSettings):
     # проверка микрофона — часов
     audio_retention_days: int = 90
     mic_test_retention_hours: int = 24
+    # Напоминания о неиспользованных платных моках (services/reminders.py). Выключено по умолчанию:
+    # включает владелец, когда готов к рассылке реальным покупателям
+    mock_reminders_enabled: bool = False
 
     stt_provider: str = "auto"
     tts_provider: str = "auto"

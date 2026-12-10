@@ -62,6 +62,43 @@ MESSAGES: dict[str, dict[str, str]] = {
         "kk": "IELTS Speaking сынағындағы нәтижем: {overall}. Сен де байқап көр!",
         "en": "My IELTS Speaking mock result: {overall}. Give it a try!",
     },
+    # Напоминания о неиспользованном платном моке (services/reminders.py)
+    "remind.subject": {
+        "ru": "Твой мок IELTS Speaking ждёт",
+        "kk": "IELTS Speaking сынағың күтіп тұр",
+        "en": "Your IELTS Speaking mock is waiting",
+    },
+    "remind.body": {
+        "ru": "Привет! У тебя оплачено моков IELTS Speaking: {left}. Один мок — около 15 минут: "
+        "три части экзамена, как на настоящем, и отчёт с баллами по 4 критериям и советами.\n\n"
+        "Начать: {link}",
+        "kk": "Сәлем! Сенде төленген IELTS Speaking сынақтары бар: {left}. Бір сынақ — шамамен 15 минут: "
+        "нағыз емтихандағыдай үш бөлім және 4 критерий бойынша балл мен кеңестер берілген есеп.\n\n"
+        "Бастау: {link}",
+        "en": "Hi! You have {left} paid IELTS Speaking mock(s). One mock takes about 15 minutes: "
+        "all three parts, like the real exam, plus a report with band scores on 4 criteria and tips.\n\n"
+        "Start: {link}",
+    },
+    "remind.expiring": {
+        "ru": "Привет! Оплаченные моки IELTS Speaking ({left}) сгорят {date}. "
+        "Успей пройти — один мок занимает около 15 минут.\n\nНачать: {link}",
+        "kk": "Сәлем! Төленген IELTS Speaking сынақтарының ({left}) мерзімі {date} аяқталады. "
+        "Үлгеріп өт — бір сынақ шамамен 15 минут.\n\nБастау: {link}",
+        "en": "Hi! Your paid IELTS Speaking mocks ({left}) expire on {date}. "
+        "One mock takes about 15 minutes.\n\nStart: {link}",
+    },
+    "remind.unsubscribe": {
+        "ru": "Не хочешь таких напоминаний? Отписаться: {link}",
+        "kk": "Мұндай еске салғыштар керек емес пе? Жазылымнан шығу: {link}",
+        "en": "Don't want these reminders? Unsubscribe: {link}",
+    },
+    "remind.start": {"ru": "Начать мок", "kk": "Сынақты бастау", "en": "Start mock"},
+    "remind.stop": {"ru": "Не напоминать", "kk": "Еске салмау", "en": "Stop reminders"},
+    "remind.unsubscribed": {
+        "ru": "Готово: напоминаний о моках больше не будет.",
+        "kk": "Дайын: сынақтар туралы еске салғыштар енді келмейді.",
+        "en": "Done: you won't get mock reminders any more.",
+    },
 }
 
 

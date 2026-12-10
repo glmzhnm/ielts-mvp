@@ -8,12 +8,13 @@ from fastapi import FastAPI
 from sqlalchemy import text
 
 from app.api import admin, auth, internal, me, mic_test, mocks, payments, practice, reports, vocab, writing
+from app.api import reminders as reminders_api
 from app.config import get_settings
 from app.db import session_factory
 from app.mock import flow
 from app.mock.followup import generate_followup
 from app.observability import init_sentry
-from app.services import retention, storage
+from app.services import reminders, retention, storage
 from app.worker import enqueue_scoring, enqueue_writing
 
 settings = get_settings()
@@ -56,6 +57,7 @@ async def lifespan(_app: FastAPI):
                 log.warning("S3 not ready (%s), retry %s", e.__class__.__name__, attempt)
                 time.sleep(2)
         retention.start_daily()
+        reminders.start_hourly()
     yield
 
 
@@ -76,6 +78,7 @@ app.include_router(payments.router)
 app.include_router(vocab.router)
 app.include_router(practice.router)
 app.include_router(writing.router)
+app.include_router(reminders_api.router)
 
 # Когда мок завершён — ставим оценку в очередь RQ
 flow.on_submitted = enqueue_scoring
